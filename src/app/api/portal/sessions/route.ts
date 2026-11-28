@@ -12,6 +12,9 @@ import {
 } from '@/lib/session-manager';
 import { DeviceType } from '@/lib/types';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -20,23 +23,35 @@ export async function GET(request: Request) {
     // 1. Poll status of a login approval request
     if (action === 'poll-request') {
       const requestId = searchParams.get('requestId');
+      const businessId = searchParams.get('businessId') || undefined;
       if (!requestId) {
         return NextResponse.json({ error: 'Falta requestId' }, { status: 400 });
       }
-      const pollResult = pollLoginRequest(requestId);
+      const pollResult = await pollLoginRequest(requestId, businessId);
       return NextResponse.json({ success: true, ...pollResult });
     }
 
     // 2. Default: Verify heartbeat, active sessions, blocked devices, and pending requests
-    const businessId = searchParams.get('businessId') || 'clinica-san-rafael';
+    const businessId = searchParams.get('businessId') || '';
     const branchId = searchParams.get('branchId') || undefined;
     const deviceId = searchParams.get('deviceId') || '';
 
-    const status = verifyDeviceSessionStatus(deviceId, businessId, branchId);
-    return NextResponse.json({
-      success: true,
-      ...status,
-    });
+    if (!businessId) {
+      return NextResponse.json({ error: 'Falta businessId' }, { status: 400 });
+    }
+
+    const status = await verifyDeviceSessionStatus(deviceId, businessId, branchId);
+    return NextResponse.json(
+      {
+        success: true,
+        ...status,
+      },
+      {
+        headers: {
+          'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate',
+        },
+      }
+    );
   } catch (error) {
     console.error('Error in GET /api/portal/sessions:', error);
     return NextResponse.json({ error: 'Error verificando estado de sesión' }, { status: 500 });
@@ -74,7 +89,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const result = requestLoginApproval({
+      const result = await requestLoginApproval({
         deviceId,
         deviceName: deviceName || 'Dispositivo Desconocido',
         deviceType: (deviceType as DeviceType) || 'desktop',
@@ -96,7 +111,7 @@ export async function POST(request: Request) {
 
     // 2. DECIDE LOGIN REQUEST (Approved or Rejected by active device)
     if (action === 'decide-request') {
-      const { requestId, decision, deciderDeviceId, deciderDeviceName } = body;
+      const { requestId, decision, deciderDeviceId, deciderDeviceName, businessId } = body;
 
       if (!requestId || !decision || !deciderDeviceId) {
         return NextResponse.json(
@@ -105,11 +120,12 @@ export async function POST(request: Request) {
         );
       }
 
-      const result = decideLoginRequest({
+      const result = await decideLoginRequest({
         requestId,
         decision,
         deciderDeviceId,
         deciderDeviceName,
+        businessId,
       });
 
       return NextResponse.json(result);
@@ -123,7 +139,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Falta deviceId' }, { status: 400 });
       }
 
-      const blockedEntry = blockDevice({
+      const blockedEntry = await blockDevice({
         deviceId,
         deviceName,
         deviceType: (deviceType as DeviceType) || 'desktop',
@@ -151,7 +167,7 @@ export async function POST(request: Request) {
         return NextResponse.json({ error: 'Falta deviceId' }, { status: 400 });
       }
 
-      const unblocked = unblockDevice(deviceId, unblockedBy || 'Administrador Central', businessId);
+      const unblocked = await unblockDevice(deviceId, unblockedBy || 'Administrador Central', businessId);
       return NextResponse.json({
         success: unblocked,
         message: unblocked ? 'Dispositivo desbloqueado' : 'Dispositivo no encontrado en lista negra',
@@ -180,7 +196,7 @@ export async function POST(request: Request) {
         );
       }
 
-      const result = registerOrRefreshDeviceSession({
+      const result = await registerOrRefreshDeviceSession({
         deviceId,
         deviceName: deviceName || 'Dispositivo Desconocido',
         deviceType: (deviceType as DeviceType) || 'desktop',
@@ -203,15 +219,11 @@ export async function POST(request: Request) {
     // 6. HEARTBEAT / DISPLACEMENT CHECK
     if (action === 'heartbeat') {
       const { deviceId, businessId, branchId } = body;
-      if (!deviceId) {
-        return NextResponse.json({ error: 'Falta deviceId' }, { status: 400 });
+      if (!deviceId || !businessId) {
+        return NextResponse.json({ error: 'Falta deviceId o businessId' }, { status: 400 });
       }
 
-      const status = verifyDeviceSessionStatus(
-        deviceId,
-        businessId || 'clinica-san-rafael',
-        branchId
-      );
+      const status = await verifyDeviceSessionStatus(deviceId, businessId, branchId);
       return NextResponse.json({
         success: true,
         ...status,
@@ -220,21 +232,21 @@ export async function POST(request: Request) {
 
     // 7. EXPLICIT LOGOUT
     if (action === 'logout') {
-      const { deviceId } = body;
+      const { deviceId, businessId } = body;
       if (deviceId) {
-        logoutDeviceSession(deviceId);
+        await logoutDeviceSession(deviceId, businessId);
       }
       return NextResponse.json({ success: true, message: 'Sesión cerrada exitosamente' });
     }
 
     // 8. REMOTE REVOKE BY OWNER
     if (action === 'revoke') {
-      const { targetDeviceId, revokedBy } = body;
+      const { targetDeviceId, revokedBy, businessId } = body;
       if (!targetDeviceId) {
         return NextResponse.json({ error: 'Falta targetDeviceId' }, { status: 400 });
       }
 
-      const revoked = revokeDeviceSession(targetDeviceId, revokedBy || 'Administrador Central');
+      const revoked = await revokeDeviceSession(targetDeviceId, revokedBy || 'Administrador Central', businessId);
       return NextResponse.json({ success: revoked, message: 'Dispositivo revocado' });
     }
 
@@ -244,4 +256,3 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Error procesando solicitud de sesión' }, { status: 500 });
   }
 }
-

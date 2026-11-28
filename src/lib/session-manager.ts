@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { getSupabase } from './supabase';
 import {
   DeviceSession,
   DeviceAuditLog,
@@ -19,96 +20,155 @@ interface SessionsStorage {
   loginRequests: LoginApprovalRequest[];
 }
 
-function ensureSessionsFile(): SessionsStorage {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
-  }
-
-  if (fs.existsSync(SESSIONS_FILE)) {
-    try {
-      const raw = fs.readFileSync(SESSIONS_FILE, 'utf-8');
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed.sessions)) parsed.sessions = [];
-      if (!Array.isArray(parsed.auditLogs)) parsed.auditLogs = [];
-      if (!Array.isArray(parsed.blockedDevices)) parsed.blockedDevices = [];
-      if (!Array.isArray(parsed.loginRequests)) parsed.loginRequests = [];
-      return parsed;
-    } catch (e) {
-      console.error('Error reading sessions.json:', e);
-    }
-  }
-
-  const initial: SessionsStorage = {
-    sessions: [
-      {
-        deviceId: 'dev_mock_pc_chapinero',
-        deviceName: 'PC Mostrador (Windows - Chrome)',
-        deviceType: 'desktop',
-        os: 'Windows 11',
-        browser: 'Google Chrome',
-        ipAddress: '181.61.192.44',
-        businessId: 'clinica-san-rafael',
-        branchId: 'san-rafael-norte',
-        branchName: 'Sede Norte - Consultorios & Odontología',
-        userRole: 'branch_manager',
-        username: 'claudia.mendoza',
-        loginAt: '2026-09-27T08:00:00.000Z',
-        lastActiveAt: '2026-09-27T11:30:00.000Z',
-        status: 'active',
-      },
-    ],
-    auditLogs: [
-      {
-        id: 'aud_1',
-        timestamp: '2026-09-27T08:00:00.000Z',
-        businessId: 'clinica-san-rafael',
-        branchId: 'san-rafael-norte',
-        branchName: 'Sede Norte - Consultorios & Odontología',
-        deviceId: 'dev_mock_pc_norte',
-        deviceName: 'PC Mostrador (Windows - Chrome)',
-        deviceType: 'desktop',
-        userRole: 'branch_manager',
-        username: 'claudia.mendoza',
-        event: 'login_success',
-        details: 'Inicio de sesión autorizado en PC principal de recepción',
-      },
-    ],
+function emptyStore(): SessionsStorage {
+  return {
+    sessions: [],
+    auditLogs: [],
     blockedDevices: [],
     loginRequests: [],
   };
-
-  fs.writeFileSync(SESSIONS_FILE, JSON.stringify(initial, null, 2), 'utf-8');
-  return initial;
 }
 
-function writeSessionsFile(data: SessionsStorage): void {
-  if (!fs.existsSync(DATA_DIR)) {
-    fs.mkdirSync(DATA_DIR, { recursive: true });
+function ensureLocalSessionsFile(): SessionsStorage {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    if (fs.existsSync(SESSIONS_FILE)) {
+      const raw = fs.readFileSync(SESSIONS_FILE, 'utf-8');
+      const parsed = JSON.parse(raw);
+      return {
+        sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+        auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : [],
+        blockedDevices: Array.isArray(parsed.blockedDevices) ? parsed.blockedDevices : [],
+        loginRequests: Array.isArray(parsed.loginRequests) ? parsed.loginRequests : [],
+      };
+    }
+    const initial = emptyStore();
+    fs.writeFileSync(SESSIONS_FILE, JSON.stringify(initial, null, 2), 'utf-8');
+    return initial;
+  } catch (e) {
+    console.warn('Local sessions.json read fallback:', e);
+    return emptyStore();
   }
-  fs.writeFileSync(SESSIONS_FILE, JSON.stringify(data, null, 2), 'utf-8');
 }
 
-/**
- * Check if a device is currently blocked in the blacklist
- */
-export function isDeviceBlocked(deviceId: string): boolean {
-  const store = ensureSessionsFile();
+function writeLocalSessionsFile(data: SessionsStorage): void {
+  try {
+    if (!fs.existsSync(DATA_DIR)) {
+      fs.mkdirSync(DATA_DIR, { recursive: true });
+    }
+    fs.writeFileSync(SESSIONS_FILE, JSON.stringify(data, null, 2), 'utf-8');
+  } catch (e) {
+    console.warn('Local sessions.json write fallback:', e);
+  }
+}
+
+function trimStore(store: SessionsStorage): SessionsStorage {
+  return {
+    sessions: store.sessions.slice(0, 60),
+    auditLogs: store.auditLogs.slice(0, 200),
+    blockedDevices: store.blockedDevices.slice(0, 100),
+    loginRequests: store.loginRequests.slice(0, 50),
+  };
+}
+
+async function loadSessionStore(businessId: string): Promise<SessionsStorage> {
+  const supabase = getSupabase();
+  if (supabase && businessId) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? bRow.branding : {}) as Record<string, any>;
+        const raw = brandingObj.__sessionStore;
+        if (raw && typeof raw === 'object') {
+          return {
+            sessions: Array.isArray(raw.sessions) ? raw.sessions : [],
+            auditLogs: Array.isArray(raw.auditLogs) ? raw.auditLogs : [],
+            blockedDevices: Array.isArray(raw.blockedDevices) ? raw.blockedDevices : [],
+            loginRequests: Array.isArray(raw.loginRequests) ? raw.loginRequests : [],
+          };
+        }
+        return emptyStore();
+      }
+    } catch (err) {
+      console.warn('Supabase loadSessionStore fallback:', err);
+    }
+  }
+  return ensureLocalSessionsFile();
+}
+
+async function saveSessionStore(businessId: string, store: SessionsStorage): Promise<void> {
+  const trimmed = trimStore(store);
+  const supabase = getSupabase();
+  if (supabase && businessId) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? { ...bRow.branding } : {}) as Record<string, any>;
+        brandingObj.__sessionStore = trimmed;
+
+        const { error } = await supabase
+          .from('businesses')
+          .update({ branding: brandingObj })
+          .eq('id', businessId);
+
+        if (error) {
+          console.error('Supabase saveSessionStore error:', error.message);
+        }
+        return;
+      }
+    } catch (err) {
+      console.error('Supabase saveSessionStore exception:', err);
+    }
+  }
+  writeLocalSessionsFile(trimmed);
+}
+
+async function findBusinessIdByDeviceOrRequest(opts: { deviceId?: string; requestId?: string }): Promise<string | null> {
+  const supabase = getSupabase();
+  if (!supabase) return null;
+  try {
+    const { data: rows } = await supabase.from('businesses').select('id, branding');
+    if (!Array.isArray(rows)) return null;
+    for (const row of rows) {
+      const s = row?.branding?.__sessionStore;
+      if (!s || typeof s !== 'object') continue;
+      if (opts.deviceId && Array.isArray(s.sessions) && s.sessions.some((x: any) => x.deviceId === opts.deviceId)) {
+        return row.id;
+      }
+      if (opts.requestId && Array.isArray(s.loginRequests) && s.loginRequests.some((x: any) => x.requestId === opts.requestId)) {
+        return row.id;
+      }
+    }
+  } catch (err) {
+    console.warn('findBusinessIdByDeviceOrRequest error:', err);
+  }
+  return null;
+}
+
+export async function isDeviceBlocked(deviceId: string, businessId?: string): Promise<boolean> {
+  const bid = businessId || (await findBusinessIdByDeviceOrRequest({ deviceId })) || '';
+  const store = await loadSessionStore(bid);
   return store.blockedDevices.some((b) => b.deviceId === deviceId);
 }
 
-/**
- * Get all blocked devices
- */
-export function getBlockedDevices(businessId?: string): BlockedDevice[] {
-  const store = ensureSessionsFile();
+export async function getBlockedDevices(businessId: string = ''): Promise<BlockedDevice[]> {
+  const store = await loadSessionStore(businessId);
   return store.blockedDevices;
 }
 
-/**
- * Block a device (Blacklist).
- * Also immediately terminates any active session for that device.
- */
-export function blockDevice(params: {
+export async function blockDevice(params: {
   deviceId: string;
   deviceName?: string;
   deviceType?: DeviceType;
@@ -119,11 +179,11 @@ export function blockDevice(params: {
   branchId?: string;
   branchName?: string;
   businessId?: string;
-}): BlockedDevice {
-  const store = ensureSessionsFile();
+}): Promise<BlockedDevice> {
+  const bid = params.businessId || (await findBusinessIdByDeviceOrRequest({ deviceId: params.deviceId })) || '';
+  const store = await loadSessionStore(bid);
   const now = new Date().toISOString();
 
-  // 1. Remove if already exists in blocked list to update it
   store.blockedDevices = store.blockedDevices.filter((b) => b.deviceId !== params.deviceId);
 
   const blockedEntry: BlockedDevice = {
@@ -141,7 +201,6 @@ export function blockDevice(params: {
 
   store.blockedDevices.unshift(blockedEntry);
 
-  // 2. Terminate any active sessions for this device
   const session = store.sessions.find((s) => s.deviceId === params.deviceId);
   if (session) {
     session.status = 'blocked';
@@ -149,11 +208,10 @@ export function blockDevice(params: {
     session.displacedAt = now;
   }
 
-  // 3. Log audit event
   store.auditLogs.unshift({
     id: `aud_${Date.now()}_block`,
     timestamp: now,
-    businessId: params.businessId || session?.businessId || 'clinica-san-rafael',
+    businessId: bid || session?.businessId || '',
     branchId: params.branchId || session?.branchId || 'general',
     branchName: params.branchName || session?.branchName || 'Administración Central',
     deviceId: params.deviceId,
@@ -165,19 +223,17 @@ export function blockDevice(params: {
     details: `Dispositivo bloqueado por ${params.blockedBy}. Motivo: ${blockedEntry.reason}`,
   });
 
-  writeSessionsFile(store);
+  await saveSessionStore(bid, store);
   return blockedEntry;
 }
 
-/**
- * Unblock a device (Remove from Blacklist)
- */
-export function unblockDevice(
+export async function unblockDevice(
   deviceId: string,
   unblockedBy: string,
-  businessId: string = 'clinica-san-rafael'
-): boolean {
-  const store = ensureSessionsFile();
+  businessId?: string
+): Promise<boolean> {
+  const bid = businessId || (await findBusinessIdByDeviceOrRequest({ deviceId })) || '';
+  const store = await loadSessionStore(bid);
   const now = new Date().toISOString();
 
   const found = store.blockedDevices.find((b) => b.deviceId === deviceId);
@@ -185,7 +241,6 @@ export function unblockDevice(
 
   store.blockedDevices = store.blockedDevices.filter((b) => b.deviceId !== deviceId);
 
-  // If session was marked as blocked, reset it
   const session = store.sessions.find((s) => s.deviceId === deviceId);
   if (session && session.status === 'blocked') {
     session.status = 'logged_out';
@@ -194,7 +249,7 @@ export function unblockDevice(
   store.auditLogs.unshift({
     id: `aud_${Date.now()}_unblock`,
     timestamp: now,
-    businessId,
+    businessId: bid,
     branchId: found.branchId || 'general',
     branchName: found.branchName || 'Administración Central',
     deviceId,
@@ -206,15 +261,11 @@ export function unblockDevice(
     details: `Dispositivo desbloqueado por ${unblockedBy}. Acceso restablecido.`,
   });
 
-  writeSessionsFile(store);
+  await saveSessionStore(bid, store);
   return true;
 }
 
-/**
- * Register a new device login or refresh its active state.
- * Enforces strictly MAX 2 active devices per branch.
- */
-export function registerOrRefreshDeviceSession(payload: {
+export async function registerOrRefreshDeviceSession(payload: {
   deviceId: string;
   deviceName: string;
   deviceType: DeviceType;
@@ -226,24 +277,22 @@ export function registerOrRefreshDeviceSession(payload: {
   branchName: string;
   userRole: UserRole;
   username: string;
-}): {
+}): Promise<{
   session: DeviceSession;
   displacedSession?: DeviceSession;
   activeCount: number;
-} {
-  const store = ensureSessionsFile();
+}> {
+  const store = await loadSessionStore(payload.businessId);
   const now = new Date().toISOString();
 
-  // 1. Look if this exact device is already registered
   const existingIdx = store.sessions.findIndex((s) => s.deviceId === payload.deviceId);
   let displacedSession: DeviceSession | undefined = undefined;
 
-  // 2. ENFORCE SINGLE ACTIVE SCREEN RULE FOR OWNER (MAX 1 SCREEN)
   if (payload.userRole === 'owner') {
     const activeOwnerSessions = store.sessions.filter(
       (s) =>
         s.userRole === 'owner' &&
-        (s.businessId === payload.businessId || payload.businessId === 'clinica-san-rafael') &&
+        s.businessId === payload.businessId &&
         s.status === 'active' &&
         s.deviceId !== payload.deviceId
     );
@@ -256,7 +305,7 @@ export function registerOrRefreshDeviceSession(payload: {
         displacedSession = { ...toDisplace };
 
         store.auditLogs.unshift({
-          id: `aud_${Date.now()}_disp_owner`,
+          id: `aud_${Date.now()}_disp_owner_${Math.random().toString(36).slice(2, 5)}`,
           timestamp: now,
           businessId: toDisplace.businessId,
           branchId: toDisplace.branchId,
@@ -272,7 +321,6 @@ export function registerOrRefreshDeviceSession(payload: {
       });
     }
   } else {
-    // 3. ENFORCE MAX 2 DEVICES RULE FOR BRANCH / LOCAL
     const activeBranchSessions = store.sessions.filter(
       (s) => s.branchId === payload.branchId && s.status === 'active' && s.deviceId !== payload.deviceId
     );
@@ -304,7 +352,7 @@ export function registerOrRefreshDeviceSession(payload: {
     }
   }
 
-  // 4. Create or update the current device session
+  const wasAlreadyActive = existingIdx !== -1 && store.sessions[existingIdx].status === 'active';
   let currentSession: DeviceSession;
   if (existingIdx !== -1) {
     store.sessions[existingIdx] = {
@@ -326,27 +374,34 @@ export function registerOrRefreshDeviceSession(payload: {
     store.sessions.unshift(currentSession);
   }
 
-  // Record audit event for login
-  store.auditLogs.unshift({
-    id: `aud_${Date.now()}_login`,
-    timestamp: now,
-    businessId: payload.businessId,
-    branchId: payload.branchId,
-    branchName: payload.branchName,
-    deviceId: payload.deviceId,
-    deviceName: payload.deviceName,
-    deviceType: payload.deviceType,
-    userRole: payload.userRole,
-    username: payload.username,
-    event: 'login_success',
-    details: `Inicio de sesión exitoso desde ${payload.deviceName} (${payload.os} - ${payload.browser})`,
-  });
+  // Avoid duplicate login_success spam on every page refresh if already active within last 2 minutes
+  const recentSameLogin =
+    wasAlreadyActive &&
+    store.auditLogs.some(
+      (l) =>
+        l.deviceId === payload.deviceId &&
+        l.event === 'login_success' &&
+        Date.now() - new Date(l.timestamp).getTime() < 2 * 60 * 1000
+    );
 
-  if (store.auditLogs.length > 200) {
-    store.auditLogs = store.auditLogs.slice(0, 200);
+  if (!recentSameLogin) {
+    store.auditLogs.unshift({
+      id: `aud_${Date.now()}_login`,
+      timestamp: now,
+      businessId: payload.businessId,
+      branchId: payload.branchId,
+      branchName: payload.branchName,
+      deviceId: payload.deviceId,
+      deviceName: payload.deviceName,
+      deviceType: payload.deviceType,
+      userRole: payload.userRole,
+      username: payload.username,
+      event: 'login_success',
+      details: `Inicio de sesión exitoso desde ${payload.deviceName} (${payload.os} - ${payload.browser})`,
+    });
   }
 
-  writeSessionsFile(store);
+  await saveSessionStore(payload.businessId, store);
 
   const activeCount = store.sessions.filter(
     (s) => s.branchId === payload.branchId && s.status === 'active'
@@ -355,12 +410,7 @@ export function registerOrRefreshDeviceSession(payload: {
   return { session: currentSession, displacedSession, activeCount };
 }
 
-/**
- * Request login from a new device (2FA / Handshake between devices).
- * If branch already has an active primary device, creates a pending approval request.
- * If branch has NO active device, registers directly.
- */
-export function requestLoginApproval(payload: {
+export async function requestLoginApproval(payload: {
   deviceId: string;
   deviceName: string;
   deviceType: DeviceType;
@@ -372,19 +422,18 @@ export function requestLoginApproval(payload: {
   branchName: string;
   userRole: UserRole;
   username: string;
-}): {
+}): Promise<{
   requiresApproval: boolean;
   request?: LoginApprovalRequest;
   session?: DeviceSession;
   activeDeviceName?: string;
   blocked?: boolean;
   error?: string;
-} {
-  const store = ensureSessionsFile();
+}> {
+  const store = await loadSessionStore(payload.businessId);
   const now = new Date().toISOString();
 
-  // 1. Check blacklist
-  if (isDeviceBlocked(payload.deviceId)) {
+  if (store.blockedDevices.some((b) => b.deviceId === payload.deviceId)) {
     return {
       requiresApproval: false,
       blocked: true,
@@ -392,13 +441,11 @@ export function requestLoginApproval(payload: {
     };
   }
 
-  // 2. Owner bypass: Brand Owner never needs 2FA approval from branch devices
   if (payload.userRole === 'owner') {
-    const res = registerOrRefreshDeviceSession(payload);
+    const res = await registerOrRefreshDeviceSession(payload);
     return { requiresApproval: false, session: res.session };
   }
 
-  // 3. Mark stale sessions (>10 mins without heartbeat) as logged_out so abandoned devices don't block logins
   const tenMinutesAgo = Date.now() - 10 * 60 * 1000;
   let updatedStore = false;
   store.sessions.forEach((s) => {
@@ -411,37 +458,32 @@ export function requestLoginApproval(payload: {
     }
   });
   if (updatedStore) {
-    writeSessionsFile(store);
+    await saveSessionStore(payload.businessId, store);
   }
 
-  // 4. Check active sessions in this branch (excluding this same device)
   const activeBranchSessions = store.sessions.filter(
     (s) => s.branchId === payload.branchId && s.status === 'active' && s.deviceId !== payload.deviceId
   );
 
-  // If this device ALREADY has an active session (e.g. page refreshed), just return it
   const existingActive = store.sessions.find(
     (s) => s.deviceId === payload.deviceId && s.status === 'active'
   );
   if (existingActive) {
     existingActive.lastActiveAt = now;
-    writeSessionsFile(store);
+    await saveSessionStore(payload.businessId, store);
     return { requiresApproval: false, session: existingActive };
   }
 
-  // If NO active device is running in this branch, allow direct login
   if (activeBranchSessions.length === 0) {
-    const res = registerOrRefreshDeviceSession(payload);
+    const res = await registerOrRefreshDeviceSession(payload);
     return { requiresApproval: false, session: res.session };
   }
 
-  // 3. Otherwise, active device exists! Require authorization handshake:
-  // Clean up old requests for this device
   store.loginRequests = store.loginRequests.filter(
     (r) => r.deviceId !== payload.deviceId || r.status === 'approved'
   );
 
-  const expiresAt = new Date(Date.now() + 60000).toISOString(); // 60 seconds
+  const expiresAt = new Date(Date.now() + 60000).toISOString();
   const request: LoginApprovalRequest = {
     requestId: `req_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
     ...payload,
@@ -452,7 +494,6 @@ export function requestLoginApproval(payload: {
 
   store.loginRequests.unshift(request);
 
-  // Log audit event
   store.auditLogs.unshift({
     id: `aud_${Date.now()}_req`,
     timestamp: now,
@@ -468,7 +509,7 @@ export function requestLoginApproval(payload: {
     details: `Solicitud de acceso enviada al dispositivo principal activo (${activeBranchSessions[0].deviceName})`,
   });
 
-  writeSessionsFile(store);
+  await saveSessionStore(payload.businessId, store);
 
   return {
     requiresApproval: true,
@@ -477,15 +518,16 @@ export function requestLoginApproval(payload: {
   };
 }
 
-/**
- * Check the status of a pending login request (Polled by the requesting device)
- */
-export function pollLoginRequest(requestId: string): {
+export async function pollLoginRequest(
+  requestId: string,
+  businessId?: string
+): Promise<{
   status: 'pending' | 'approved' | 'rejected' | 'expired';
   session?: DeviceSession;
   error?: string;
-} {
-  const store = ensureSessionsFile();
+}> {
+  const bid = businessId || (await findBusinessIdByDeviceOrRequest({ requestId })) || '';
+  const store = await loadSessionStore(bid);
   const req = store.loginRequests.find((r) => r.requestId === requestId);
 
   if (!req) {
@@ -495,7 +537,7 @@ export function pollLoginRequest(requestId: string): {
   const now = new Date();
   if (req.status === 'pending' && new Date(req.expiresAt) < now) {
     req.status = 'expired';
-    writeSessionsFile(store);
+    await saveSessionStore(bid || req.businessId, store);
     return { status: 'expired', error: 'La solicitud expiró sin respuesta del dispositivo principal.' };
   }
 
@@ -509,14 +551,13 @@ export function pollLoginRequest(requestId: string): {
   return { status: req.status };
 }
 
-/**
- * Get pending login approval requests for a branch (Polled by the active device)
- */
-export function getPendingRequestsForBranch(branchId: string): LoginApprovalRequest[] {
-  const store = ensureSessionsFile();
+export async function getPendingRequestsForBranch(
+  branchId: string,
+  businessId: string
+): Promise<LoginApprovalRequest[]> {
+  const store = await loadSessionStore(businessId);
   const now = new Date();
 
-  // Expire overdue requests
   let changed = false;
   store.loginRequests.forEach((r) => {
     if (r.status === 'pending' && new Date(r.expiresAt) < now) {
@@ -526,24 +567,23 @@ export function getPendingRequestsForBranch(branchId: string): LoginApprovalRequ
   });
 
   if (changed) {
-    writeSessionsFile(store);
+    await saveSessionStore(businessId, store);
   }
 
   return store.loginRequests.filter(
-    (r) => r.branchId === branchId && r.status === 'pending'
+    (r) => (branchId === 'all' || r.branchId === branchId) && r.status === 'pending'
   );
 }
 
-/**
- * Decide a login request (Approved or Rejected by active device)
- */
-export function decideLoginRequest(params: {
+export async function decideLoginRequest(params: {
   requestId: string;
   decision: 'approved' | 'rejected';
   deciderDeviceId: string;
   deciderDeviceName?: string;
-}): { success: boolean; session?: DeviceSession; error?: string } {
-  const store = ensureSessionsFile();
+  businessId?: string;
+}): Promise<{ success: boolean; session?: DeviceSession; error?: string }> {
+  const bid = params.businessId || (await findBusinessIdByDeviceOrRequest({ requestId: params.requestId })) || '';
+  const store = await loadSessionStore(bid);
   const now = new Date().toISOString();
 
   const req = store.loginRequests.find((r) => r.requestId === params.requestId);
@@ -576,29 +616,12 @@ export function decideLoginRequest(params: {
       details: `Acceso denegado por ${req.decidedByDeviceName}`,
     });
 
-    writeSessionsFile(store);
+    await saveSessionStore(req.businessId, store);
     return { success: true };
   }
 
-  // If approved:
   req.status = 'approved';
 
-  // 1. Register the new approved device
-  const regResult = registerOrRefreshDeviceSession({
-    deviceId: req.deviceId,
-    deviceName: req.deviceName,
-    deviceType: req.deviceType,
-    os: req.os,
-    browser: req.browser,
-    ipAddress: req.ipAddress,
-    businessId: req.businessId,
-    branchId: req.branchId,
-    branchName: req.branchName,
-    userRole: req.userRole,
-    username: req.username,
-  });
-
-  // 2. Displace the decider device session (transfer session to the newly authorized device)
   const deciderSession = store.sessions.find((s) => s.deviceId === params.deciderDeviceId);
   if (deciderSession) {
     deciderSession.status = 'displaced';
@@ -621,18 +644,30 @@ export function decideLoginRequest(params: {
     details: `Acceso autorizado por ${req.decidedByDeviceName}. Sesión transferida a ${req.deviceName}.`,
   });
 
-  writeSessionsFile(store);
+  await saveSessionStore(req.businessId, store);
+
+  const regResult = await registerOrRefreshDeviceSession({
+    deviceId: req.deviceId,
+    deviceName: req.deviceName,
+    deviceType: req.deviceType,
+    os: req.os,
+    browser: req.browser,
+    ipAddress: req.ipAddress,
+    businessId: req.businessId,
+    branchId: req.branchId,
+    branchName: req.branchName,
+    userRole: req.userRole,
+    username: req.username,
+  });
+
   return { success: true, session: regResult.session };
 }
 
-/**
- * Check if a device session is still active or has been displaced
- */
-export function verifyDeviceSessionStatus(
+export async function verifyDeviceSessionStatus(
   deviceId: string,
   businessId: string,
   branchId?: string
-): {
+): Promise<{
   isDisplaced: boolean;
   isBlocked: boolean;
   displacedByDeviceName?: string;
@@ -642,37 +677,66 @@ export function verifyDeviceSessionStatus(
   blockedDevices: BlockedDevice[];
   auditLogs: DeviceAuditLog[];
   pendingRequests: LoginApprovalRequest[];
-} {
-  const store = ensureSessionsFile();
-  const now = new Date().toISOString();
+}> {
+  const store = await loadSessionStore(businessId);
+  const nowMs = Date.now();
+  const now = new Date(nowMs).toISOString();
+
+  let dirty = false;
+
+  // Expire stale sessions (>10 mins without heartbeat)
+  const tenMinutesAgo = nowMs - 10 * 60 * 1000;
+  store.sessions.forEach((s) => {
+    if (s.status === 'active' && s.lastActiveAt && s.deviceId !== deviceId) {
+      if (new Date(s.lastActiveAt).getTime() < tenMinutesAgo) {
+        s.status = 'logged_out';
+        dirty = true;
+      }
+    }
+  });
+
+  // Expire overdue login requests
+  store.loginRequests.forEach((r) => {
+    if (r.status === 'pending' && new Date(r.expiresAt).getTime() < nowMs) {
+      r.status = 'expired';
+      dirty = true;
+    }
+  });
 
   const found = store.sessions.find((s) => s.deviceId === deviceId);
-  const isBlocked = isDeviceBlocked(deviceId) || (found ? found.status === 'blocked' : false);
+  const isBlocked =
+    store.blockedDevices.some((b) => b.deviceId === deviceId) ||
+    (found ? found.status === 'blocked' : false);
 
-  // Update heartbeat if active and not blocked
+  // Throttle heartbeat DB writes to once every 20 seconds per active device
   if (found && found.status === 'active' && !isBlocked) {
-    found.lastActiveAt = now;
-    writeSessionsFile(store);
+    const lastMs = found.lastActiveAt ? new Date(found.lastActiveAt).getTime() : 0;
+    if (nowMs - lastMs > 20000) {
+      found.lastActiveAt = now;
+      dirty = true;
+    }
+  }
+
+  if (dirty) {
+    await saveSessionStore(businessId, store);
   }
 
   const isDisplaced = found ? found.status === 'displaced' : false;
 
-  // Filter active sessions
   const activeSessions = store.sessions.filter((s) => {
     if (s.status !== 'active') return false;
     if (branchId && branchId !== 'all') return s.branchId === branchId;
-    return s.businessId === businessId || businessId === 'clinica-san-rafael';
+    return s.businessId === businessId;
   });
 
-  // Pending requests for this branch
-  const pendingRequests = branchId && branchId !== 'all'
-    ? getPendingRequestsForBranch(branchId)
-    : [];
+  const pendingRequests =
+    branchId && branchId !== 'all'
+      ? store.loginRequests.filter((r) => r.branchId === branchId && r.status === 'pending')
+      : store.loginRequests.filter((r) => r.status === 'pending');
 
-  // Filter audit logs
   const auditLogs = store.auditLogs.filter((l) => {
     if (branchId && branchId !== 'all') return l.branchId === branchId;
-    return l.businessId === businessId || businessId === 'clinica-san-rafael';
+    return l.businessId === businessId;
   });
 
   return {
@@ -688,11 +752,9 @@ export function verifyDeviceSessionStatus(
   };
 }
 
-/**
- * Handle explicit logout
- */
-export function logoutDeviceSession(deviceId: string): void {
-  const store = ensureSessionsFile();
+export async function logoutDeviceSession(deviceId: string, businessId?: string): Promise<void> {
+  const bid = businessId || (await findBusinessIdByDeviceOrRequest({ deviceId })) || '';
+  const store = await loadSessionStore(bid);
   const now = new Date().toISOString();
   const session = store.sessions.find((s) => s.deviceId === deviceId);
 
@@ -715,15 +777,17 @@ export function logoutDeviceSession(deviceId: string): void {
       details: `Cierre voluntario de sesión en ${session.deviceName}`,
     });
 
-    writeSessionsFile(store);
+    await saveSessionStore(session.businessId || bid, store);
   }
 }
 
-/**
- * Remotely revoke a device session (Owner action)
- */
-export function revokeDeviceSession(targetDeviceId: string, revokedBy: string): boolean {
-  const store = ensureSessionsFile();
+export async function revokeDeviceSession(
+  targetDeviceId: string,
+  revokedBy: string,
+  businessId?: string
+): Promise<boolean> {
+  const bid = businessId || (await findBusinessIdByDeviceOrRequest({ deviceId: targetDeviceId })) || '';
+  const store = await loadSessionStore(bid);
   const now = new Date().toISOString();
   const session = store.sessions.find((s) => s.deviceId === targetDeviceId);
 
@@ -747,9 +811,8 @@ export function revokeDeviceSession(targetDeviceId: string, revokedBy: string): 
       details: `Sesión revocada remotamente por la Administración Central (${revokedBy})`,
     });
 
-    writeSessionsFile(store);
+    await saveSessionStore(session.businessId || bid, store);
     return true;
   }
   return false;
 }
-

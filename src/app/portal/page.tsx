@@ -1191,9 +1191,7 @@ export default function PortalPage() {
         const branchId =
           effectiveRole === 'branch_manager' && session.activeBranch
             ? session.activeBranch.id
-            : selectedBranchId !== 'all'
-            ? selectedBranchId
-            : session.business.branches?.[0]?.id || session.business.id;
+            : selectedBranchId || 'all';
         const res = await fetch(
           `/api/portal/sessions?deviceId=${encodeURIComponent(
             deviceInfo.deviceId
