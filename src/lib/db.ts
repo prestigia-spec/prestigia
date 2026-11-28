@@ -1213,6 +1213,93 @@ export async function saveBusinessBranding(
   return business.branding;
 }
 
+export interface OutboundClickEvent {
+  category: 'menu' | 'social';
+  channel: string;
+  branchId?: string;
+  timestamp: string;
+}
+
+export async function recordOutboundClick(
+  businessId: string,
+  branchId: string | undefined,
+  category: 'menu' | 'social',
+  channel: string
+): Promise<OutboundClickEvent | null> {
+  const event: OutboundClickEvent = {
+    category,
+    channel: (channel || category).slice(0, 60),
+    branchId: branchId && branchId !== 'all' ? branchId : undefined,
+    timestamp: new Date().toISOString(),
+  };
+
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? { ...bRow.branding } : {}) as Record<string, any>;
+        const existing: OutboundClickEvent[] = Array.isArray(brandingObj.__outboundClicks) ? brandingObj.__outboundClicks : [];
+        const updated = [...existing, event].slice(-2000);
+        brandingObj.__outboundClicks = updated;
+
+        const { error: updErr } = await supabase
+          .from('businesses')
+          .update({ branding: brandingObj })
+          .eq('id', businessId);
+        if (updErr) {
+          console.warn('Supabase recordOutboundClick error:', updErr.message);
+        }
+        return event;
+      }
+    } catch (err) {
+      console.warn('Supabase recordOutboundClick fallback:', err);
+    }
+  }
+
+  const db = ensureDbFile();
+  const business = db.businesses.find((b) => b.id === businessId);
+  if (!business) return null;
+  const bAny = business as any;
+  const brandingObj = (bAny.branding && typeof bAny.branding === 'object' ? { ...bAny.branding } : {}) as Record<string, any>;
+  const existing: OutboundClickEvent[] = Array.isArray(brandingObj.__outboundClicks) ? brandingObj.__outboundClicks : [];
+  brandingObj.__outboundClicks = [...existing, event].slice(-2000);
+  bAny.branding = brandingObj;
+  writeDbFile(db);
+  return event;
+}
+
+export async function getOutboundClicks(businessId: string, branchId?: string): Promise<OutboundClickEvent[]> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? bRow.branding : {}) as Record<string, any>;
+        const list: OutboundClickEvent[] = Array.isArray(brandingObj.__outboundClicks) ? brandingObj.__outboundClicks : [];
+        return list.filter((ev) => !branchId || branchId === 'all' || !ev.branchId || ev.branchId === branchId);
+      }
+    } catch (err) {
+      console.warn('Supabase getOutboundClicks fallback:', err);
+    }
+  }
+
+  const db = ensureDbFile();
+  const business = db.businesses.find((b) => b.id === businessId);
+  if (!business) return [];
+  const brandingObj = ((business as any).branding && typeof (business as any).branding === 'object' ? (business as any).branding : {}) as Record<string, any>;
+  const list: OutboundClickEvent[] = Array.isArray(brandingObj.__outboundClicks) ? brandingObj.__outboundClicks : [];
+  return list.filter((ev) => !branchId || branchId === 'all' || !ev.branchId || ev.branchId === branchId);
+}
+
 export async function getCampaignParticipants(businessId: string, branchId?: string): Promise<CampaignParticipant[]> {
   const supabase = getSupabase();
   if (supabase) {

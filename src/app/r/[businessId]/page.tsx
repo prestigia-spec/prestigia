@@ -103,12 +103,38 @@ export default function RatingCapturePage() {
   const [demoNotice, setDemoNotice] = useState<string | null>(null);
 
   const handleDemoChannelClick = (e: React.MouseEvent, channelName: string, category: 'social' | 'menu' = 'social') => {
-    // Record outbound click for Prestigia Live Analytics
+    const nowIso = new Date().toISOString();
+
+    // 1. Local fallback (keeps demo mode & same-browser offline continuity)
     if (typeof window !== 'undefined') {
       try {
-        const stored = JSON.parse(localStorage.getItem('prestigia_outbound_metrics') || '{"menu": 0, "social": 0}');
-        stored[category] = (stored[category] || 0) + 1;
-        localStorage.setItem('prestigia_outbound_metrics', JSON.stringify(stored));
+        const parsed = JSON.parse(localStorage.getItem('prestigia_outbound_metrics') || '{}');
+        const history = Array.isArray(parsed.history) ? parsed.history : [];
+        history.push({ category, channel: channelName, timestamp: nowIso });
+        const nextStored = {
+          ...parsed,
+          menuClicks: (Number(parsed.menuClicks) || 0) + (category === 'menu' ? 1 : 0),
+          socialClicks: (Number(parsed.socialClicks) || 0) + (category === 'social' ? 1 : 0),
+          history: history.slice(-200),
+        };
+        localStorage.setItem('prestigia_outbound_metrics', JSON.stringify(nextStored));
+      } catch {}
+    }
+
+    // 2. Real-time persistence to Supabase so Reportes updates immediately for any customer
+    if (business?.businessId && business.businessId !== 'demo') {
+      try {
+        fetch('/api/portal/outbound', {
+          method: 'POST',
+          keepalive: true,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            businessId: business.businessId,
+            branchId: business.branchId,
+            category,
+            channel: channelName,
+          }),
+        }).catch(() => {});
       } catch {}
     }
 

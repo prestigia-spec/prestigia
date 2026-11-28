@@ -1368,6 +1368,7 @@ export default function PortalPage() {
 
   // Google Reviews State
   const [googleReviews, setGoogleReviews] = useState<GoogleReview[]>([]);
+  const [outboundClicks, setOutboundClicks] = useState<Array<{ category: 'menu' | 'social'; channel?: string; branchId?: string; timestamp: string }>>([]);
   const [independentReviews, setIndependentReviews] = useState<GoogleReview[]>(INDEPENDENT_MOCK_GOOGLE_REVIEWS);
   const [loadingGoogleReviews, setLoadingGoogleReviews] = useState(false);
   const [radarFilter, setRadarFilter] = useState<'all' | 'unanswered' | 'answered' | '5stars' | 'critical'>('all');
@@ -3606,6 +3607,17 @@ export default function PortalPage() {
         const dataInc = await resInc.json();
         if (dataInc.success) {
           setIncidents(dataInc.incidents || []);
+        }
+
+        // 4. Outbound Channel Clicks (Menú Digital & Redes Sociales)
+        try {
+          const resOut = await fetch(`/api/portal/outbound?businessId=${session.business.id}${branchParam}&t=${Date.now()}`);
+          const dataOut = await resOut.json();
+          if (dataOut.success && Array.isArray(dataOut.events)) {
+            setOutboundClicks(dataOut.events);
+          }
+        } catch {
+          // ignore transient outbound poll errors
         }
 
         if (isInitialLoad.current) {
@@ -20179,43 +20191,55 @@ export default function PortalPage() {
                       const pctGoogle = totalScans > 0 ? Math.round((countGoogle / safeTotal) * 100) : 0;
 
                       // Dynamic Outbound Exit Channels Tracking (Portafolio / Menú Digital & Redes Sociales)
+                      const filterOutboundByPeriod = (items: Array<{ category?: string; branchId?: string; timestamp?: string }>) => {
+                        const now = new Date();
+                        return items.filter((h) => {
+                          if (selectedBranchId && selectedBranchId !== 'all' && h.branchId && h.branchId !== selectedBranchId) {
+                            return false;
+                          }
+                          if (!h.timestamp) return true;
+                          const hDate = new Date(h.timestamp);
+                          if (reportPeriod === 'daily') {
+                            return hDate.toDateString() === now.toDateString();
+                          } else if (reportPeriod === 'yesterday') {
+                            const y = new Date();
+                            y.setDate(y.getDate() - 1);
+                            return hDate.toDateString() === y.toDateString();
+                          } else if (reportPeriod === 'weekly') {
+                            const weekAgo = new Date();
+                            weekAgo.setDate(weekAgo.getDate() - 7);
+                            return hDate >= weekAgo;
+                          } else if (reportPeriod === 'monthly') {
+                            const monthAgo = new Date();
+                            monthAgo.setDate(monthAgo.getDate() - 30);
+                            return hDate >= monthAgo;
+                          }
+                          return true;
+                        });
+                      };
+
                       let realMenuClicks = 0;
                       let realSocialClicks = 0;
-                      if (typeof window !== 'undefined') {
+
+                      if (outboundClicks.length > 0) {
+                        const filteredRemote = filterOutboundByPeriod(outboundClicks);
+                        realMenuClicks = filteredRemote.filter((h) => h.category === 'menu').length;
+                        realSocialClicks = filteredRemote.filter((h) => h.category === 'social').length;
+                      } else if (typeof window !== 'undefined' && (!session?.business?.id || session.business.id === 'demo')) {
                         try {
                           const rawMetrics = localStorage.getItem('prestigia_outbound_metrics');
                           if (rawMetrics) {
                             const parsed = JSON.parse(rawMetrics);
                             if (Array.isArray(parsed.history) && parsed.history.length > 0) {
-                              const now = new Date();
-                              const filtered = parsed.history.filter((h: any) => {
-                                if (!h.timestamp) return true;
-                                const hDate = new Date(h.timestamp);
-                                if (reportPeriod === 'daily') {
-                                  return hDate.toDateString() === now.toDateString();
-                                } else if (reportPeriod === 'yesterday') {
-                                  const y = new Date();
-                                  y.setDate(y.getDate() - 1);
-                                  return hDate.toDateString() === y.toDateString();
-                                } else if (reportPeriod === 'weekly') {
-                                  const weekAgo = new Date();
-                                  weekAgo.setDate(weekAgo.getDate() - 7);
-                                  return hDate >= weekAgo;
-                                } else if (reportPeriod === 'monthly') {
-                                  const monthAgo = new Date();
-                                  monthAgo.setDate(monthAgo.getDate() - 30);
-                                  return hDate >= monthAgo;
-                                }
-                                return true;
-                              });
-                              realMenuClicks = filtered.filter((h: any) => h.category === 'menu').length;
-                              realSocialClicks = filtered.filter((h: any) => h.category === 'social').length;
+                              const filteredLocal = filterOutboundByPeriod(parsed.history);
+                              realMenuClicks = filteredLocal.filter((h) => h.category === 'menu').length;
+                              realSocialClicks = filteredLocal.filter((h) => h.category === 'social').length;
                             } else {
-                              realMenuClicks = Number(parsed.menuClicks) || 0;
-                              realSocialClicks = Number(parsed.socialClicks) || 0;
+                              realMenuClicks = Number(parsed.menuClicks ?? parsed.menu) || 0;
+                              realSocialClicks = Number(parsed.socialClicks ?? parsed.social) || 0;
                             }
                           }
-                        } catch (e) {
+                        } catch {
                           // ignore
                         }
                       }
@@ -20905,95 +20929,6 @@ export default function PortalPage() {
                     </div>
                   </div>
                 </div>
-
-                {/* SECTION 2.8: AUDITORÍA DE VOZ DEL CLIENTE (5 PILARES) - EXCLUSIVO PLANES ÉLITE & EMPRESARIAL (SENTIMIENTO 360) */}
-                {(effectivePlan === 'elite' || effectivePlan === 'empresarial') && (
-                <div className="space-y-3 print-avoid-break">
-                  <div className="flex items-center justify-between">
-                    <h4 className={`text-sm font-bold uppercase tracking-wider flex items-center gap-2 ${
-                      theme === 'light' ? 'text-slate-900' : 'text-white'
-                    }`}>
-                      <BrainCircuit className="w-4 h-4 text-purple-500" />
-                      <span>{lang === 'en' ? 'Voice of Customer Audit: 5 Universal Pillars' : 'Auditoría de Percepción & Voz del Cliente (5 Pilares)'}</span>
-                    </h4>
-                    <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-purple-500/15 text-purple-600 dark:text-purple-300 border border-purple-500/30">
-                      {session?.business?.category || ind?.venueTerm || 'Sector'}
-                    </span>
-                  </div>
-
-                  <div className={`p-5 rounded-2xl border space-y-4 print-avoid-break ${
-                    theme === 'light' ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#0D1424] border-slate-800'
-                  }`}>
-                    {/* 5 Pillars Horizontal Summary Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                      {computedPillars.map(p => (
-                        <div
-                          key={p.id}
-                          className={`p-3.5 rounded-xl border flex flex-col justify-between space-y-2 ${
-                            theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
-                          }`}
-                        >
-                          <div className="flex items-center justify-between">
-                            <span className={`text-xs font-black truncate ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                              {p.title}
-                            </span>
-                            <span className={`text-sm font-black ${
-                              !p.hasData ? 'text-slate-400' : p.status === 'excellent' ? 'text-emerald-500' : p.status === 'good' ? 'text-amber-500' : 'text-red-500'
-                            }`}>
-                              {p.hasData ? `${p.score}%` : '--'}
-                            </span>
-                          </div>
-
-                          <div className="w-full bg-slate-200 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
-                            <div
-                              className={`h-full rounded-full ${
-                                !p.hasData ? 'bg-slate-400/30' : p.status === 'excellent' ? 'bg-emerald-500' : p.status === 'good' ? 'bg-amber-500' : 'bg-red-500'
-                              }`}
-                              style={{ width: `${p.hasData ? p.score : 0}%` }}
-                            />
-                          </div>
-
-                          <div className="flex items-center justify-between text-[9px] font-bold">
-                            <span className={
-                              !p.hasData ? 'text-slate-400' : p.status === 'excellent' ? 'text-emerald-600' : p.status === 'good' ? 'text-amber-600' : 'text-red-600'
-                            }>
-                              ● {!p.hasData ? (lang === 'en' ? 'Pending' : 'En Recopilación') : p.status === 'excellent' ? (lang === 'en' ? 'Strength' : 'Fortaleza') : p.status === 'good' ? (lang === 'en' ? 'Stable' : 'Estable') : (lang === 'en' ? 'Attention' : 'Atención')}
-                            </span>
-                            <span className="opacity-60">{p.trendDiff}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Executive Findings & Action Plan Summary for Board */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-slate-200 dark:border-slate-800/80 text-xs">
-                      <div className="flex items-start gap-2">
-                        <span className="text-emerald-500 font-bold shrink-0">🏆</span>
-                        <div>
-                          <strong className={theme === 'light' ? 'text-slate-900' : 'text-white'}>
-                            {lang === 'en' ? 'Greatest Asset:' : 'Mayor Fortaleza Reconocida:'}
-                          </strong>{' '}
-                          <span className={theme === 'light' ? 'text-slate-700' : 'text-slate-300'}>
-                            {topStrengths[0]?.title} ({topStrengths[0]?.score ?? 90}% {lang === 'en' ? 'positive mentions' : 'satisfacción'}).
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex items-start gap-2">
-                        <span className="text-amber-500 font-bold shrink-0">⚠️</span>
-                        <div>
-                          <strong className={theme === 'light' ? 'text-slate-900' : 'text-white'}>
-                            {lang === 'en' ? 'Shielded Friction Area:' : 'Punto de Fricción Escudado:'}
-                          </strong>{' '}
-                          <span className={theme === 'light' ? 'text-slate-700' : 'text-slate-300'}>
-                            {topFriction?.title} ({100 - (topFriction?.score ?? 50)}% {lang === 'en' ? 'private friction averted' : 'de observaciones privadas contenidas'}).
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                )}
 
                 {/* Print Dossier Executive Footer for Plan Independiente (closes Page 2 on print) */}
                 {effectivePlan === 'independiente' && (
