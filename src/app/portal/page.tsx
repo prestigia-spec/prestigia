@@ -2641,14 +2641,14 @@ export default function PortalPage() {
   const [campaignData, setCampaignData] = useState<SatisfactionCampaign>({
     id: 'camp-default',
     businessId: 'default',
-    campaignCode: 'CAMP-2026-SEP-01',
+    campaignCode: 'CLUB-VIP',
     campaignType: 'general',
     duration: '30_days',
     title: 'Campaña de Satisfacción del Mes',
     reward: 'Bono de Experiencia VIP / Compra valorado en $150.000 COP',
     winnersCount: 1,
-    active: true,
-    drawDate: '30 de Septiembre de 2026',
+    active: false,
+    drawDate: '',
     terms: 'Válido para clientes registrados este mes que califiquen su experiencia.',
   });
   const [isSavingCampaign, setIsSavingCampaign] = useState(false);
