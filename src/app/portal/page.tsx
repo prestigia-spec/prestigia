@@ -6954,16 +6954,26 @@ export default function PortalPage() {
     const qrUrl = reactivationTargetUrl;
     const ind = getIndustryLabels(session?.business?.category, lang);
 
+    const isCampaignActive = Boolean(campaignData?.active);
     const vipReward = campaignData?.reward || (lang === 'en' ? 'our VIP Club monthly giveaway' : 'el gran sorteo del mes');
     const winnersNote = (campaignData?.winnersCount && campaignData.winnersCount > 1)
       ? (lang === 'en' ? ` (¡There will be ${campaignData.winnersCount} lucky winners!)` : ` (¡Habrá ${campaignData.winnersCount} afortunados ganadores!)`)
       : '';
 
-    const incentiveText = lang === 'en'
-      ? `🎟️ By leaving your rating, you will automatically enter this month's VIP Giveaway: *${vipReward}*${winnersNote}! 🍀✨`
-      : `🎟️ ¡Al calificar quedarás participando automáticamente en nuestro Sorteo VIP del Mes: *${vipReward}*${winnersNote}! 🍀✨`;
+    const incentiveText = isCampaignActive
+      ? (lang === 'en'
+          ? `🎟️ By leaving your rating, you will automatically enter this month's VIP Giveaway: *${vipReward}*${winnersNote}! 🍀✨`
+          : `🎟️ ¡Al calificar quedarás participando automáticamente en nuestro Sorteo VIP del Mes: *${vipReward}*${winnersNote}! 🍀✨`)
+      : (lang === 'en'
+          ? `🎁 Join our *VIP Club* after rating to receive exclusive promotions, discounts, and upcoming giveaways! ✨`
+          : `🎁 ¡Al calificar podrás unirte a nuestro *Club VIP* para recibir promociones exclusivas, descuentos y próximos sorteos! ✨`);
 
     if (reactivationTone === 'vip') {
+      if (!isCampaignActive) {
+        return lang === 'en'
+          ? `Hello ${customerName}! 🎁✨ Greetings from *${venueName}*.\n\nWe want to thank you for choosing us by inviting you to our *VIP Benefits Club*, where you get exclusive offers and priority entry to upcoming giveaways.\n\nRate your experience in this quick 30-second link:\n👉 ${qrUrl}\n\nWe look forward to seeing you soon! 🌟`
+          : `¡Hola ${customerName}! 🎁✨ Un cordial saludo de parte de *${venueName}*.\n\nQueremos agradecer tu preferencia invitándote a nuestro *Club de Beneficios VIP*, donde recibirás promociones exclusivas y acceso a próximos sorteos.\n\nCalifica tu experiencia en este breve enlace de 30 segundos:\n👉 ${qrUrl}\n\n¡Esperamos verte muy pronto! 🌟`;
+      }
       return lang === 'en'
         ? `Hello ${customerName}! 🎟️✨ Greetings from *${venueName}*.\n\nWe want to thank you for choosing us by reserving an exclusive entry for you in this month's VIP Giveaway: *${vipReward}*${winnersNote}!\n\nTo confirm your entry, simply rate your experience in this quick 30-second link:\n👉 ${qrUrl}\n\nBest of luck and we look forward to seeing you soon! 🍀🌟`
         : `¡Hola ${customerName}! 🎟️✨ Un cordial saludo de parte de *${venueName}*.\n\nQueremos agradecer tu preferencia reservando un cupo exclusivo para ti en nuestro Sorteo VIP de este mes: *${vipReward}*${winnersNote}.\n\nPara confirmar tu participación, solo califica tu experiencia en este breve enlace de 30 segundos:\n👉 ${qrUrl}\n\n¡Te deseamos muchísima suerte y esperamos verte muy pronto! 🍀🌟`;
