@@ -1917,6 +1917,13 @@ export default function PortalPage() {
   const [sentimentAiAdviceCopied, setSentimentAiAdviceCopied] = useState<boolean>(false);
   const [isRegeneratingSentimentAi, setIsRegeneratingSentimentAi] = useState<boolean>(false);
   const [sentimentAiIteration, setSentimentAiIteration] = useState<number>(0);
+  const [liveSentimentAi, setLiveSentimentAi] = useState<{
+    macro: string;
+    strengthsAnalysis: string;
+    frictionAnalysis: string;
+    shockProtocols: { num: string; title: string; responsible: string; action: string; contingency: string; kpi: string }[];
+  } | null>(null);
+  const [liveSentimentProvider, setLiveSentimentProvider] = useState<string>('');
   const [sentimentSourceFilter, setSentimentSourceFilter] = useState<'all' | 'google' | 'whatsapp'>('all');
   const [sentimentSearchQuery, setSentimentSearchQuery] = useState<string>('');
   const [sentimentToneFilter, setSentimentToneFilter] = useState<'all' | 'positive' | 'negative'>('all');
@@ -4584,18 +4591,163 @@ export default function PortalPage() {
 
   const getStrategicAiAdvice = (weakPillar: typeof computedPillars[0] | undefined, iteration: number) => {
     const isEn = lang === 'en';
-    const bizCat = session?.business?.category || (isEn ? 'Craft Burger & Signature Cocktails' : 'Hamburguesería Artesanal & Coctelería');
+    const isDemoBurguesia = session?.business?.id === 'la-burguesia' || session?.business?.id === 'demo';
+    const bizCat = session?.business?.category || (isEn ? 'Commercial & Services' : 'Comercio & Servicios');
     const bizName = session?.business?.name || (isEn ? 'Your Business' : 'Tu Negocio');
     const branchName = selectedBranchId === 'all'
       ? (isEn ? 'all operating branches' : 'todas las sedes operativas')
       : session?.branches?.find(b => b.id === selectedBranchId)?.name || '';
-    const weakTitle = weakPillar?.title || (isEn ? 'Kitchen Speed & Order Delivery' : 'Tiempos de Cocina & Entrega');
-    const weakScore = weakPillar?.score ?? 46;
+    const weakTitle = weakPillar?.hasData ? weakPillar.title : (isEn ? 'No friction detected yet' : 'Sin fricciones detectadas aún');
+    const weakScore = weakPillar?.hasData && weakPillar?.score !== null ? weakPillar.score : 0;
     const activePillars = computedPillars.filter(p => p.hasData && p.score !== null);
     const avgScore = activePillars.length > 0
       ? Math.round(activePillars.reduce((a, b) => a + (b.score || 0), 0) / activePillars.length)
-      : 78;
+      : 0;
     const totalOpinions = branchGoogleReviews.length + branchFeedbacks.length;
+
+    if (!isDemoBurguesia) {
+      const realStaffMap: Record<string, { name: string; role: string; mentions: number; praise: string }> = {};
+      branchFeedbacks.forEach((f) => {
+        if (f.attendedBy && f.attendedBy.trim()) {
+          const k = f.attendedBy.trim().toLowerCase();
+          if (!realStaffMap[k]) {
+            realStaffMap[k] = {
+              name: f.attendedBy.trim(),
+              role: isEn ? 'Service Staff (Smart QR)' : 'Colaborador Registrado (QR)',
+              mentions: 0,
+              praise: isEn ? 'Mentioned in private customer traceability.' : 'Registrado en trazabilidad de atención en sala.',
+            };
+          }
+          realStaffMap[k].mentions += 1;
+        }
+      });
+      const realStaff = Object.values(realStaffMap);
+
+      const recentComplaints = branchFeedbacks
+        .slice(0, 3)
+        .map((f) => `"${(f.complaintReason || '').trim()}"`)
+        .filter((s) => s !== '""')
+        .join(', ');
+
+      const fallbackMacro = totalOpinions === 0
+        ? (isEn
+            ? `No public reviews or private feedback have been recorded yet for ${bizName}. Once customers scan your Smart QR or Google Maps reviews sync, Prestigia AI will generate a live operational diagnosis.`
+            : `Aún no hay reseñas públicas ni quejas privadas registradas para ${bizName}. Cuando los clientes escaneen tu Smart QR o sincronices Google Maps, Prestigia IA generará un diagnóstico operativo en vivo.`)
+        : (isEn
+            ? `Real-time cross-analysis of ${totalOpinions} customer voices (${branchGoogleReviews.length} Google Maps reviews and ${branchFeedbacks.length} private feedback tickets) for ${bizName} (${bizCat}) shows a current Health Index of ${avgScore}%.`
+            : `El análisis en tiempo real de ${totalOpinions} opiniones reales (${branchGoogleReviews.length} reseñas en Google Maps y ${branchFeedbacks.length} quejas privadas) para ${bizName} (${bizCat}) refleja un Índice de Salud de ${avgScore}%.`);
+
+      const fallbackStrength = topStrengths[0]?.hasData
+        ? (isEn
+            ? `Top evaluated pillar is ${topStrengths[0].title} (${topStrengths[0].score}% across ${topStrengths[0].totalMentions} mentions).`
+            : `El pilar mejor posicionado actualmente es ${topStrengths[0].title} (${topStrengths[0].score}% en ${topStrengths[0].totalMentions} opiniones).`)
+        : (isEn
+            ? 'Awaiting positive Google Maps reviews to identify top customer-praised strengths.'
+            : 'En recopilación de reseñas positivas para identificar las fortalezas más elogiadas por tus clientes.');
+
+      const fallbackFriction = branchFeedbacks.length > 0
+        ? (isEn
+            ? `Private containment captured ${branchFeedbacks.length} ticket(s) before reaching Google Maps${recentComplaints ? `, highlighting: ${recentComplaints}` : ''}. Priority pillar: ${weakTitle} (${weakScore}%).`
+            : `El canal de contención privada retuvo ${branchFeedbacks.length} inconformidad(es) antes de Google Maps${recentComplaints ? `, destacando: ${recentComplaints}` : ''}. Pilar prioritario: ${weakTitle} (${weakScore}%).`)
+        : (isEn ? 'Zero friction tickets recorded so far.' : 'Sin fricciones privadas registradas hasta el momento.');
+
+      const executiveDiagnosis = {
+        macro: liveSentimentAi?.macro || fallbackMacro,
+        strengthsAnalysis: liveSentimentAi?.strengthsAnalysis || fallbackStrength,
+        frictionAnalysis: liveSentimentAi?.frictionAnalysis || fallbackFriction,
+      };
+
+      const shockProtocols = liveSentimentAi?.shockProtocols && liveSentimentAi.shockProtocols.length > 0
+        ? liveSentimentAi.shockProtocols
+        : [
+            {
+              num: '01',
+              title: isEn ? `Immediate Follow-Up on ${weakTitle}` : `Atención Prioritaria en ${weakTitle}`,
+              responsible: isEn ? 'Branch Manager / Shift Lead' : 'Gerente / Encargado de Sede',
+              action: isEn
+                ? `Review the ${branchFeedbacks.length} private ticket(s) in Private Containment and resolve root causes reported by customers.`
+                : `Revisar las ${branchFeedbacks.length} queja(s) en Contención Privada${recentComplaints ? ` (${recentComplaints})` : ''} y corregir la causa raíz operativa en sala.`,
+              contingency: isEn
+                ? 'Use AI WhatsApp Rescue to contact dissatisfied customers within the configured SLA.'
+                : 'Usar Rescate con IA por WhatsApp para contactar al cliente dentro del SLA configurado.',
+              kpi: isEn ? '100% private ticket resolution' : '100% de quejas privadas atendidas',
+            },
+            {
+              num: '02',
+              title: isEn ? 'Proactive 5★ Review Activation' : 'Activación Proactiva de Reseñas 5★',
+              responsible: isEn ? 'Frontline Team & Reception' : 'Equipo de Atención & Recepción',
+              action: isEn
+                ? 'Invite satisfied customers to scan the Smart QR and join the VIP Club after service.'
+                : 'Invitar a los clientes satisfechos a escanear el Smart QR al finalizar su experiencia para sumar reseñas en Google Maps.',
+              contingency: isEn
+                ? 'Send Reactivate 5★ WhatsApp invitations to opted-in Habeas Data contacts.'
+                : 'Enviar invitaciones desde Reactivar 5★ a los contactos registrados en Habeas Data.',
+              kpi: isEn ? 'Weekly growth in verified 5★ reviews' : 'Crecimiento semanal de reseñas 5★ reales',
+            },
+          ];
+
+      const detailedPillarsRoadmap = computedPillars.map((p) => ({
+        ...p,
+        evidence: p.hasData
+          ? (isEn
+              ? `${p.totalMentions} mention(s) detected (${p.posCount} positive, ${p.negCount} negative) with ${p.score}% health.`
+              : `${p.totalMentions} mención(es) analizada(s) (${p.posCount} positiva(s), ${p.negCount} negativa(s)) con ${p.score}% de salud.`)
+          : (isEn ? 'No mentions recorded in this pillar yet.' : 'Aún no se registran menciones en este pilar.'),
+        immediateAction: p.hasData && p.negCount > 0
+          ? (isEn ? `Address recent feedback affecting ${p.title}.` : `Atender las observaciones recientes reportadas en ${p.title}.`)
+          : (isEn ? `Maintain service standards and gather customer feedback.` : `Mantener estándar de servicio y continuar recopilando opiniones.`),
+        sopProcedure: isEn ? 'Weekly review of Private Containment & Google Radar.' : 'Revisión semanal de Contención Privada y Radar Google.',
+        targetKpi: p.hasData ? `${Math.min(100, (p.score || 0) + 15)}% ${isEn ? 'target' : 'meta operativa'}` : (isEn ? 'Collect initial data' : 'Recopilar datos base'),
+        owner: branchName || (isEn ? 'Branch Management' : 'Gerencia de Sede'),
+      }));
+
+      const impactProjections = {
+        ratingTarget: branchGoogleReviews.length > 0 ? `${radarAvgRating}★` : '—',
+        complaintTarget: `${branchFeedbacks.filter((f) => f.status === 'pending').length} ${isEn ? 'pending' : 'pendientes'}`,
+        retentionTarget: `${reactivationContacts.length} Habeas Data`,
+        revenueTarget: `$${(branchFeedbacks.length * 400000).toLocaleString()} COP`,
+        googleRating: branchGoogleReviews.length > 0 ? `${radarAvgRating}★ (${branchGoogleReviews.length} ${isEn ? 'reviews' : 'reseñas'})` : (isEn ? 'Awaiting Google Maps reviews' : 'Esperando reseñas en Google Maps'),
+        complaintReduction: `${branchFeedbacks.length} ${isEn ? 'complaints shielded privately' : 'quejas contenidas en privado'}`,
+        guestRetention: `${reactivationContacts.length} ${isEn ? 'contacts in Habeas Data VIP database' : 'clientes fidelizados en Habeas Data'}`,
+        revenueProtected: `$${(branchFeedbacks.length * 400000).toLocaleString()} COP ${isEn ? 'estimated protected revenue' : 'estimados en facturación protegida'}`,
+        summaryBadge: liveSentimentProvider
+          ? `✨ ${liveSentimentProvider}`
+          : (isEn ? `${totalOpinions} real voices analyzed` : `${totalOpinions} opiniones reales analizadas`),
+        rationale: isEn
+          ? 'Metrics strictly calculated from real Google Maps reviews, Smart QR private feedback, and Habeas Data contacts registered in this account.'
+          : 'Métricas calculadas estrictamente a partir de las reseñas reales en Google Maps, quejas privadas del Smart QR y contactos Habeas Data de esta cuenta.',
+      };
+
+      const branchTitleSuffix = selectedBranchId === 'all'
+        ? (isEn ? ' (Brand Consolidated)' : ' (Consolidado de Marca)')
+        : ` (${branchName})`;
+
+      return {
+        title: isEn
+          ? `360° AI Operational Diagnosis for ${bizName}${branchTitleSuffix}`
+          : `Diagnóstico Operativo IA 360° para ${bizName}${branchTitleSuffix}`,
+        bizName,
+        bizCat,
+        branchName: branchName || (isEn ? 'All Branches' : 'Todas las Sedes'),
+        auditStats: {
+          totalReviews: branchGoogleReviews.length,
+          totalFeedbacks: branchFeedbacks.length,
+          totalCombined: totalOpinions,
+          globalApproval: avgScore,
+          activePillarsCount: activePillars.length,
+          topStrengthTitle: topStrengths[0]?.hasData ? topStrengths[0].title : (isEn ? 'No data yet' : 'Sin datos aún'),
+          topStrengthScore: topStrengths[0]?.hasData && topStrengths[0]?.score !== null ? topStrengths[0].score : 0,
+          topFrictionTitle: weakTitle,
+          topFrictionScore: weakScore,
+        },
+        executiveDiagnosis,
+        shockProtocols,
+        detailedPillarsRoadmap,
+        recognizedStaff: realStaff,
+        impactProjections,
+        projectedImpact: impactProjections.summaryBadge,
+      };
+    }
 
     // Staff champions recognized in customer reviews - Scoped dynamically by branch
     const recognizedStaff = (() => {
@@ -16700,7 +16852,38 @@ export default function PortalPage() {
                   <div className="flex items-center gap-2 ml-auto sm:ml-0 flex-wrap">
                     <button
                       type="button"
-                      onClick={() => setIsStrategicPlanModalOpen(true)}
+                      onClick={async () => {
+                        setIsStrategicPlanModalOpen(true);
+                        if (!liveSentimentAi && (branchGoogleReviews.length + branchFeedbacks.length > 0)) {
+                          setIsRegeneratingSentimentAi(true);
+                          try {
+                            const activePillars = computedPillars.filter(p => p.hasData && p.score !== null);
+                            const avgScoreVal = activePillars.length > 0
+                              ? Math.round(activePillars.reduce((a, b) => a + (b.score || 0), 0) / activePillars.length)
+                              : 0;
+                            const res = await fetch('/api/portal/ai-sentiment-360', {
+                              method: 'POST',
+                              headers: { 'Content-Type': 'application/json' },
+                              body: JSON.stringify({
+                                businessName: session?.business?.name,
+                                category: session?.business?.category,
+                                branchName: selectedBranchId === 'all' ? 'Todas las Sedes' : (session?.branches?.find(b => b.id === selectedBranchId)?.name || 'Sede Principal'),
+                                lang,
+                                avgScore: avgScoreVal,
+                                googleReviews: branchGoogleReviews.slice(0, 15).map(r => ({ rating: r.rating, text: r.text })),
+                                feedbacks: branchFeedbacks.slice(0, 15).map(f => ({ rating: f.rating, complaintReason: f.complaintReason, attendedBy: f.attendedBy })),
+                                pillars: computedPillars.map(p => ({ title: p.title, hasData: p.hasData, score: p.score, totalMentions: p.totalMentions })),
+                              }),
+                            });
+                            const data = await res.json();
+                            if (res.ok && data?.diagnosis) {
+                              setLiveSentimentAi(data.diagnosis);
+                              setLiveSentimentProvider(data.provider || 'Google Gemini');
+                            }
+                          } catch {}
+                          setIsRegeneratingSentimentAi(false);
+                        }
+                      }}
                       className="px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white flex items-center gap-1.5 transition active:scale-95 shadow-md shadow-purple-600/25 cursor-pointer"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
@@ -16709,12 +16892,35 @@ export default function PortalPage() {
 
                     <button
                       type="button"
-                      onClick={() => {
+                      onClick={async () => {
                         setIsRegeneratingSentimentAi(true);
-                        setTimeout(() => {
-                          setSentimentAiIteration(prev => prev + 1);
-                          setIsRegeneratingSentimentAi(false);
-                        }, 500);
+                        try {
+                          const activePillars = computedPillars.filter(p => p.hasData && p.score !== null);
+                          const avgScoreVal = activePillars.length > 0
+                            ? Math.round(activePillars.reduce((a, b) => a + (b.score || 0), 0) / activePillars.length)
+                            : 0;
+                          const res = await fetch('/api/portal/ai-sentiment-360', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                              businessName: session?.business?.name,
+                              category: session?.business?.category,
+                              branchName: selectedBranchId === 'all' ? 'Todas las Sedes' : (session?.branches?.find(b => b.id === selectedBranchId)?.name || 'Sede Principal'),
+                              lang,
+                              avgScore: avgScoreVal,
+                              googleReviews: branchGoogleReviews.slice(0, 15).map(r => ({ rating: r.rating, text: r.text })),
+                              feedbacks: branchFeedbacks.slice(0, 15).map(f => ({ rating: f.rating, complaintReason: f.complaintReason, attendedBy: f.attendedBy })),
+                              pillars: computedPillars.map(p => ({ title: p.title, hasData: p.hasData, score: p.score, totalMentions: p.totalMentions })),
+                            }),
+                          });
+                          const data = await res.json();
+                          if (res.ok && data?.diagnosis) {
+                            setLiveSentimentAi(data.diagnosis);
+                            setLiveSentimentProvider(data.provider || 'Google Gemini');
+                          }
+                        } catch {}
+                        setSentimentAiIteration(prev => prev + 1);
+                        setIsRegeneratingSentimentAi(false);
                       }}
                       disabled={isRegeneratingSentimentAi}
                       className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition flex items-center gap-1.5 cursor-pointer active:scale-95 ${
@@ -16809,10 +17015,12 @@ export default function PortalPage() {
                       </div>
                     </div>
                     <div className="text-base font-black text-amber-500 truncate">
-                      {topFriction?.title || 'Tiempos'}
+                      {topFriction?.hasData ? topFriction.title : (lang === 'en' ? 'No friction yet' : 'Sin fricciones aún')}
                     </div>
                     <p className="text-[10px] text-amber-600 dark:text-amber-400 font-bold mt-1">
-                      {topFriction?.score}% {lang === 'en' ? 'health' : 'salud operativa'}
+                      {topFriction?.hasData && topFriction?.score !== null
+                        ? `${topFriction.score}% ${lang === 'en' ? 'health' : 'salud operativa'}`
+                        : (lang === 'en' ? 'Waiting for reviews' : 'Esperando opiniones')}
                     </p>
                   </div>
                 </div>
