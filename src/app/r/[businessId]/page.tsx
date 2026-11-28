@@ -561,9 +561,9 @@ export default function RatingCapturePage() {
               }`}
             >
               <svg className="w-3.5 h-2.5 rounded-[2px] shrink-0" viewBox="0 0 640 480" aria-hidden="true">
-                <path fill="#fcdd09" d="M0 0h640v240H0z"/>
-                <path fill="#003893" d="M0 240h640v120H0z"/>
-                <path fill="#ce1126" d="M0 360h640v120H0z"/>
+                <path fill="#AA151B" d="M0 0h640v120H0z"/>
+                <path fill="#F1BF00" d="M0 120h640v240H0z"/>
+                <path fill="#AA151B" d="M0 360h640v120H0z"/>
               </svg>
               <span>ES</span>
             </button>
