@@ -2609,6 +2609,14 @@ export default function PortalPage() {
               });
           const upgradedParsed = filtered.map((c: ReactivationContact) => ({
             ...c,
+            invitedCampaignCode: !isDemoBiz && c.invitedCampaignCode === 'CAMP-2026-SEP-01' ? 'CLUB-VIP' : c.invitedCampaignCode,
+            campaignHistory: !isDemoBiz && Array.isArray(c.campaignHistory)
+              ? c.campaignHistory.map((h) =>
+                  h.campaignCode === 'CAMP-2026-SEP-01'
+                    ? { ...h, campaignCode: 'CLUB-VIP', campaignTitle: 'Club VIP & Promociones' }
+                    : h
+                )
+              : c.campaignHistory,
             branchId: c.branchId || session?.branches[0]?.id,
             branchName: c.branchName || session?.branches[0]?.name,
           }));
@@ -7137,7 +7145,7 @@ export default function PortalPage() {
     window.open(waUrl, '_blank');
 
     const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
-    const code = campaignData?.campaignCode || 'CAMP-2026-SEP-01';
+    const code = campaignData?.active ? (campaignData?.campaignCode || 'SORTEO-VIP') : 'CLUB-VIP';
 
     setReactivationContacts((prev) =>
       prev.map((c) => {
