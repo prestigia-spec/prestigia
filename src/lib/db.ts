@@ -1028,6 +1028,29 @@ export async function getCampaign(
   businessId: string,
   branchId?: string
 ): Promise<SatisfactionCampaign | null> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? bRow.branding : {}) as Record<string, any>;
+        if (branchId && branchId !== 'all' && brandingObj.__branchCampaigns?.[branchId]) {
+          return brandingObj.__branchCampaigns[branchId] as SatisfactionCampaign;
+        }
+        if (brandingObj.__campaign) {
+          return brandingObj.__campaign as SatisfactionCampaign;
+        }
+        return null;
+      }
+    } catch (err) {
+      console.warn('Supabase getCampaign fallback:', err);
+    }
+  }
+
   const db = ensureDbFile();
   const business = db.businesses.find((b) => b.id === businessId);
   if (!business) return null;
@@ -1046,11 +1069,81 @@ export async function saveCampaign(
   campaignData: Partial<SatisfactionCampaign>,
   branchId?: string
 ): Promise<SatisfactionCampaign> {
+  const targetBranch = branchId && branchId !== 'all' ? branchId : undefined;
+
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('id, name, branding')
+        .eq('id', businessId)
+        .maybeSingle();
+
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? { ...bRow.branding } : {}) as Record<string, any>;
+        const defaultReward = bRow.name
+          ? `Bono de Experiencia VIP en ${bRow.name} valorado en $150.000 COP`
+          : 'Bono de Experiencia VIP / Compra valorado en $150.000 COP';
+        const defaultTerms = 'Válido para clientes registrados este mes que califiquen su experiencia.';
+
+        const existing = targetBranch
+          ? brandingObj.__branchCampaigns?.[targetBranch] || brandingObj.__campaign || {
+              id: `camp-${targetBranch}-${Date.now()}`,
+              businessId,
+              branchId: targetBranch,
+              title: 'Campaña de Satisfacción del Mes',
+              reward: defaultReward,
+              active: false,
+              drawDate: '',
+              terms: defaultTerms,
+            }
+          : brandingObj.__campaign || {
+              id: `camp-${Date.now()}`,
+              businessId,
+              title: 'Campaña de Satisfacción del Mes',
+              reward: defaultReward,
+              active: false,
+              drawDate: '',
+              terms: defaultTerms,
+            };
+
+        const updated: SatisfactionCampaign = {
+          ...existing,
+          ...campaignData,
+          businessId,
+          branchId: targetBranch,
+          updatedAt: new Date().toISOString(),
+        };
+
+        if (targetBranch) {
+          brandingObj.__branchCampaigns = {
+            ...(brandingObj.__branchCampaigns || {}),
+            [targetBranch]: updated,
+          };
+        } else {
+          brandingObj.__campaign = updated;
+        }
+
+        const { error: updErr } = await supabase
+          .from('businesses')
+          .update({ branding: brandingObj })
+          .eq('id', businessId);
+
+        if (updErr) {
+          throw new Error(`Supabase saveCampaign failed: ${updErr.message}`);
+        }
+        return updated;
+      }
+    } catch (err) {
+      console.error('Supabase saveCampaign error:', err);
+      throw err;
+    }
+  }
+
   const db = ensureDbFile();
   const business = db.businesses.find((b) => b.id === businessId);
   if (!business) throw new Error('Business not found');
-
-  const targetBranch = branchId && branchId !== 'all' ? branchId : undefined;
 
   const defaultReward = business.name
     ? `Bono de Experiencia VIP en ${business.name} valorado en $150.000 COP`
@@ -1064,8 +1157,8 @@ export async function saveCampaign(
         branchId: targetBranch,
         title: 'Campaña de Satisfacción del Mes',
         reward: defaultReward,
-        active: true,
-        drawDate: '30 de Septiembre de 2026',
+        active: false,
+        drawDate: '',
         terms: defaultTerms,
       }
     : business.campaign || {
@@ -1073,8 +1166,8 @@ export async function saveCampaign(
         businessId,
         title: 'Campaña de Satisfacción del Mes',
         reward: defaultReward,
-        active: true,
-        drawDate: '30 de Septiembre de 2026',
+        active: false,
+        drawDate: '',
         terms: defaultTerms,
       };
 
@@ -1121,6 +1214,27 @@ export async function saveBusinessBranding(
 }
 
 export async function getCampaignParticipants(businessId: string, branchId?: string): Promise<CampaignParticipant[]> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? bRow.branding : {}) as Record<string, any>;
+        const list: CampaignParticipant[] = Array.isArray(brandingObj.__campaignParticipants) ? brandingObj.__campaignParticipants : [];
+        return list.filter((p) => {
+          if (branchId && branchId !== 'all' && p.branchId !== branchId) return false;
+          return true;
+        });
+      }
+    } catch (err) {
+      console.warn('Supabase getCampaignParticipants fallback:', err);
+    }
+  }
+
   const db = ensureDbFile();
   return (db.campaignParticipants || []).filter((p) => {
     if (p.businessId !== businessId) return false;
@@ -1132,6 +1246,41 @@ export async function getCampaignParticipants(businessId: string, branchId?: str
 export async function addCampaignParticipant(
   data: Omit<CampaignParticipant, 'id' | 'registeredAt'>
 ): Promise<CampaignParticipant> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', data.businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? { ...bRow.branding } : {}) as Record<string, any>;
+        const list: CampaignParticipant[] = Array.isArray(brandingObj.__campaignParticipants) ? [...brandingObj.__campaignParticipants] : [];
+        const existing = list.find(
+          (p) => p.customerPhone.replace(/[^0-9]/g, '') === data.customerPhone.replace(/[^0-9]/g, '')
+        );
+        if (existing) return existing;
+
+        const newParticipant: CampaignParticipant = {
+          ...data,
+          id: `part-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
+          registeredAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+        };
+        list.unshift(newParticipant);
+        brandingObj.__campaignParticipants = list;
+
+        await supabase
+          .from('businesses')
+          .update({ branding: brandingObj })
+          .eq('id', data.businessId);
+        return newParticipant;
+      }
+    } catch (err) {
+      console.error('Supabase addCampaignParticipant error:', err);
+    }
+  }
+
   const db = ensureDbFile();
   if (!db.campaignParticipants) db.campaignParticipants = [];
 
@@ -1159,6 +1308,32 @@ export async function markCampaignWinner(
   participantId: string,
   notifiedAt?: string
 ): Promise<CampaignParticipant | null> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: bRows } = await supabase.from('businesses').select('id, branding');
+      if (Array.isArray(bRows)) {
+        for (const row of bRows) {
+          const brandingObj = (row.branding && typeof row.branding === 'object' ? { ...row.branding } : {}) as Record<string, any>;
+          const list: CampaignParticipant[] = Array.isArray(brandingObj.__campaignParticipants) ? [...brandingObj.__campaignParticipants] : [];
+          const idx = list.findIndex((p) => p.id === participantId);
+          if (idx !== -1) {
+            list[idx] = {
+              ...list[idx],
+              isWinner: true,
+              ...(notifiedAt ? { winnerNotifiedAt: notifiedAt } : {}),
+            };
+            brandingObj.__campaignParticipants = list;
+            await supabase.from('businesses').update({ branding: brandingObj }).eq('id', row.id);
+            return list[idx];
+          }
+        }
+      }
+    } catch (err) {
+      console.error('Supabase markCampaignWinner error:', err);
+    }
+  }
+
   const db = ensureDbFile();
   if (!db.campaignParticipants) return null;
   const participant = db.campaignParticipants.find((p) => p.id === participantId);
@@ -1172,6 +1347,25 @@ export async function markCampaignWinner(
 }
 
 export async function clearCampaignParticipants(businessId: string): Promise<void> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? { ...bRow.branding } : {}) as Record<string, any>;
+        brandingObj.__campaignParticipants = [];
+        await supabase.from('businesses').update({ branding: brandingObj }).eq('id', businessId);
+        return;
+      }
+    } catch (err) {
+      console.error('Supabase clearCampaignParticipants error:', err);
+    }
+  }
+
   const db = ensureDbFile();
   if (db.campaignParticipants) {
     db.campaignParticipants = db.campaignParticipants.filter((p) => p.businessId !== businessId);

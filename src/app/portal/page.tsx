@@ -7371,14 +7371,14 @@ export default function PortalPage() {
 
 
   // Satisfaction Campaign & Giveaway Handlers (Pro & Élite)
-  const fetchCampaignData = async (businessId: string, branchId?: string) => {
+  const fetchCampaignData = async (businessId: string, branchId?: string, participantsOnly = false) => {
     try {
       const url = branchId && branchId !== 'all'
-        ? `/api/portal/campaign?businessId=${encodeURIComponent(businessId)}&branchId=${encodeURIComponent(branchId)}`
-        : `/api/portal/campaign?businessId=${encodeURIComponent(businessId)}`;
-      const res = await fetch(url);
+        ? `/api/portal/campaign?businessId=${encodeURIComponent(businessId)}&branchId=${encodeURIComponent(branchId)}&t=${Date.now()}`
+        : `/api/portal/campaign?businessId=${encodeURIComponent(businessId)}&t=${Date.now()}`;
+      const res = await fetch(url, { cache: 'no-store' });
       const data = await res.json();
-      if (data.success && data.campaign) {
+      if (!participantsOnly && data.success && data.campaign) {
         setCampaignData((prev) => ({
           ...prev,
           ...data.campaign,
@@ -7428,10 +7428,10 @@ export default function PortalPage() {
     fetchCampaignData(bizId, brId);
     fetchBrandingData(bizId);
 
-    // Auto-refresh every 5 seconds when in Sorteos or Reactivar tabs so real QR registrations appear in live time
+    // Auto-refresh every 5 seconds when in Sorteos or Reactivar tabs so real QR registrations appear in live time (without overwriting unsaved campaign form edits)
     if (activeTab === 'sorteos' || activeTab === 'reactivar') {
       const interval = setInterval(() => {
-        fetchCampaignData(bizId, brId);
+        fetchCampaignData(bizId, brId, true);
       }, 5000);
       return () => clearInterval(interval);
     }

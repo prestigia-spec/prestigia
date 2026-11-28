@@ -10,6 +10,8 @@ import {
 } from '@/lib/db';
 import { getClientIp, checkIpRateLimit, recordIpAction, sanitizeInput } from '@/lib/security';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
