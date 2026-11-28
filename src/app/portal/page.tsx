@@ -14858,7 +14858,7 @@ export default function PortalPage() {
                       const totalCount = filteredForStats.length;
                       const avgRating = totalCount > 0
                         ? (filteredForStats.reduce((acc, p) => acc + (p.rating || 5), 0) / totalCount).toFixed(1)
-                        : '5.0';
+                        : '—';
                       const hasWinners = filteredForStats.some((p) => p.isWinner);
                       const unclaimedCount = filteredForStats.filter((p) => p.isWinner && !p.prizeClaimed).length;
 
@@ -14883,7 +14883,7 @@ export default function PortalPage() {
                             }`}>{t.giveaways.statAverage}</span>
                             <span className={`text-xl sm:text-2xl font-black ${
                               theme === 'light' ? 'text-amber-700' : 'text-amber-400'
-                            }`}>{avgRating} ⭐</span>
+                            }`}>{totalCount > 0 ? `${avgRating} ⭐` : '—'}</span>
                           </div>
 
                           <div className={`p-3.5 rounded-2xl border space-y-1 ${
@@ -14895,7 +14895,9 @@ export default function PortalPage() {
                             <span className={`text-xs sm:text-sm font-bold leading-snug truncate block ${
                               theme === 'light' ? 'text-indigo-950 font-bold' : 'text-indigo-300'
                             }`}>
-                              {campaignData.drawDate ? campaignData.drawDate.split(' ')[0] : t.giveaways.statEndMonth}
+                              {campaignData.drawDate
+                                ? campaignData.drawDate.split(' ')[0]
+                                : (campaignData.active ? t.giveaways.statEndMonth : (lang === 'en' ? 'Not set' : 'Sin fecha'))}
                             </span>
                           </div>
 
@@ -14913,7 +14915,13 @@ export default function PortalPage() {
                             }`}>
                               {t.giveaways.statStatus}
                             </span>
-                            {!hasWinners ? (
+                            {!campaignData.active && !hasWinners ? (
+                              <span className={`text-xs sm:text-sm font-bold block truncate ${
+                                theme === 'light' ? 'text-slate-600' : 'text-slate-400'
+                              }`}>
+                                {lang === 'en' ? '⏸️ Paused' : '⏸️ Pausada'}
+                              </span>
+                            ) : !hasWinners ? (
                               <span className={`text-xs sm:text-sm font-bold block truncate ${
                                 theme === 'light' ? 'text-emerald-700' : 'text-emerald-400'
                               }`}>
@@ -15490,6 +15498,7 @@ export default function PortalPage() {
                                       : 'La tómbola está limpia y lista. A medida que tus clientes escaneen los Smart QR y califiquen su experiencia, aparecerán aquí para el nuevo sorteo. Los clientes anteriores están 100% seguros y guardados en "Reactivar 5★".'}
                                   </p>
                                 </div>
+                                {(session?.business?.id === 'demo' || session?.business?.id === 'la-burguesia' || session?.business?.id === 'carlos-mendoza') && (
                                 <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
                                   <button
                                     type="button"
@@ -15509,6 +15518,7 @@ export default function PortalPage() {
                                     {lang === 'en' ? 'Reload Demo Participants' : 'Recargar Participantes de Demostración'}
                                   </button>
                                 </div>
+                                )}
                               </div>
                             );
                           }
