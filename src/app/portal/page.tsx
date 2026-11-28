@@ -6878,51 +6878,183 @@ export default function PortalPage() {
       return;
     }
 
-    const headers = [
-      'ID',
-      'Nombre',
-      'Telefono',
-      'Sede Asignada',
-      'Estado Invitacion Campaña Actual',
-      'Campaña Actual',
-      'Fecha Ultima Invitacion',
-      'Nivel de Fidelidad',
-      'Es VIP',
-      'Visitas o Participaciones',
-      'Historial de Campañas',
-      'Origen',
-    ].join(';');
+    const esc = (v: unknown) =>
+      String(v ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 
-    const rows = reactivationContacts.map((c) => {
-      const activeCode = campaignData?.campaignCode || 'CAMP-2026-SEP-01';
-      const isInvitedCurrent =
-        c.invitedCampaignCode === activeCode ||
-        c.campaignHistory?.some((h) => h.campaignCode === activeCode && h.status === 'invited');
-      const historySummary = (c.campaignHistory || [])
-        .map((h) => `${h.campaignCode} (${h.status}${h.status === 'winner' ? ' 🏆' : ''})`)
-        .join(' | ');
+    const bizName = session?.business?.name || 'Mi Marca';
+    const bizCat = session?.business?.category || 'Comercio & Servicios';
+    const activeCode = campaignData?.active ? (campaignData?.campaignCode || 'SORTEO-VIP') : 'CLUB-VIP';
+    const targetLabel = isAllReactivationCampaign
+      ? (lang === 'en' ? 'All Locations (Consolidated)' : 'Todas las Sedes (Consolidado)')
+      : (currentBranchForReactivation?.name || 'Sede Principal');
+    const nowStr = new Date().toLocaleString(lang === 'en' ? 'en-US' : 'es-CO', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
 
-      return [
-        `"${c.id}"`,
-        `"${(c.name || '').replace(/"/g, '""')}"`,
-        `"${c.phone}"`,
-        `"${(c.branchName || 'Sede Principal').replace(/"/g, '""')}"`,
-        `"${isInvitedCurrent ? 'Invitado a Campaña Activa' : 'Pendiente de Envio'}"`,
-        `"${activeCode}"`,
-        `"${c.invitedAt || 'Sin envio'}"`,
-        `"${c.loyaltyLevel === 'vip_platinum' ? 'VIP Platino 🏆' : c.loyaltyLevel === 'gold' ? 'Oro ⭐' : c.isVip ? 'Cliente Frecuente / VIP' : 'Estándar'}"`,
-        `"${c.isVip ? 'SI' : 'NO'}"`,
-        `"${c.visitCount || 1}"`,
-        `"${historySummary || 'Sin historial previo'}"`,
-        `"${(c.source || 'Directo').replace(/"/g, '""')}"`,
-      ].join(';');
-    }).join('\n');
+    const totalCount = reactivationContacts.length;
+    const invitedCount = reactivationContacts.filter((c) => c.status === 'invited').length;
+    const pendingCount = totalCount - invitedCount;
+    const vipCount = reactivationContacts.filter((c) => c.isVip).length;
+    const pctInvited = totalCount > 0 ? Math.round((invitedCount / totalCount) * 100) : 0;
+    const pctPending = totalCount > 0 ? 100 - pctInvited : 0;
 
-    const blob = new Blob(['\uFEFF' + headers + '\n' + rows], { type: 'text/csv;charset=utf-8;' });
+    // Breakdown by branch for mini visual bar chart
+    const branchCounts: Record<string, number> = {};
+    reactivationContacts.forEach((c) => {
+      const bName = c.branchName || 'Sede Principal';
+      branchCounts[bName] = (branchCounts[bName] || 0) + 1;
+    });
+
+    const branchChartRows = Object.entries(branchCounts)
+      .map(([bName, cnt]) => {
+        const pct = totalCount > 0 ? Math.round((cnt / totalCount) * 100) : 0;
+        const barBlocks = Math.max(1, Math.round(pct / 5));
+        const barVisual = '█'.repeat(barBlocks);
+        return `
+          <tr>
+            <td colspan="3" style="padding:6px 10px;border:1px solid #cbd5e1;font-weight:bold;color:#0f172a;background:#f8fafc;">📍 ${esc(bName)}</td>
+            <td colspan="2" style="padding:6px 10px;border:1px solid #cbd5e1;text-align:center;font-weight:bold;color:#1e293b;">${cnt} clientes (${pct}%)</td>
+            <td colspan="5" style="padding:6px 10px;border:1px solid #cbd5e1;color:#4f46e5;font-family:monospace;font-size:12px;">${barVisual} <span style="color:#475569;font-family:Segoe UI,Arial,sans-serif;font-size:11px;">${pct}%</span></td>
+          </tr>
+        `;
+      })
+      .join('');
+
+    const tableRows = reactivationContacts
+      .map((c, idx) => {
+        const isInvitedCurrent =
+          c.status === 'invited' ||
+          c.invitedCampaignCode === activeCode ||
+          c.campaignHistory?.some((h) => h.campaignCode === activeCode && h.status === 'invited');
+        const historySummary = (c.campaignHistory || [])
+          .map((h) => `${h.campaignCode} (${h.status}${h.status === 'winner' ? ' 🏆' : ''})`)
+          .join(' | ');
+        const loyaltyLabel =
+          c.loyaltyLevel === 'vip_platinum'
+            ? '🏆 VIP Platino'
+            : c.loyaltyLevel === 'gold'
+            ? '⭐ Oro'
+            : c.isVip
+            ? '⭐ VIP'
+            : 'Estándar';
+        const rowBg = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+        const statusBg = isInvitedCurrent ? '#dcfce7' : '#fef3c7';
+        const statusColor = isInvitedCurrent ? '#166534' : '#92400e';
+        const statusText = isInvitedCurrent ? '✔ Invitado' : '⏳ Pendiente';
+
+        return `
+          <tr style="background:${rowBg};">
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;text-align:center;color:#64748b;font-weight:bold;">${idx + 1}</td>
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;font-weight:bold;color:#0f172a;">${esc(c.name || 'Cliente')}</td>
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;mso-number-format:'\\@';font-family:Consolas,monospace;color:#0f172a;font-weight:bold;">${esc(c.phone)}</td>
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;color:#334155;">${esc(c.branchName || 'Sede Principal')}</td>
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;background:${statusBg};color:${statusColor};font-weight:bold;text-align:center;">${statusText}</td>
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;text-align:center;color:#4338ca;font-weight:bold;">${esc(c.invitedCampaignCode || activeCode)}</td>
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;text-align:center;color:#475569;">${esc(c.invitedAt || 'Sin envío')}</td>
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;text-align:center;color:${c.isVip ? '#b45309' : '#475569'};font-weight:${c.isVip ? 'bold' : 'normal'};">${esc(loyaltyLabel)}</td>
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;text-align:center;font-weight:bold;color:#0f172a;">${c.visitCount || 1}</td>
+            <td style="padding:8px 10px;border:1px solid #cbd5e1;color:#334155;">${esc(historySummary || c.source || 'Habeas Data QR')}</td>
+          </tr>
+        `;
+      })
+      .join('');
+
+    const html = `
+      <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+      <head>
+        <meta http-equiv="content-type" content="application/vnd.ms-excel; charset=UTF-8">
+        <!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Base Clientes VIP</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+        <style>
+          body { font-family: 'Segoe UI', Arial, sans-serif; background: #ffffff; color: #0f172a; }
+          table { border-collapse: collapse; width: 100%; }
+        </style>
+      </head>
+      <body>
+        <table>
+          <tr>
+            <td colspan="10" style="background:#0f172a;color:#ffffff;padding:16px 14px;font-size:18px;font-weight:bold;border-bottom:4px solid #f59e0b;">
+              🛡️ PRESTIGIA 5★ SUITE • BASE OFICIAL DE CLIENTES &amp; HABEAS DATA
+            </td>
+          </tr>
+          <tr>
+            <td colspan="5" style="background:#1e293b;color:#e2e8f0;padding:8px 14px;font-size:12px;">
+              <strong>Marca:</strong> ${esc(bizName)} &nbsp;|&nbsp; <strong>Rubro:</strong> ${esc(bizCat)}
+            </td>
+            <td colspan="5" style="background:#1e293b;color:#fcd34d;padding:8px 14px;font-size:12px;text-align:right;">
+              <strong>Alcance:</strong> ${esc(targetLabel)} &nbsp;|&nbsp; <strong>Plan:</strong> ${esc(effectivePlan.toUpperCase())} &nbsp;|&nbsp; <strong>Generado:</strong> ${esc(nowStr)}
+            </td>
+          </tr>
+          <tr><td colspan="10" style="height:10px;"></td></tr>
+
+          <!-- KPI CARDS -->
+          <tr>
+            <td colspan="2" style="background:#eef2ff;border:1px solid #c7d2fe;padding:10px;text-align:center;">
+              <div style="font-size:10px;color:#4338ca;font-weight:bold;text-transform:uppercase;">TOTAL CLIENTES</div>
+              <div style="font-size:20px;color:#1e1b4b;font-weight:bold;">${totalCount}</div>
+            </td>
+            <td colspan="3" style="background:#ecfdf5;border:1px solid #a7f3d0;padding:10px;text-align:center;">
+              <div style="font-size:10px;color:#047857;font-weight:bold;text-transform:uppercase;">INVITADOS / CONTACTADOS</div>
+              <div style="font-size:20px;color:#064e3b;font-weight:bold;">${invitedCount} (${pctInvited}%)</div>
+            </td>
+            <td colspan="3" style="background:#fffbeb;border:1px solid #fde68a;padding:10px;text-align:center;">
+              <div style="font-size:10px;color:#b45309;font-weight:bold;text-transform:uppercase;">PENDIENTES DE ENVÍO</div>
+              <div style="font-size:20px;color:#78350f;font-weight:bold;">${pendingCount} (${pctPending}%)</div>
+            </td>
+            <td colspan="2" style="background:#faf5ff;border:1px solid #e9d5ff;padding:10px;text-align:center;">
+              <div style="font-size:10px;color:#7e22ce;font-weight:bold;text-transform:uppercase;">CLIENTES VIP ⭐</div>
+              <div style="font-size:20px;color:#581c87;font-weight:bold;">${vipCount}</div>
+            </td>
+          </tr>
+          <tr><td colspan="10" style="height:10px;"></td></tr>
+
+          <!-- VISUAL CHART SECTION -->
+          <tr>
+            <td colspan="10" style="background:#312e81;color:#ffffff;padding:8px 12px;font-size:12px;font-weight:bold;">
+              📊 RESUMEN VISUAL DE COBERTURA Y DISTRIBUCIÓN POR SEDE
+            </td>
+          </tr>
+          <tr>
+            <td colspan="3" style="padding:6px 10px;border:1px solid #cbd5e1;font-weight:bold;color:#0f172a;background:#f8fafc;">🟢 Invitados vs 🟡 Pendientes</td>
+            <td colspan="2" style="padding:6px 10px;border:1px solid #cbd5e1;text-align:center;font-weight:bold;">${pctInvited}% / ${pctPending}%</td>
+            <td colspan="5" style="padding:6px 10px;border:1px solid #cbd5e1;font-family:monospace;font-size:12px;">
+              <span style="color:#16a34a;">${'█'.repeat(Math.max(0, Math.round(pctInvited / 5)))}</span><span style="color:#d97706;">${'█'.repeat(Math.max(0, Math.round(pctPending / 5)))}</span>
+            </td>
+          </tr>
+          ${branchChartRows}
+          <tr><td colspan="10" style="height:12px;"></td></tr>
+
+          <!-- MAIN DATA TABLE -->
+          <tr>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;">#</th>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;text-align:left;">CLIENTE</th>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;text-align:left;">WHATSAPP</th>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;text-align:left;">SEDE</th>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;">ESTADO</th>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;">CAMPAÑA</th>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;">ÚLTIMO ENVÍO</th>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;">FIDELIDAD</th>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;">VISITAS</th>
+            <th style="background:#1e293b;color:#ffffff;padding:9px 10px;border:1px solid #334155;font-size:11px;text-align:left;">ORIGEN / HISTORIAL HABEAS DATA</th>
+          </tr>
+          ${tableRows}
+        </table>
+      </body>
+      </html>
+    `;
+
+    const blob = new Blob(['\uFEFF' + html], { type: 'application/vnd.ms-excel;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    const filename = `Base_Clientes_Prestigia_${session?.business?.id || 'empresa'}_${new Date().toISOString().slice(0, 10)}.csv`;
+    const filename = `Base_Clientes_Prestigia_${session?.business?.id || 'empresa'}_${new Date().toISOString().slice(0, 10)}.xls`;
     a.download = filename;
     document.body.appendChild(a);
     a.click();
@@ -13102,7 +13234,7 @@ export default function PortalPage() {
                                 title={lang === 'en' ? 'Download full customer database (CSV / Excel)' : 'Descargar toda la base de clientes (CSV / Excel)'}
                               >
                                 <Download className="w-3 h-3 text-emerald-400" />
-                                <span>{lang === 'en' ? 'Export CSV' : 'Descargar Base (CSV)'}</span>
+                                <span>{lang === 'en' ? 'Export Excel (.xls)' : 'Descargar Excel (.xls)'}</span>
                               </button>
                               <span className={`text-[10px] px-2.5 py-0.5 rounded-full font-bold border ${
                                 theme === 'light' ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-indigo-500/10 text-indigo-300 border-indigo-500/20'
