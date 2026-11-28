@@ -2324,8 +2324,8 @@ export default function PortalPage() {
           title: isEn ? 'Room Comfort & Cleanliness' : 'Confort de Habitaciones & Limpieza',
           subtitle: isEn ? 'Bed comfort, linen hygiene, quiet acoustics and room view' : 'Comodidad de cama, pulcritud de lencería e insonorización',
           iconType: 'Sparkles',
-          keywordsPos: ['limpio', 'limpieza', 'cómodo', 'cama', 'silencioso', 'hermoso', 'vista', 'impecable', 'confortable'],
-          keywordsNeg: ['sucio', 'olor', 'ruido', 'sábanas', 'baño sucio', 'incómodo', 'humedad', 'calor'],
+          keywordsPos: ['limpio', 'limpieza', 'cómodo', 'cama', 'silencioso', 'hermoso', 'vista', 'impecable', 'confortable', 'cabaña', 'calefacción'],
+          keywordsNeg: ['sucio', 'olor', 'ruido', 'sábanas', 'baño sucio', 'incómodo', 'humedad', 'calor', 'frío', 'frio', 'helado', 'cobija', 'cabaña'],
         },
         {
           id: 'speed',
@@ -2333,15 +2333,15 @@ export default function PortalPage() {
           subtitle: isEn ? 'Express reception, key delivery and room service speed' : 'Rapidez al registrar entrada/salida y respuesta ágil',
           iconType: 'Clock',
           keywordsPos: ['rápido', 'ágil', 'sin demora', 'a tiempo', 'inmediato', 'express', 'eficiente'],
-          keywordsNeg: ['demora', 'espera', 'tarde', 'lento', 'fila', 'horas esperando', 'tardaron'],
+          keywordsNeg: ['demora', 'espera', 'tarde', 'fila', 'horas esperando', 'tardaron', 'check-in', 'check-out'],
         },
         {
           id: 'quality',
           title: isEn ? 'Breakfast, Amenities & Wifi' : 'Calidad de Desayuno & Servicios',
           subtitle: isEn ? 'Breakfast buffet taste, stable wifi & hot water' : 'Sabor del buffet, presión de agua caliente y wifi estable',
           iconType: 'Award',
-          keywordsPos: ['desayuno', 'delicioso', 'rico', 'wifi', 'piscina', 'excelente', 'calidad', 'impecable', 'ducha'],
-          keywordsNeg: ['agua fría', 'sin wifi', 'desayuno malo', 'dañado', 'falla', 'pésimo', 'frío'],
+          keywordsPos: ['desayuno', 'delicioso', 'rico', 'wifi', 'piscina', 'excelente', 'calidad', 'impecable', 'ducha', 'internet'],
+          keywordsNeg: ['agua fría', 'sin wifi', 'wifi', 'internet', 'conexión', 'señal', 'desayuno malo', 'dañado', 'falla', 'pésimo'],
         },
         {
           id: 'value',
@@ -4492,9 +4492,10 @@ export default function PortalPage() {
     };
   });
 
-  // Strength priority: high score AND verified customer volume (>= 2 opinions)
-  const pillarsWithMentions = computedPillars.filter(p => p.hasData && p.score !== null && p.matchingReviewIds.length >= 2);
-  const sortedPillarsByScore = [...(pillarsWithMentions.length > 0 ? pillarsWithMentions : computedPillars.filter(p => p.hasData && p.score !== null))].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
+  // Strength priority: high score (>= 70% or positive mentions) AND verified customer volume
+  const positivePillars = computedPillars.filter(p => p.hasData && p.score !== null && (p.score >= 70 || p.posCount > 0));
+  const pillarsWithMentions = positivePillars.filter(p => p.matchingReviewIds.length >= 2);
+  const sortedPillarsByScore = [...(pillarsWithMentions.length > 0 ? pillarsWithMentions : positivePillars)].sort((a, b) => (b.score ?? 0) - (a.score ?? 0));
   const topStrengths = sortedPillarsByScore.slice(0, 2);
 
   // Friction priority: lowest score with real feedback/negCount
@@ -17193,20 +17194,24 @@ export default function PortalPage() {
                         </span>
                         <div className="flex items-center gap-2">
                           <span className="text-sm font-black text-emerald-700 dark:text-emerald-300">
-                            {topStrengths[0]?.score}%
+                            {topStrengths[0]?.hasData ? `${topStrengths[0].score}%` : '--'}
                           </span>
+                          {topStrengths[0]?.hasData && (
                           <span className="text-[10px] px-2 py-0.5 rounded-full font-bold bg-emerald-600/15 text-emerald-700 dark:text-emerald-300 border border-emerald-600/30">
                             {radarPillarFilter === topStrengths[0]?.id
                               ? (lang === 'en' ? 'Active Filter ✕' : 'Filtro Activo ✕')
                               : (lang === 'en' ? '🔍 Click to Filter' : '🔍 Clic para Filtrar')}
                           </span>
+                          )}
                         </div>
                       </div>
                       <p className={`text-sm font-black ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                        {topStrengths[0]?.title}
+                        {topStrengths[0]?.hasData ? topStrengths[0].title : (lang === 'en' ? 'No positive strengths yet' : 'Sin fortalezas positivas aún')}
                       </p>
                       <p className="text-xs opacity-75 mt-1">
-                        {topStrengths[0]?.subtitle} • <span className="font-bold text-emerald-600 dark:text-emerald-400">{topStrengths[0]?.totalMentions} {topStrengths[0]?.totalMentions === 1 ? (lang === 'en' ? 'opinion' : 'opinión') : (lang === 'en' ? 'opinions' : 'opiniones')}</span>
+                        {topStrengths[0]?.hasData
+                          ? <>{topStrengths[0]?.subtitle} • <span className="font-bold text-emerald-600 dark:text-emerald-400">{topStrengths[0]?.totalMentions} {topStrengths[0]?.totalMentions === 1 ? (lang === 'en' ? 'opinion' : 'opinión') : (lang === 'en' ? 'opinions' : 'opiniones')}</span></>
+                          : (lang === 'en' ? 'Waiting for 4★-5★ reviews on Google Maps to detect top strengths.' : 'Esperando reseñas positivas (4★-5★) en Google Maps para detectar fortalezas.')}
                       </p>
                     </div>
 
