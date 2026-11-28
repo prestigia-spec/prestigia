@@ -19701,7 +19701,11 @@ export default function PortalPage() {
                           : (branchGoogleReviews.length > 0 ? `${radarAvgRating}★` : '—')}
                       </div>
                       <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
-                        {t.reports.statRatingEvolutionDesc}
+                        {periodReviews.length > 0
+                          ? `${periodReviews.length} ${lang === 'en' ? 'Google Maps reviews in period' : 'reseñas en Google Maps en el periodo'}`
+                          : branchGoogleReviews.length > 0
+                          ? `${branchGoogleReviews.length} ${lang === 'en' ? 'total Google Maps reviews' : 'reseñas totales en Google Maps'}`
+                          : (lang === 'en' ? 'Waiting for Google Maps reviews' : 'Esperando reseñas en Google Maps')}
                       </p>
                     </div>
 
@@ -19843,40 +19847,32 @@ export default function PortalPage() {
                         }
                       }
 
-                      // Dynamic baseline based on period total scans + real logged clicks
-                      const baseMenu = Math.max(realMenuClicks, Math.round(totalScans * 0.22));
-                      const baseSocial = Math.max(realSocialClicks, Math.round(totalScans * 0.15));
-                      const countMenu = Math.max(realMenuClicks, baseMenu);
-                      const countSocial = Math.max(realSocialClicks, baseSocial);
+                      // Strictly real logged clicks (zero synthetic multipliers)
+                      const countMenu = realMenuClicks;
+                      const countSocial = realSocialClicks;
 
                       const totalExitTraffic = countGoogle + countShielded + countMenu + countSocial;
                       const safeExitTotal = totalExitTraffic > 0 ? totalExitTraffic : 1;
 
-                      const pctExitGoogle = Math.round((countGoogle / safeExitTotal) * 100);
-                      const pctExitShielded = Math.round((countShielded / safeExitTotal) * 100);
-                      const pctExitMenu = Math.round((countMenu / safeExitTotal) * 100);
-                      const pctExitSocial = Math.max(0, 100 - (pctExitGoogle + pctExitShielded + pctExitMenu));
+                      const pctExitGoogle = totalExitTraffic > 0 ? Math.round((countGoogle / safeExitTotal) * 100) : 0;
+                      const pctExitShielded = totalExitTraffic > 0 ? Math.round((countShielded / safeExitTotal) * 100) : 0;
+                      const pctExitMenu = totalExitTraffic > 0 ? Math.round((countMenu / safeExitTotal) * 100) : 0;
+                      const pctExitSocial = totalExitTraffic > 0 ? Math.max(0, 100 - (pctExitGoogle + pctExitShielded + pctExitMenu)) : 0;
 
                       const totalEligible = (
                         selectedBranchId === 'all'
                           ? reactivationContacts
                           : reactivationContacts.filter((c) => c.branchId === selectedBranchId || !c.branchId)
-                      ).length || branchFeedbacks.length || 39;
+                      ).length;
 
                       const vipCapturedInPeriod =
-                        reportPeriod === 'daily'
-                          ? Math.max(1, Math.min(todayFeedbacks.length + 1, 4))
-                          : reportPeriod === 'yesterday'
-                          ? Math.max(1, Math.min(todayFeedbacks.length + 2, 5))
-                          : reportPeriod === 'weekly'
-                          ? Math.max(2, Math.min(periodReceived + 4, 18))
-                          : reportPeriod === 'monthly'
-                          ? Math.max(5, Math.min(periodReceived + 12, Math.round(totalEligible * 0.72)))
-                          : reportPeriod === 'custom'
-                          ? Math.max(1, Math.min(periodReceived + 2, totalEligible))
-                          : totalEligible;
+                        reportPeriod === 'annual'
+                          ? totalEligible
+                          : reportPeriod === 'daily' || reportPeriod === 'yesterday'
+                          ? todayFeedbacks.filter((f) => f.clubConsent).length
+                          : periodFeedbacks.filter((f) => f.clubConsent).length;
 
-                      const pctVip = totalScans > 0 ? Math.min(100, Math.round((vipCapturedInPeriod / safeTotal) * 100)) : 85;
+                      const pctVip = totalScans > 0 ? Math.min(100, Math.round((vipCapturedInPeriod / totalScans) * 100)) : 0;
 
                       return (
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
@@ -20072,7 +20068,9 @@ export default function PortalPage() {
                             <span>{t.reports.ratingsBreakdownTitle}</span>
                           </h5>
                           <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300 font-bold border border-amber-500/30">
-                            4.8 ⭐
+                            {periodReviews.length > 0
+                              ? `${(periodReviews.reduce((acc, r) => acc + (r.rating || 0), 0) / periodReviews.length).toFixed(1)} ⭐`
+                              : (branchGoogleReviews.length > 0 ? `${radarAvgRating} ⭐` : '— ⭐')}
                           </span>
                         </div>
                         <p className={`text-[11px] mt-1 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
