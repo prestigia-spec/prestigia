@@ -660,26 +660,40 @@ export default function RatingCapturePage() {
             </p>
 
             {/* Campaign Participation Card on Positive Review (Only if rated positive) */}
-            {hasRatedPositive && business.campaign && business.campaign.active && (
+            {hasRatedPositive && (
               <div className="mb-4 p-4 rounded-2xl bg-slate-900/90 border border-amber-500/40 text-left space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
-                    <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
+                    {business.campaign?.active ? (
+                      <Trophy className="w-4 h-4 text-amber-400 shrink-0" />
+                    ) : (
+                      <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                    )}
                     <span className="text-xs font-black text-amber-300 uppercase tracking-wide truncate">
-                      {getLocalizedCampaignTitle(business.campaign.title)}
+                      {business.campaign?.active
+                        ? getLocalizedCampaignTitle(business.campaign.title)
+                        : (isEn ? `VIP Club • ${business.businessName}` : `Club VIP • ${business.businessName}`)}
                     </span>
                   </div>
                   <span className="shrink-0 inline-flex items-center justify-center px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold tracking-wide whitespace-nowrap shadow-sm">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-400 mr-1.5 animate-pulse"></span>
-                    {isEn ? 'Active Prize' : 'Premio Activo'}
+                    {business.campaign?.active
+                      ? (isEn ? 'Active Prize' : 'Premio Activo')
+                      : (isEn ? 'VIP Perks' : 'Beneficios VIP')}
                   </span>
                 </div>
 
                 <p className="text-xs text-slate-300">
-                  {isEn ? (
-                    <>Enter your WhatsApp to participate for <strong>{getLocalizedCampaignReward(business.campaign.reward)}</strong>!</>
+                  {business.campaign?.active ? (
+                    isEn ? (
+                      <>Enter your WhatsApp to participate for <strong>{getLocalizedCampaignReward(business.campaign.reward)}</strong>!</>
+                    ) : (
+                      <>¡Anota tu WhatsApp para participar por <strong>{business.campaign.reward}</strong>!</>
+                    )
+                  ) : isEn ? (
+                    <>Leave your WhatsApp to receive <strong>exclusive promotions, VIP perks &amp; upcoming giveaways</strong>!</>
                   ) : (
-                    <>¡Anota tu WhatsApp para participar por <strong>{business.campaign.reward}</strong>!</>
+                    <>¡Déjanos tu WhatsApp para recibir <strong>promociones exclusivas, descuentos y próximos sorteos</strong>!</>
                   )}
                 </p>
 
@@ -691,19 +705,27 @@ export default function RatingCapturePage() {
 
                     <div>
                       <h4 className="text-sm font-extrabold text-white tracking-tight">
-                        {isEn ? 'Successful Giveaway Entry!' : '¡Inscripción Exitosa en el Sorteo!'}
+                        {business.campaign?.active
+                          ? (isEn ? 'Successful Giveaway Entry!' : '¡Inscripción Exitosa en el Sorteo!')
+                          : (isEn ? 'Welcome to the VIP Club!' : '¡Bienvenido al Club VIP!')}
                       </h4>
                       <p className="text-[11px] text-slate-300 mt-1 leading-relaxed max-w-xs mx-auto">
-                        {isEn ? (
-                          <>Your number was securely registered. If you are the winner, we will contact you via WhatsApp on <strong className="text-emerald-300">{getLocalizedDrawDate(business.campaign.drawDate) || 'month end'}</strong>. Good luck! 🍀</>
+                        {business.campaign?.active ? (
+                          isEn ? (
+                            <>Your number was securely registered. If you are the winner, we will contact you via WhatsApp on <strong className="text-emerald-300">{getLocalizedDrawDate(business.campaign.drawDate) || 'month end'}</strong>. Good luck! 🍀</>
+                          ) : (
+                            <>Tu número quedó registrado de forma segura. Si resultas ganador(a), te contactaremos por WhatsApp el <strong className="text-emerald-300">{business.campaign.drawDate || 'cierre de mes'}</strong>. ¡Mucha suerte! 🍀</>
+                          )
+                        ) : isEn ? (
+                          <>Your contact is safely registered. You will soon receive our exclusive promotions and upcoming giveaways! 🎁</>
                         ) : (
-                          <>Tu número quedó registrado de forma segura. Si resultas ganador(a), te contactaremos por WhatsApp el <strong className="text-emerald-300">{business.campaign.drawDate || 'cierre de mes'}</strong>. ¡Mucha suerte! 🍀</>
+                          <>Tu contacto quedó registrado de forma segura (Habeas Data). ¡Pronto recibirás nuestras promociones y próximos sorteos! 🎁</>
                         )}
                       </p>
                     </div>
 
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold">
-                      <span>{isEn ? '🎟️ Confirmed Digital Ticket' : '🎟️ Ticket Digital Confirmado'}</span>
+                      <span>{business.campaign?.active ? (isEn ? '🎟️ Confirmed Digital Ticket' : '🎟️ Ticket Digital Confirmado') : (isEn ? '✨ VIP Membership Active' : '✨ Membresía VIP Activa')}</span>
                     </div>
                   </div>
                 ) : (
@@ -765,8 +787,10 @@ export default function RatingCapturePage() {
                       <Gift className="w-3.5 h-3.5" />
                       <span>
                         {registeringCampaign
-                          ? (isEn ? 'Registering entry...' : 'Anotando en el sorteo...')
-                          : (isEn ? 'Enter the Official Giveaway! 🎟️' : '¡Anotarme en el Sorteo Oficial! 🎟️')}
+                          ? (isEn ? 'Registering...' : 'Registrando...')
+                          : business.campaign?.active
+                          ? (isEn ? 'Enter the Official Giveaway! 🎟️' : '¡Anotarme en el Sorteo Oficial! 🎟️')
+                          : (isEn ? 'Join VIP Club & Promotions! 🎁' : '¡Unirme al Club VIP y Promociones! 🎁')}
                       </span>
                     </button>
                     <span className="text-[10px] text-slate-400 block text-center">
