@@ -324,7 +324,7 @@ export default function RatingCapturePage() {
               customerPhone: '+573000000000',
               complaintReason: isEn ? '5-Star positive experience' : 'Calificación positiva 5★ verificada',
               attendedBy: selectedStaff,
-              clubConsent: true,
+              clubConsent: false,
               status: 'resolved',
             }),
           }).catch(() => {});

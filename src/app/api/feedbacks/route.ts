@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { createFeedback, getBranchOrBusiness, getFeedbacksByBusinessId, addCampaignParticipant } from '@/lib/db';
+import { createFeedback, getBranchOrBusiness, getFeedbacksByBusinessId, addCampaignParticipant, getCampaign } from '@/lib/db';
 import { getClientIp, checkIpRateLimit, recordIpAction, sanitizeInput } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
@@ -129,8 +129,10 @@ export async function POST(request: Request) {
       recordIpAction(clientIp, 'feedback');
     }
 
-    // Auto-register in campaign if active
-    if (business.campaign && business.campaign.active) {
+    // Auto-register in campaign only if active AND customer provided a real phone + consent
+    const isPlaceholderPhone = rawDigits === '573000000000' || rawDigits === '3000000000';
+    const activeCampaign = await getCampaign(business.id, branch.id);
+    if (activeCampaign && activeCampaign.active && Boolean(clubConsent) && !isPlaceholderPhone) {
       try {
         await addCampaignParticipant({
           businessId: business.id,
