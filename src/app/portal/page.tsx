@@ -1133,8 +1133,12 @@ export default function PortalPage() {
                 : parsed.business.branches?.[0]?.name || parsed.business.name;
             const username =
               parsed.role === 'branch_manager'
-                ? parsed.activeBranch?.managerName || 'encargado'
-                : parsed.business.ownerName || 'dueno';
+                ? (parsed.activeManager?.name
+                    ? `${parsed.activeManager.name}${parsed.activeManager.role ? ` (${parsed.activeManager.role})` : ''}`
+                    : parsed.activeBranch?.managerName || 'encargado')
+                : (parsed.business.ownerName
+                    ? `${parsed.business.ownerName} (Dueño)`
+                    : 'dueno');
 
             fetch('/api/portal/sessions', {
               method: 'POST',
@@ -2972,8 +2976,12 @@ export default function PortalPage() {
           : data.business.branches?.[0]?.name || data.business.name;
       const username =
         data.role === 'branch_manager'
-          ? data.activeBranch?.managerName || idToUse.trim()
-          : data.business.ownerName || 'dueno';
+          ? (data.activeManager?.name
+              ? `${data.activeManager.name}${data.activeManager.role ? ` (${data.activeManager.role})` : ''}`
+              : data.activeBranch?.managerName || idToUse.trim())
+          : (data.business.ownerName
+              ? `${data.business.ownerName} (Dueño)`
+              : 'dueno');
 
       const reqRes = await fetch('/api/portal/sessions', {
         method: 'POST',
@@ -9688,11 +9696,16 @@ export default function PortalPage() {
                 <div className={`text-[11px] flex items-center gap-1.5 whitespace-nowrap leading-tight mt-0.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                   {effectiveRole === 'owner' ? (
                     <span className="text-amber-500 dark:text-amber-400 flex items-center gap-1 font-semibold">
-                      {session.business.category ? `🏢 ${session.business.category}` : t.navbar.ownerView}
+                      {session.business.ownerName
+                        ? `👑 ${lang === 'en' ? 'Owner' : 'Dueño'}: ${session.business.ownerName}${session.business.category ? ` • ${session.business.category}` : ''}`
+                        : (session.business.category ? `🏢 ${session.business.category}` : t.navbar.ownerView)}
                     </span>
                   ) : (
                     <span className="text-cyan-600 dark:text-cyan-400 flex items-center gap-1 font-semibold">
-                      {t.navbar.managerView} {session.activeBranch?.name ? formatBranchName(session.activeBranch.name, lang) : (lang === 'en' ? 'Main Branch' : 'Sede Principal')}
+                      👤 {session.activeManager?.name
+                        ? `${session.activeManager.name} • ${session.activeManager.role || (lang === 'en' ? 'Shift Manager' : 'Encargado')}`
+                        : `${session.activeBranch?.managerName || (lang === 'en' ? 'Manager' : 'Encargado')} • ${session.activeBranch?.managerRole || (lang === 'en' ? 'Branch Manager' : 'Encargado de Sede')}`}{' '}
+                      ({session.activeBranch?.name ? formatBranchName(session.activeBranch.name, lang) : (lang === 'en' ? 'Main Branch' : 'Sede Principal')})
                     </span>
                   )}
                 </div>
