@@ -3775,8 +3775,8 @@ export default function PortalPage() {
     const firstName = target?.customerName?.split(' ')[0] || '';
     const generatedRescueMsg = rescueMessage || (target ? (
       target.rating >= 4
-        ? `¡Hola ${firstName}! Te saluda ${finalActor}. Muchísimas gracias por tus amables comentarios sobre nuestro servicio ("${target.complaintReason || ''}"). En tu próxima visita tienes una cortesía de la casa reservada. ¡Será un placer tenerte de nuevo en tu casa!`
-        : `Hola ${firstName}, te saluda ${finalActor}. Lamentamos sinceramente el inconveniente con tu visita ("${target.complaintReason || ''}"). Ya conversamos con el equipo y aplicamos los correctivos de inmediato. Te dejamos reservado un corte especial de cortesía y dos copas de vino en tu próxima visita. ¿Cuándo nos acompañas para atenderte como mereces?`
+        ? `¡Hola ${firstName}! Te saluda ${finalActor}. Muchísimas gracias por tus amables comentarios sobre nuestro servicio ("${target.complaintReason || ''}"). En tu próxima visita tienes una atención especial de cortesía reservada. ¡Será un placer atenderte de nuevo!`
+        : `Hola ${firstName}, te saluda ${finalActor}. Lamentamos sinceramente el inconveniente con tu experiencia ("${target.complaintReason || ''}"). Ya conversamos con el equipo y aplicamos los correctivos de inmediato. Queremos compensarte con una atención especial de cortesía en tu próxima visita. ¿Cuándo nos acompañas para atenderte como mereces?`
     ) : undefined);
 
     if (effectivePlan === 'independiente') {
@@ -4130,10 +4130,10 @@ export default function PortalPage() {
     }
   };
 
-  // Generate AI WhatsApp Customer Rescue
+  // Generate AI WhatsApp Rescue (for Complaints tab -> redirects to IA tab)
   const handleGenerateAiRescue = async (item: Feedback) => {
-    if (session?.business.plan === 'basic') {
-      setUpsellTier('pro');
+    if (effectivePlan !== 'elite' && effectivePlan !== 'empresarial') {
+      setUpsellTier('elite');
       setUpsellModalOpen(true);
       return;
     }
@@ -4150,11 +4150,12 @@ export default function PortalPage() {
         body: JSON.stringify({
           feedbackId: item.id,
           businessName: session?.business.name,
+          branchName: item.branchName,
           customerName: item.customerName,
           rating: item.rating,
           complaintReason: item.complaintReason,
           attendedBy: item.attendedBy,
-          plan: session?.business.plan,
+          plan: effectivePlan,
           lang,
         }),
       });
@@ -4162,7 +4163,7 @@ export default function PortalPage() {
       if (data.success) {
         setAiRescueOptions(data.options || []);
       } else if (data.upsell) {
-        setUpsellTier('pro');
+        setUpsellTier('elite');
         setUpsellModalOpen(true);
       }
     } catch (err) {
@@ -4172,11 +4173,17 @@ export default function PortalPage() {
     }
   };
 
+  const formatWaPhone = (raw: string) => {
+    const digits = (raw || '').replace(/[^0-9]/g, '');
+    if (digits.length === 10 && digits.startsWith('3')) return `57${digits}`;
+    return digits;
+  };
+
   // Send AI Rescue option via WhatsApp & mark as resolved
   const handleSendRescueOption = async (optionText: string, idx: number) => {
     if (!selectedFeedbackForRescue) return;
     const feedbackId = selectedFeedbackForRescue.id;
-    const cleanPhone = selectedFeedbackForRescue.customerPhone.replace(/[^0-9]/g, '');
+    const cleanPhone = formatWaPhone(selectedFeedbackForRescue.customerPhone);
     const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(optionText)}`;
 
     setCopiedRescueIndex(idx);
@@ -4239,8 +4246,7 @@ export default function PortalPage() {
   // Send Inline AI Rescue option via WhatsApp & mark as resolved
   const handleSendInlineRescue = async (item: Feedback, optionText: string, idx: number) => {
     const feedbackId = item.id;
-    const cleanPhone = item.customerPhone.replace(/[^0-9]/g, '');
-    const fullPhone = cleanPhone.startsWith('57') ? cleanPhone : `57${cleanPhone}`;
+    const fullPhone = formatWaPhone(item.customerPhone);
     const url = `https://wa.me/${fullPhone}?text=${encodeURIComponent(optionText)}`;
 
     setCopiedRescueIndex(idx);
@@ -4288,7 +4294,7 @@ export default function PortalPage() {
     if (!directWaMessage.trim()) return;
     setSubmittingDirectWa(true);
     try {
-      const cleanPhone = item.customerPhone.replace(/[^0-9]/g, '');
+      const cleanPhone = formatWaPhone(item.customerPhone);
       const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(directWaMessage.trim())}`;
       
       // Auto mark as resolved in database and state
@@ -11688,8 +11694,8 @@ export default function PortalPage() {
                             <button
                               type="button"
                               onClick={() => {
-                                if (effectivePlan === 'basic' || effectivePlan === 'independiente') {
-                                  setUpsellTier('pro');
+                                if (effectivePlan !== 'elite' && effectivePlan !== 'empresarial') {
+                                  setUpsellTier('elite');
                                   setUpsellModalOpen(true);
                                   return;
                                 }
@@ -11699,9 +11705,9 @@ export default function PortalPage() {
                             >
                               <Sparkles className="w-4 h-4 text-amber-300" />
                               <span>{t.complaints.rescueWithAi}</span>
-                              {(effectivePlan === 'basic' || effectivePlan === 'independiente') && (
+                              {effectivePlan !== 'elite' && effectivePlan !== 'empresarial' && (
                                 <span className="text-[10px] bg-slate-950/60 text-amber-300 px-1.5 py-0.5 rounded font-black border border-amber-400/30 ml-1 inline-flex items-center gap-0.5">
-                                  <Lock className="w-2.5 h-2.5" /> PRO
+                                  <Lock className="w-2.5 h-2.5" /> ÉLITE
                                 </span>
                               )}
                             </button>
@@ -11758,7 +11764,7 @@ export default function PortalPage() {
                                 setSelectedResolverManager(
                                   availableManagers[0]
                                     ? `${availableManagers[0].name} (${availableManagers[0].role})`
-                                    : `${session.business.ownerName || 'Carlos Gómez'} ${lang === 'en' ? '(General Owner)' : '(Dueño General)'}`
+                                    : `${session.business.ownerName || session.business.name || (lang === 'en' ? 'Owner' : 'Gerencia')} ${lang === 'en' ? '(General Owner)' : '(Dueño General)'}`
                                 );
                                 setResolveFeedbackTarget(item);
                               } else {
@@ -18707,7 +18713,7 @@ export default function PortalPage() {
                         {/* WhatsApp Shift Closing to Owner (Plan Élite & Empresarial) */}
                         {(effectivePlan === 'elite' || effectivePlan === 'empresarial') ? (
                           <a
-                            href={`https://wa.me/${(session.business.ownerPhone || '573058314049').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(
+                            href={`https://wa.me/${formatWaPhone(session.business.ownerPhone || session.activeBranch?.managerPhone || session.branches?.[0]?.managerPhone || '')}?text=${encodeURIComponent(
                               lang === 'en'
                                 ? `*OFFICIAL SHIFT CLOSING - PRESTIGIA*\n` +
                                   `📍 *Location:* ${session.activeBranch?.name || 'Branch'}\n` +
