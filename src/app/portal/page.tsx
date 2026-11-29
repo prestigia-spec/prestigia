@@ -1429,6 +1429,12 @@ export default function PortalPage() {
   // Live Sound & Push Notification Alert State
   const [soundAlertEnabled, setSoundAlertEnabled] = useState(true);
   const [notificationPermission, setNotificationPermission] = useState<string>('default');
+  const [pushBannerDismissed, setPushBannerDismissed] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('prestigia_push_banner_dismissed') === '1';
+    }
+    return false;
+  });
 
   // Dashboard Theme State (Dark / Light)
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
@@ -2961,6 +2967,7 @@ export default function PortalPage() {
         role: data.role,
         business: data.business,
         activeBranch: data.activeBranch,
+        activeManager: data.activeManager,
         branches: data.branches || [],
       };
 
@@ -3386,6 +3393,12 @@ export default function PortalPage() {
     }
     playChimeSound();
     setSoundAlertEnabled(true);
+    setPushBannerDismissed(true);
+    if (typeof window !== 'undefined') {
+      try {
+        localStorage.setItem('prestigia_push_banner_dismissed', '1');
+      } catch {}
+    }
   };
 
   // Simulate Live Alert for testing
@@ -10073,8 +10086,8 @@ export default function PortalPage() {
         </div>
       )}
 
-      {/* Notification permission prompt banner (Only for Pro & Élite, if not yet granted) */}
-      {(effectivePlan !== 'basic' && effectivePlan !== 'independiente') && notificationPermission !== 'granted' && (
+      {/* Notification permission prompt banner (Only for Pro & Élite, if not yet granted or dismissed) */}
+      {(effectivePlan !== 'basic' && effectivePlan !== 'independiente') && notificationPermission !== 'granted' && !pushBannerDismissed && (
         <div className="w-full bg-gradient-to-r from-purple-950/80 via-indigo-950/80 to-purple-950/80 border-b border-purple-500/30 px-4 py-2 text-center text-xs flex flex-wrap items-center justify-center gap-3 text-purple-200">
           <div className="flex items-center gap-2">
             <Smartphone className="w-4 h-4 text-purple-300 animate-pulse" />
