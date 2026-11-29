@@ -272,6 +272,9 @@ export async function registerOrRefreshDeviceSession(payload: {
   os: string;
   browser: string;
   ipAddress?: string;
+  country?: string;
+  countryCode?: string;
+  city?: string;
   businessId: string;
   branchId: string;
   branchName: string;
@@ -385,6 +388,9 @@ export async function registerOrRefreshDeviceSession(payload: {
     );
 
   if (!recentSameLogin) {
+    const locParts = [payload.city, payload.country].filter(Boolean).join(', ');
+    const locSuffix = locParts ? ` • ${locParts}` : '';
+    const ipSuffix = payload.ipAddress ? ` • IP ${payload.ipAddress}` : '';
     store.auditLogs.unshift({
       id: `aud_${Date.now()}_login`,
       timestamp: now,
@@ -394,10 +400,14 @@ export async function registerOrRefreshDeviceSession(payload: {
       deviceId: payload.deviceId,
       deviceName: payload.deviceName,
       deviceType: payload.deviceType,
+      ipAddress: payload.ipAddress,
+      country: payload.country,
+      countryCode: payload.countryCode,
+      city: payload.city,
       userRole: payload.userRole,
       username: payload.username,
       event: 'login_success',
-      details: `Inicio de sesión exitoso desde ${payload.deviceName} (${payload.os} - ${payload.browser})`,
+      details: `Inicio de sesión exitoso desde ${payload.deviceName} (${payload.os} - ${payload.browser})${locSuffix}${ipSuffix}`,
     });
   }
 
@@ -417,6 +427,9 @@ export async function requestLoginApproval(payload: {
   os: string;
   browser: string;
   ipAddress?: string;
+  country?: string;
+  countryCode?: string;
+  city?: string;
   businessId: string;
   branchId: string;
   branchName: string;
@@ -666,7 +679,8 @@ export async function decideLoginRequest(params: {
 export async function verifyDeviceSessionStatus(
   deviceId: string,
   businessId: string,
-  branchId?: string
+  branchId?: string,
+  geo?: { ipAddress?: string; country?: string; countryCode?: string; city?: string }
 ): Promise<{
   isDisplaced: boolean;
   isBlocked: boolean;
@@ -708,9 +722,22 @@ export async function verifyDeviceSessionStatus(
     store.blockedDevices.some((b) => b.deviceId === deviceId) ||
     (found ? found.status === 'blocked' : false);
 
-  // Throttle heartbeat DB writes to once every 20 seconds per active device
+  // Throttle heartbeat DB writes to once every 20 seconds per active device (or backfill geo)
   if (found && found.status === 'active' && !isBlocked) {
     const lastMs = found.lastActiveAt ? new Date(found.lastActiveAt).getTime() : 0;
+    const needsGeoBackfill =
+      Boolean(geo?.country && !found.country) ||
+      Boolean(geo?.city && !found.city) ||
+      Boolean(geo?.ipAddress && found.ipAddress !== geo.ipAddress);
+
+    if (needsGeoBackfill && geo) {
+      if (geo.ipAddress) found.ipAddress = geo.ipAddress;
+      if (geo.country) found.country = geo.country;
+      if (geo.countryCode) found.countryCode = geo.countryCode;
+      if (geo.city) found.city = geo.city;
+      dirty = true;
+    }
+
     if (nowMs - lastMs > 20000) {
       found.lastActiveAt = now;
       dirty = true;

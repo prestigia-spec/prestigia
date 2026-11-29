@@ -15,6 +15,44 @@ import { DeviceType } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+function extractGeoFromRequest(request: Request) {
+  const forwardedFor = request.headers.get('x-forwarded-for');
+  const realIp = request.headers.get('x-real-ip');
+  const ipAddress = forwardedFor
+    ? forwardedFor.split(',')[0].trim()
+    : realIp
+    ? realIp.trim()
+    : '127.0.0.1';
+
+  const rawCountryCode = (
+    request.headers.get('x-vercel-ip-country') ||
+    request.headers.get('cf-ipcountry') ||
+    ''
+  )
+    .trim()
+    .toUpperCase();
+
+  const rawCity = request.headers.get('x-vercel-ip-city') || '';
+  const city = rawCity ? decodeURIComponent(rawCity) : undefined;
+
+  let country: string | undefined = undefined;
+  if (rawCountryCode && rawCountryCode !== 'XX') {
+    try {
+      const displayNames = new Intl.DisplayNames(['es'], { type: 'region' });
+      country = displayNames.of(rawCountryCode) || rawCountryCode;
+    } catch {
+      country = rawCountryCode;
+    }
+  }
+
+  return {
+    ipAddress,
+    countryCode: rawCountryCode && rawCountryCode !== 'XX' ? rawCountryCode : undefined,
+    country,
+    city,
+  };
+}
+
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -40,7 +78,8 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Falta businessId' }, { status: 400 });
     }
 
-    const status = await verifyDeviceSessionStatus(deviceId, businessId, branchId);
+    const geo = extractGeoFromRequest(request);
+    const status = await verifyDeviceSessionStatus(deviceId, businessId, branchId, geo);
     return NextResponse.json(
       {
         success: true,
@@ -63,9 +102,9 @@ export async function POST(request: Request) {
     const body = await request.json();
     const { action } = body;
 
-    // Helper: read client IP
-    const forwardedFor = request.headers.get('x-forwarded-for');
-    const ipAddress = forwardedFor ? forwardedFor.split(',')[0].trim() : '127.0.0.1';
+    // Helper: read client IP & geolocation
+    const geo = extractGeoFromRequest(request);
+    const ipAddress = geo.ipAddress;
 
     // 1. REQUEST LOGIN (2FA Handshake between devices)
     if (action === 'request-login') {
@@ -96,6 +135,9 @@ export async function POST(request: Request) {
         os: os || 'Desconocido',
         browser: browser || 'Navegador Web',
         ipAddress,
+        country: geo.country,
+        countryCode: geo.countryCode,
+        city: geo.city,
         businessId,
         branchId,
         branchName: branchName || 'Sede Principal',
@@ -203,6 +245,9 @@ export async function POST(request: Request) {
         os: os || 'Desconocido',
         browser: browser || 'Navegador Web',
         ipAddress,
+        country: geo.country,
+        countryCode: geo.countryCode,
+        city: geo.city,
         businessId,
         branchId,
         branchName: branchName || 'Sede Principal',

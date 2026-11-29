@@ -356,6 +356,9 @@ export interface DeviceSession {
   os: string;
   browser: string;
   ipAddress?: string;
+  country?: string;
+  countryCode?: string;
+  city?: string;
   businessId: string;
   branchId: string;
   branchName: string;
@@ -378,6 +381,10 @@ export interface DeviceAuditLog {
   deviceId: string;
   deviceName: string;
   deviceType: DeviceType;
+  ipAddress?: string;
+  country?: string;
+  countryCode?: string;
+  city?: string;
   userRole: UserRole;
   username: string;
   event:

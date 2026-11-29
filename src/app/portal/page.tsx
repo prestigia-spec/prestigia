@@ -26012,7 +26012,7 @@ export default function PortalPage() {
                       {lang === 'en' ? 'No other active devices registered yet.' : 'No hay otros dispositivos activos en este momento.'}
                     </div>
                   ) : (
-                    activeDeviceSessions.map((dev) => (
+                    activeDeviceSessions.map((dev, devIdx) => (
                       <div
                         key={dev.deviceId}
                         className={`p-4 rounded-2xl border flex flex-col justify-between space-y-3 transition-all ${
@@ -26054,6 +26054,25 @@ export default function PortalPage() {
                         </div>
 
                         <div className="space-y-1 text-[11px] font-mono text-slate-400 border-t border-slate-800/60 pt-2">
+                          <div className="flex items-center justify-between">
+                            <span className="text-slate-500">{lang === 'en' ? 'Device # / ID:' : 'Equipo N° / ID:'}</span>
+                            <span className="text-cyan-400 font-bold">
+                              #{devIdx + 1} • {dev.deviceId.slice(-6).toUpperCase()}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-slate-500">{lang === 'en' ? 'Location / Country:' : 'País / Ciudad:'}</span>
+                            <span className="text-emerald-400 font-semibold truncate max-w-[180px]" title={[dev.city, dev.country, dev.ipAddress].filter(Boolean).join(' • ')}>
+                              {dev.city && dev.country
+                                ? `${dev.city}, ${dev.country}`
+                                : dev.country || (lang === 'en' ? 'Detecting...' : 'Detectando...')}
+                              {dev.countryCode ? ` (${dev.countryCode})` : ''}
+                            </span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-slate-500">IP:</span>
+                            <span className="text-slate-300">{dev.ipAddress || '--'}</span>
+                          </div>
                           <div className="flex items-center justify-between">
                             <span className="text-slate-500">{lang === 'en' ? 'OS / Browser:' : 'SO / Navegador:'}</span>
                             <span className="text-slate-300 font-semibold">{dev.os} • {dev.browser}</span>
@@ -26228,6 +26247,11 @@ export default function PortalPage() {
                                   <Monitor className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                                 )}
                                 <span>{log.deviceName}</span>
+                              </div>
+                              <div className="text-[10px] font-mono text-slate-400 mt-0.5">
+                                ID {log.deviceId.slice(-6).toUpperCase()}
+                                {(log.city || log.country) ? ` • ${[log.city, log.country].filter(Boolean).join(', ')}${log.countryCode ? ` (${log.countryCode})` : ''}` : ''}
+                                {log.ipAddress ? ` • ${log.ipAddress}` : ''}
                               </div>
                             </td>
                             <td className="p-3 text-slate-300 font-mono text-[11px]">
