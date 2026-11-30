@@ -902,6 +902,24 @@ export async function getGoogleReviews(
   businessId: string,
   branchId?: string
 ): Promise<GoogleReview[]> {
+  const supabase = getSupabase();
+  if (supabase && businessId) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? bRow.branding : {}) as Record<string, any>;
+        const list: GoogleReview[] = Array.isArray(brandingObj.__googleReviews) ? brandingObj.__googleReviews : [];
+        return list.filter((r) => !branchId || branchId === 'all' || r.branchId === branchId);
+      }
+    } catch (err) {
+      console.warn('Supabase getGoogleReviews fallback:', err);
+    }
+  }
+
   await syncWithRemoteKv();
   const db = ensureDbFile();
   return db.googleReviews.filter((r) => {
@@ -913,6 +931,47 @@ export async function getGoogleReviews(
 
 export async function upsertGoogleReviews(reviews: GoogleReview[]): Promise<number> {
   if (!reviews || reviews.length === 0) return 0;
+
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const byBiz = new Map<string, GoogleReview[]>();
+      for (const rev of reviews) {
+        if (!rev.businessId) continue;
+        const arr = byBiz.get(rev.businessId) || [];
+        arr.push(rev);
+        byBiz.set(rev.businessId, arr);
+      }
+
+      let addedOrUpdated = 0;
+      for (const [bizId, incoming] of Array.from(byBiz.entries())) {
+        const { data: bRow } = await supabase
+          .from('businesses')
+          .select('branding')
+          .eq('id', bizId)
+          .maybeSingle();
+        if (bRow) {
+          const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? { ...bRow.branding } : {}) as Record<string, any>;
+          const existing: GoogleReview[] = Array.isArray(brandingObj.__googleReviews) ? [...brandingObj.__googleReviews] : [];
+          for (const rev of incoming) {
+            const idx = existing.findIndex((r) => r.id === rev.id);
+            if (idx >= 0) {
+              existing[idx] = { ...existing[idx], ...rev };
+            } else {
+              existing.unshift(rev);
+            }
+            addedOrUpdated++;
+          }
+          brandingObj.__googleReviews = existing.slice(0, 500);
+          await supabase.from('businesses').update({ branding: brandingObj }).eq('id', bizId);
+        }
+      }
+      if (addedOrUpdated > 0) return addedOrUpdated;
+    } catch (err) {
+      console.warn('Supabase upsertGoogleReviews fallback:', err);
+    }
+  }
+
   await syncWithRemoteKv();
   const db = ensureDbFile();
   if (!db.googleReviews) db.googleReviews = [];
@@ -937,6 +996,35 @@ export async function updateGoogleReviewReply(
   repliedBy?: string,
   repliedByRole?: UserRole
 ): Promise<boolean> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: rows } = await supabase.from('businesses').select('id, branding');
+      if (Array.isArray(rows)) {
+        for (const row of rows) {
+          const brandingObj = (row?.branding && typeof row.branding === 'object' ? { ...row.branding } : {}) as Record<string, any>;
+          const list: GoogleReview[] = Array.isArray(brandingObj.__googleReviews) ? [...brandingObj.__googleReviews] : [];
+          const idx = list.findIndex((r) => r.id === reviewId);
+          if (idx >= 0) {
+            list[idx] = {
+              ...list[idx],
+              status: 'answered',
+              replyText,
+              repliedAt: new Date().toISOString(),
+              ...(repliedBy ? { repliedBy } : {}),
+              ...(repliedByRole ? { repliedByRole } : {}),
+            };
+            brandingObj.__googleReviews = list;
+            await supabase.from('businesses').update({ branding: brandingObj }).eq('id', row.id);
+            return true;
+          }
+        }
+      }
+    } catch (err) {
+      console.warn('Supabase updateGoogleReviewReply fallback:', err);
+    }
+  }
+
   const db = ensureDbFile();
   const review = db.googleReviews.find((r) => r.id === reviewId);
   if (review) {
@@ -947,6 +1035,62 @@ export async function updateGoogleReviewReply(
     if (repliedByRole) review.repliedByRole = repliedByRole;
     writeDbFile(db);
     return true;
+  }
+  return false;
+}
+
+export async function getPortalCrmData(businessId: string): Promise<{
+  contacts: any[] | null;
+  pastGiveaways: any[] | null;
+}> {
+  const supabase = getSupabase();
+  if (supabase && businessId) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? bRow.branding : {}) as Record<string, any>;
+        return {
+          contacts: Array.isArray(brandingObj.__reactivationContacts) ? brandingObj.__reactivationContacts : null,
+          pastGiveaways: Array.isArray(brandingObj.__pastGiveaways) ? brandingObj.__pastGiveaways : null,
+        };
+      }
+    } catch (err) {
+      console.warn('Supabase getPortalCrmData fallback:', err);
+    }
+  }
+  return { contacts: null, pastGiveaways: null };
+}
+
+export async function savePortalCrmData(
+  businessId: string,
+  payload: { contacts?: any[]; pastGiveaways?: any[] }
+): Promise<boolean> {
+  const supabase = getSupabase();
+  if (supabase && businessId) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? { ...bRow.branding } : {}) as Record<string, any>;
+        if (Array.isArray(payload.contacts)) {
+          brandingObj.__reactivationContacts = payload.contacts.slice(0, 1000);
+        }
+        if (Array.isArray(payload.pastGiveaways)) {
+          brandingObj.__pastGiveaways = payload.pastGiveaways.slice(0, 100);
+        }
+        const { error } = await supabase.from('businesses').update({ branding: brandingObj }).eq('id', businessId);
+        if (!error) return true;
+      }
+    } catch (err) {
+      console.warn('Supabase savePortalCrmData error:', err);
+    }
   }
   return false;
 }

@@ -2652,6 +2652,31 @@ export default function PortalPage() {
     } finally {
       setReactivationLoaded(true);
     }
+
+    // Cloud-first load from Supabase (overrides localStorage cache if cloud data exists)
+    if (businessKey !== 'demo') {
+      fetch(`/api/portal/crm?businessId=${encodeURIComponent(businessKey)}&t=${Date.now()}`, {
+        cache: 'no-store',
+        headers: { Pragma: 'no-cache' },
+      })
+        .then((r) => r.json())
+        .then((crm) => {
+          if (!crm?.success) return;
+          if (Array.isArray(crm.contacts)) {
+            setReactivationContacts(crm.contacts);
+            try {
+              localStorage.setItem(storageKey, JSON.stringify(crm.contacts));
+            } catch {}
+          }
+          if (Array.isArray(crm.pastGiveaways)) {
+            setPastGiveaways(crm.pastGiveaways);
+            try {
+              localStorage.setItem(`prestigia_past_giveaways_${businessKey}`, JSON.stringify(crm.pastGiveaways));
+            } catch {}
+          }
+        })
+        .catch(() => {});
+    }
   }, [session?.business?.id]);
 
   useEffect(() => {
@@ -2663,6 +2688,18 @@ export default function PortalPage() {
     } catch (e) {
       console.error('Error saving reactivation contacts to localStorage', e);
     }
+    if (businessKey === 'demo') return;
+    const timer = setTimeout(() => {
+      fetch('/api/portal/crm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          businessId: businessKey,
+          contacts: reactivationContacts,
+        }),
+      }).catch(() => {});
+    }, 600);
+    return () => clearTimeout(timer);
   }, [reactivationContacts, session?.business?.id, reactivationLoaded]);
 
   const [campaignData, setCampaignData] = useState<SatisfactionCampaign>({
@@ -2839,6 +2876,23 @@ export default function PortalPage() {
       console.error('Error saving giveaway state to localStorage', e);
     }
   }, [participants, session?.business?.id, giveawayLoaded]);
+
+  useEffect(() => {
+    if (!giveawayLoaded || typeof window === 'undefined') return;
+    const businessKey = session?.business?.id || 'demo';
+    if (businessKey === 'demo') return;
+    const timer = setTimeout(() => {
+      fetch('/api/portal/crm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          businessId: businessKey,
+          pastGiveaways,
+        }),
+      }).catch(() => {});
+    }, 600);
+    return () => clearTimeout(timer);
+  }, [pastGiveaways, session?.business?.id, giveawayLoaded]);
 
   // Dynamic Multi-Industry & Real Branch Adaptation for Giveaway State
   useEffect(() => {
