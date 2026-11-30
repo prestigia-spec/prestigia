@@ -544,31 +544,32 @@ export async function getBusinessById(id: string): Promise<Business | null> {
 }
 
 export async function getAllBusinesses(): Promise<Business[]> {
-  await syncWithRemoteKv();
-  const db = ensureDbFile();
-
   try {
     const supabase = getSupabase();
     if (supabase) {
-      const { data: bList } = await supabase.from('businesses').select('*');
-      if (bList && bList.length > 0) {
+      const { data: bList, error } = await supabase.from('businesses').select('*');
+      if (!error && Array.isArray(bList) && bList.length > 0) {
         const { data: allBranches } = await supabase.from('branches').select('*');
-        for (const bData of bList) {
+        const cloudBusinesses = bList.map((bData: any) => {
           const bizBranches = (allBranches || []).filter(
             (br: any) => br.business_id.toLowerCase() === bData.id.toLowerCase()
           );
-          const freshBiz = mapSupabaseBusiness(bData, bizBranches);
-          const existingIdx = db.businesses.findIndex((b) => b.id.toLowerCase() === bData.id.toLowerCase());
-          if (existingIdx >= 0) {
-            db.businesses[existingIdx] = freshBiz;
-          } else {
-            db.businesses.push(freshBiz);
-          }
-        }
+          return mapSupabaseBusiness(bData, bizBranches);
+        });
+        try {
+          const db = ensureDbFile();
+          db.businesses = cloudBusinesses;
+          writeDbFile(db);
+        } catch {}
+        return cloudBusinesses;
       }
     }
-  } catch {}
+  } catch (err) {
+    console.warn('Supabase getAllBusinesses fallback:', err);
+  }
 
+  await syncWithRemoteKv();
+  const db = ensureDbFile();
   return db.businesses;
 }
 
@@ -611,7 +612,20 @@ export async function saveBusiness(business: Business): Promise<void> {
         return { br, mergedSchedule: { ...prevSched, __portalConfig: portalCfg } };
       });
 
+      let existingCloudBranding: Record<string, any> = {};
+      try {
+        const { data: existingRow } = await supabase
+          .from('businesses')
+          .select('branding')
+          .eq('id', business.id)
+          .maybeSingle();
+        if (existingRow?.branding && typeof existingRow.branding === 'object') {
+          existingCloudBranding = existingRow.branding as Record<string, any>;
+        }
+      } catch {}
+
       const mergedBranding = {
+        ...existingCloudBranding,
         ...(business.branding || {}),
         __branchConfigs: branchConfigs,
       };
@@ -688,38 +702,59 @@ export async function updateBusinessStatus(
   id: string,
   status: BusinessStatus
 ): Promise<void> {
+  const targetId = id.toLowerCase().trim();
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      await supabase.from('businesses').update({ status }).ilike('id', targetId);
+      await supabase.from('branches').update({ status }).ilike('business_id', targetId);
+    } catch (err) {
+      console.error('Supabase updateBusinessStatus error:', err);
+    }
+  }
+
   const db = ensureDbFile();
-  const business = db.businesses.find((b) => b.id === id);
+  const business = db.businesses.find((b) => b.id.toLowerCase() === targetId);
   if (business) {
     business.status = status;
+    if (Array.isArray(business.branches)) {
+      business.branches.forEach((br) => {
+        br.status = status;
+      });
+    }
     writeDbFile(db);
   }
 }
 
 export async function deleteBusiness(id: string): Promise<boolean> {
-  const db = ensureDbFile();
   const targetId = id.toLowerCase().trim();
-  const index = db.businesses.findIndex((b) => b.id.toLowerCase() === targetId);
-  if (index === -1) return false;
+  let deletedCloud = false;
 
-  db.businesses.splice(index, 1);
-  writeDbFile(db);
-
-  // Sync deletion to Supabase cloud
   try {
     const supabase = getSupabase();
     if (supabase) {
-      Promise.resolve(supabase.from('businesses').delete().eq('id', targetId)).catch(() => {});
+      await supabase.from('branches').delete().ilike('business_id', targetId);
+      const { error } = await supabase.from('businesses').delete().ilike('id', targetId);
+      if (!error) deletedCloud = true;
     }
-  } catch {}
+  } catch (err) {
+    console.error('Supabase deleteBusiness error:', err);
+  }
 
-  return true;
+  const db = ensureDbFile();
+  const index = db.businesses.findIndex((b) => b.id.toLowerCase() === targetId);
+  if (index >= 0) {
+    db.businesses.splice(index, 1);
+    writeDbFile(db);
+    return true;
+  }
+
+  return deletedCloud;
 }
 
 export async function archiveBusiness(id: string, reason?: string): Promise<Business | null> {
-  const db = ensureDbFile();
   const targetId = id.toLowerCase().trim();
-  const business = db.businesses.find((b) => b.id.toLowerCase() === targetId);
+  const business = await getBusinessById(targetId);
   if (!business) return null;
 
   business.status = 'suspended';
@@ -733,7 +768,7 @@ export async function archiveBusiness(id: string, reason?: string): Promise<Busi
     });
   }
 
-  writeDbFile(db);
+  await saveBusiness(business);
   return business;
 }
 
@@ -1703,11 +1738,43 @@ export async function clearCampaignParticipants(businessId: string): Promise<voi
 }
 
 export async function getAllCampaignParticipants(): Promise<CampaignParticipant[]> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: rows } = await supabase.from('businesses').select('branding');
+      if (Array.isArray(rows) && rows.length > 0) {
+        const all: CampaignParticipant[] = [];
+        for (const r of rows) {
+          const list = r?.branding?.__campaignParticipants;
+          if (Array.isArray(list)) all.push(...list);
+        }
+        return all;
+      }
+    } catch (err) {
+      console.warn('Supabase getAllCampaignParticipants fallback:', err);
+    }
+  }
   const db = ensureDbFile();
   return db.campaignParticipants || [];
 }
 
 export async function getAllGoogleReviews(): Promise<GoogleReview[]> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: rows } = await supabase.from('businesses').select('branding');
+      if (Array.isArray(rows) && rows.length > 0) {
+        const all: GoogleReview[] = [];
+        for (const r of rows) {
+          const list = r?.branding?.__googleReviews;
+          if (Array.isArray(list)) all.push(...list);
+        }
+        return all;
+      }
+    } catch (err) {
+      console.warn('Supabase getAllGoogleReviews fallback:', err);
+    }
+  }
   const db = ensureDbFile();
   return db.googleReviews || [];
 }
@@ -1718,15 +1785,14 @@ export async function updateBusinessMasterPlanAndAddons(
   masterAddOns: import('./types').MasterAddOns,
   status?: 'active' | 'suspended'
 ): Promise<Business | null> {
-  const db = ensureDbFile();
-  const business = db.businesses.find((b) => b.id === businessId);
+  const business = await getBusinessById(businessId);
   if (!business) return null;
   business.plan = plan;
   business.masterAddOns = masterAddOns;
   if (status) {
     business.status = status;
   }
-  writeDbFile(db);
+  await saveBusiness(business);
   return business;
 }
 
@@ -1735,8 +1801,7 @@ export async function updateBusinessBaseline(
   baseline: import('./types').DayOneBaseline,
   branchId?: string
 ): Promise<Business | null> {
-  const db = ensureDbFile();
-  const business = db.businesses.find((b) => b.id === businessId);
+  const business = await getBusinessById(businessId);
   if (!business) return null;
   if (branchId && branchId !== 'all') {
     const branch = business.branches?.find((br) => br.id === branchId);
@@ -1746,23 +1811,46 @@ export async function updateBusinessBaseline(
   } else {
     business.baseline = baseline;
   }
-  writeDbFile(db);
+  await saveBusiness(business);
   return business;
 }
 
 export async function getMasterSecuritySettings(): Promise<MasterSecurityConfig> {
+  const defaultSec: MasterSecurityConfig = {
+    masterKey: 'PRESTIGIA-MASTER-2026',
+    emergencyPhone: '+57 305 831 4049',
+    emergencyEmail: 'prestigiaprincipal@gmail.com',
+    totpSecret: 'JBSWY3DPEHPK3PXP',
+    twoFactorEnabled: false,
+    resendApiKey: process.env.RESEND_API_KEY,
+    resendFromEmail: process.env.RESEND_FROM_EMAIL || 'Prestigia Enterprise <onboarding@resend.dev>',
+    updatedAt: new Date().toISOString(),
+  };
+
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: row } = await supabase
+        .from('commercial_leads')
+        .select('notes')
+        .eq('id', '__master_security_config__')
+        .maybeSingle();
+      if (row?.notes) {
+        const parsed = JSON.parse(row.notes);
+        return {
+          ...defaultSec,
+          ...parsed,
+          resendApiKey: parsed.resendApiKey || process.env.RESEND_API_KEY,
+        };
+      }
+    } catch (err) {
+      console.warn('Supabase getMasterSecuritySettings fallback:', err);
+    }
+  }
+
   const db = ensureDbFile();
   if (!db.masterSecurity) {
-    db.masterSecurity = {
-      masterKey: 'PRESTIGIA-MASTER-2026',
-      emergencyPhone: '+57 305 831 4049',
-      emergencyEmail: 'prestigiaprincipal@gmail.com',
-      totpSecret: 'JBSWY3DPEHPK3PXP',
-      twoFactorEnabled: false,
-      resendApiKey: process.env.RESEND_API_KEY,
-      resendFromEmail: process.env.RESEND_FROM_EMAIL || 'Prestigia Enterprise <onboarding@resend.dev>',
-      updatedAt: new Date().toISOString(),
-    };
+    db.masterSecurity = defaultSec;
   }
   if (db.masterSecurity.twoFactorEnabled === undefined) {
     db.masterSecurity.twoFactorEnabled = false;
@@ -1780,15 +1868,35 @@ export async function getMasterSecuritySettings(): Promise<MasterSecurityConfig>
 }
 
 export async function updateMasterSecuritySettings(settings: Partial<MasterSecurityConfig>): Promise<MasterSecurityConfig> {
-  const db = ensureDbFile();
   const current = await getMasterSecuritySettings();
-  db.masterSecurity = {
+  const updated: MasterSecurityConfig = {
     ...current,
     ...settings,
     updatedAt: new Date().toISOString(),
   };
+
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      await supabase.from('commercial_leads').upsert({
+        id: '__master_security_config__',
+        created_at: updated.updatedAt,
+        full_name: 'Prestigia Master Security',
+        business_name: '__system__',
+        phone: updated.emergencyPhone || '+57 305 831 4049',
+        email: updated.emergencyEmail || 'prestigiaprincipal@gmail.com',
+        status: 'system',
+        notes: JSON.stringify(updated),
+      });
+    } catch (err) {
+      console.warn('Supabase updateMasterSecuritySettings fallback:', err);
+    }
+  }
+
+  const db = ensureDbFile();
+  db.masterSecurity = updated;
   writeDbFile(db);
-  return db.masterSecurity;
+  return updated;
 }
 
 // =========================================================================
@@ -1879,7 +1987,9 @@ export async function getAllCommercialLeads(): Promise<CommercialLead[]> {
         .select('*')
         .order('created_at', { ascending: false });
       if (!error && Array.isArray(data) && data.length > 0) {
-        return data.map((d: any): CommercialLead => ({
+        return data
+          .filter((d: any) => d.id !== '__master_security_config__')
+          .map((d: any): CommercialLead => ({
           id: d.id,
           createdAt: d.created_at || d.createdAt,
           fullName: d.full_name || d.fullName,

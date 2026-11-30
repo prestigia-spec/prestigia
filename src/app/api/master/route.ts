@@ -32,6 +32,9 @@ import {
 } from '@/lib/notifications';
 import { getClientIp } from '@/lib/security';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 // In-memory Master Login Attempt Tracker (Strict 3-strike IP lockout)
 interface MasterIpAttempt {
   attempts: number;

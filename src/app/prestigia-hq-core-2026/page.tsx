@@ -1223,34 +1223,10 @@ export default function MasterAdminPage() {
       });
       const data = await res.json();
       if (data.success) {
-        let effBusinesses: Business[] = data.businesses || [];
+        const effBusinesses: Business[] = data.businesses || [];
         try {
-          const savedOverrides = localStorage.getItem('prestigia_master_status_overrides');
-          if (savedOverrides) {
-            const overrides = JSON.parse(savedOverrides);
-            effBusinesses = effBusinesses.map((b) => {
-              if (overrides[b.id] && overrides[b.id] !== b.status) {
-                // Cold start discrepancy detected: background re-sync to serverless container
-                fetch('/api/master', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    action: 'toggle_business_status',
-                    businessId: b.id,
-                    status: overrides[b.id],
-                  }),
-                }).catch(() => {});
-
-                return {
-                  ...b,
-                  status: overrides[b.id],
-                  branches: (b.branches || []).map((br) => ({ ...br, status: overrides[b.id] })),
-                };
-              }
-              return b;
-            });
-          }
-        } catch (e) {}
+          localStorage.removeItem('prestigia_master_status_overrides');
+        } catch {}
 
         setBusinesses(effBusinesses);
         setFeedbacks(data.feedbacks || []);
