@@ -8889,24 +8889,16 @@ export default function PortalPage() {
       if (effectivePlan === 'pro') {
         alert(
           lang === 'en'
-            ? 'Plan Pro allows a maximum of 10 employees per branch. To expand your team quota, speak with an advisor to upgrade to Plan Elite.'
-            : 'El Plan Pro permite un máximo de 10 colaboradores por sede. Para ampliar el cupo de personal de tu sede, comunícate con un asesor para pasar al Plan Élite.'
+            ? `Plan Pro allows a maximum of ${maxStaffQuota} employees per branch. Upgrade to Plan Elite to expand your team quota.`
+            : `El Plan Pro permite un máximo de ${maxStaffQuota} colaboradores por sede. Mejora a Plan Élite o contacta a Soporte Prestigia para ampliar el cupo.`
         );
         setUpsellModalOpen(true);
         return;
       }
-      if (effectivePlan === 'elite') {
-        alert(
-          lang === 'en'
-            ? `Plan Elite includes up to 10 employees per branch by default (Current quota: ${maxStaffQuota}). You can expand this quota directly with the Master override button in this section.`
-            : `El Plan Élite incluye hasta 10 colaboradores por sede por defecto (Cupo actual: ${maxStaffQuota}). Puedes ampliar este cupo directamente con el botón de administración Master en esta sección.`
-        );
-        return;
-      }
       alert(
         lang === 'en'
-          ? `You have reached the maximum quota of ${maxStaffQuota} collaborators allowed for this branch in your plan. Contact Prestigia Master to increase your capacity.`
-          : `Has alcanzado el cupo máximo de ${maxStaffQuota} colaboradores contratados para esta sede. Contacta a Soporte Prestigia Master para ampliar tu capacidad.`
+          ? `You have reached the maximum quota of ${maxStaffQuota} collaborators allowed for this branch in your plan. Contact Prestigia Support to expand your capacity.`
+          : `Has alcanzado el cupo máximo de ${maxStaffQuota} colaboradores contratados para esta sede. Contacta a Soporte Prestigia para ampliar tu capacidad.`
       );
       return;
     }
@@ -8977,18 +8969,10 @@ export default function PortalPage() {
     const maxManagersQuota = currentBranch?.managersQuota || (session?.business?.masterAddOns?.extraManagers ? session.business.masterAddOns.extraManagers : baseManagersPlan);
 
     if (currentManagers.length >= maxManagersQuota) {
-      if (effectivePlan === 'elite') {
-        alert(
-          lang === 'en'
-            ? `Plan Elite includes 1 shift manager per branch by default (Current quota: ${maxManagersQuota}). You can authorize additional shift managers directly using the Master button in this section.`
-            : `El Plan Élite incluye 1 encargado por sede por defecto (Cupo actual: ${maxManagersQuota}). Puedes autorizar encargados adicionales directamente con el botón Master en esta sección.`
-        );
-        return;
-      }
       alert(
         lang === 'en'
-          ? `You have reached the maximum quota of ${maxManagersQuota} duty managers allowed for this branch in your plan. Contact Prestigia Master to increase your capacity.`
-          : `Has alcanzado el cupo máximo de ${maxManagersQuota} encargados de turno autorizados para esta sede. Contacta a Soporte Prestigia Master para ampliar tu capacidad.`
+          ? `You have reached the maximum quota of ${maxManagersQuota} duty managers allowed for this branch in your plan. Contact Prestigia Support to increase your capacity.`
+          : `Has alcanzado el cupo máximo de ${maxManagersQuota} encargados de turno autorizados para esta sede. Contacta a Soporte Prestigia para ampliar tu capacidad.`
       );
       return;
     }
@@ -24483,22 +24467,23 @@ export default function PortalPage() {
                                 ? 'bg-indigo-50 text-indigo-800 border-indigo-200'
                                 : 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30'
                             }`}>
-                              {(effectivePlan === 'elite' || effectivePlan === 'empresarial')
-                                ? (lang === 'en'
-                                  ? `${profileBranches[activeBranchEditIdx].managers?.length || 0} of ${profileBranches[activeBranchEditIdx].managersQuota || (effectivePlan === 'empresarial' ? 10 : 1)} Shift Managers`
-                                  : `${profileBranches[activeBranchEditIdx].managers?.length || 0} de ${profileBranches[activeBranchEditIdx].managersQuota || (effectivePlan === 'empresarial' ? 10 : 1)} Encargados de Turno`)
-                                : (lang === 'en'
-                                  ? `${profileBranches[activeBranchEditIdx].managers?.length || 0} of ${profileBranches[activeBranchEditIdx].managersQuota || 3} Managers Used`
-                                  : `${profileBranches[activeBranchEditIdx].managers?.length || 0} de ${profileBranches[activeBranchEditIdx].managersQuota || 3} Encargados Activos`)}
+                              {(() => {
+                                const baseMgr = effectivePlan === 'elite' ? 3 : 10;
+                                const quotaMgr = profileBranches[activeBranchEditIdx].managersQuota || (session?.business?.masterAddOns?.extraManagers ? session.business.masterAddOns.extraManagers : baseMgr);
+                                return lang === 'en'
+                                  ? `${profileBranches[activeBranchEditIdx].managers?.length || 0} of ${quotaMgr} Shift Managers`
+                                  : `${profileBranches[activeBranchEditIdx].managers?.length || 0} de ${quotaMgr} Encargados de Turno`;
+                              })()}
                             </span>
-                            {(effectivePlan === 'elite' || effectivePlan === 'empresarial') && (
+                            {session?.isMasterImpersonation && (
                               <button
                                 type="button"
                                 onClick={() => {
+                                  const baseMgr = effectivePlan === 'elite' ? 3 : 10;
                                   setProfileBranches((prev) => {
                                     const copy = [...prev];
                                     if (copy[activeBranchEditIdx]) {
-                                      const cur = copy[activeBranchEditIdx].managersQuota || 1;
+                                      const cur = copy[activeBranchEditIdx].managersQuota || baseMgr;
                                       copy[activeBranchEditIdx] = {
                                         ...copy[activeBranchEditIdx],
                                         managersQuota: cur + 1,
@@ -24506,7 +24491,8 @@ export default function PortalPage() {
                                     }
                                     return copy;
                                   });
-                                  alert(lang === 'en' ? 'Shift manager quota increased by 1 from Master.' : 'Cupo de encargados de turno ampliado en +1 desde administración Master.');
+                                  setIsStaffDirty(true);
+                                  alert(lang === 'en' ? 'Shift manager quota increased by 1 from Master. Remember to Save.' : 'Cupo de encargados de turno ampliado en +1 desde administración Master. Recuerda Guardar.');
                                 }}
                                 className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 hover:bg-purple-500/30 text-purple-700 dark:text-purple-300 border border-purple-500/40 flex items-center gap-1 transition cursor-pointer active:scale-95"
                                 title="Habilitar cupo para encargado adicional en esta sede desde la administración Master"
@@ -24796,26 +24782,23 @@ export default function PortalPage() {
                                 ? 'bg-indigo-50 text-indigo-800 border-indigo-200'
                                 : 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30'
                             }`}>
-                              {effectivePlan === 'pro'
-                                ? (lang === 'en'
-                                  ? `${profileBranches[activeBranchEditIdx].staffMembers?.length || 0} of 10 Employees (Plan Pro Limit)`
-                                  : `${profileBranches[activeBranchEditIdx].staffMembers?.length || 0} de 10 Empleados (Límite Plan Pro)`)
-                                : (effectivePlan === 'elite' || effectivePlan === 'empresarial')
-                                ? (lang === 'en'
-                                  ? `${profileBranches[activeBranchEditIdx].staffMembers?.length || 0} of ${profileBranches[activeBranchEditIdx].staffQuota || (effectivePlan === 'empresarial' ? 30 : 10)} Employees`
-                                  : `${profileBranches[activeBranchEditIdx].staffMembers?.length || 0} de ${profileBranches[activeBranchEditIdx].staffQuota || (effectivePlan === 'empresarial' ? 30 : 10)} Colaboradores`)
-                                : (lang === 'en'
-                                  ? `${profileBranches[activeBranchEditIdx].staffMembers?.length || 0} of ${profileBranches[activeBranchEditIdx].staffQuota || 25} Staff Used`
-                                  : `${profileBranches[activeBranchEditIdx].staffMembers?.length || 0} de ${profileBranches[activeBranchEditIdx].staffQuota || 25} Colaboradores Registrados`)}
+                              {(() => {
+                                const baseSt = effectivePlan === 'pro' ? 5 : effectivePlan === 'elite' ? 15 : effectivePlan === 'empresarial' ? 30 : 0;
+                                const quotaSt = profileBranches[activeBranchEditIdx].staffQuota || (baseSt + (session?.business?.masterAddOns?.extraStaffQuota || 0));
+                                return lang === 'en'
+                                  ? `${profileBranches[activeBranchEditIdx].staffMembers?.length || 0} of ${quotaSt} Employees`
+                                  : `${profileBranches[activeBranchEditIdx].staffMembers?.length || 0} de ${quotaSt} Colaboradores`;
+                              })()}
                             </span>
-                            {(effectivePlan === 'elite' || effectivePlan === 'empresarial') && (
+                            {session?.isMasterImpersonation && (
                               <button
                                 type="button"
                                 onClick={() => {
+                                  const baseSt = effectivePlan === 'pro' ? 5 : effectivePlan === 'elite' ? 15 : effectivePlan === 'empresarial' ? 30 : 0;
                                   setProfileBranches((prev) => {
                                     const copy = [...prev];
                                     if (copy[activeBranchEditIdx]) {
-                                      const curQuota = copy[activeBranchEditIdx].staffQuota || 10;
+                                      const curQuota = copy[activeBranchEditIdx].staffQuota || (baseSt + (session?.business?.masterAddOns?.extraStaffQuota || 0));
                                       copy[activeBranchEditIdx] = {
                                         ...copy[activeBranchEditIdx],
                                         staffQuota: curQuota + 5,
@@ -24823,10 +24806,11 @@ export default function PortalPage() {
                                     }
                                     return copy;
                                   });
+                                  setIsStaffDirty(true);
                                   alert(
                                     lang === 'en'
-                                      ? 'Staff quota increased by 5 from Master.'
-                                      : 'Cupo de colaboradores ampliado en +5 desde administración Master.'
+                                      ? 'Staff quota increased by 5 from Master. Remember to Save.'
+                                      : 'Cupo de colaboradores ampliado en +5 desde administración Master. Recuerda Guardar.'
                                   );
                                 }}
                                 className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 hover:bg-purple-500/30 text-purple-700 dark:text-purple-300 border border-purple-500/40 flex items-center gap-1 transition cursor-pointer active:scale-95"

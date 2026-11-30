@@ -178,7 +178,7 @@ export async function PUT(
           }
           const baseStaff = existing.plan === 'independiente' ? 0 : existing.plan === 'pro' ? 5 : existing.plan === 'elite' ? 15 : 30;
           const totalStaffQuota = baseStaff + (existing.masterAddOns?.extraStaffQuota || 0);
-          const maxStaff = b.staffQuota || totalStaffQuota || 25;
+          const maxStaff = b.staffQuota || totalStaffQuota;
           if (unique.size >= maxStaff) break;
         }
         cleanedStaff = Array.from(unique.values());
@@ -187,14 +187,18 @@ export async function PUT(
       // Sanitizar y limitar encargados según cupo contratado en Master
       const baseManagers = existing.plan === 'independiente' ? 0 : existing.plan === 'pro' ? 1 : existing.plan === 'elite' ? 3 : 10;
       const totalManagersQuota = existing.masterAddOns?.extraManagers ? existing.masterAddOns.extraManagers : baseManagers;
-      const maxManagers = b.managersQuota || totalManagersQuota || 5;
+      const maxManagers = b.managersQuota || totalManagersQuota;
       let cleanedManagers = b.managers || [];
       if (Array.isArray(incoming.managers)) {
         cleanedManagers = incoming.managers.slice(0, maxManagers);
       }
 
+      const allowMasterQuotaOverride = body.isMasterOverride === true;
+
       return {
         ...b,
+        staffQuota: allowMasterQuotaOverride && typeof incoming.staffQuota === 'number' ? incoming.staffQuota : b.staffQuota,
+        managersQuota: allowMasterQuotaOverride && typeof incoming.managersQuota === 'number' ? incoming.managersQuota : b.managersQuota,
         // Permitir actualizar y normalizar redes sociales y sitio web oficial
         websiteUrl: incoming.websiteUrl !== undefined ? String(incoming.websiteUrl).trim() : b.websiteUrl,
         instagramUrl: incoming.instagramUrl !== undefined ? normalizeSocialUrl('instagram', incoming.instagramUrl) : b.instagramUrl,
