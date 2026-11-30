@@ -23544,53 +23544,52 @@ export default function PortalPage() {
                           ? (lang === 'en' ? 'Practice Managed by Prestigia Admin' : 'Consultorio Gestionado por Admin Prestigia')
                           : (lang === 'en' ? 'Locations Managed by Prestigia Admin' : 'Sedes Gestionadas por Admin Prestigia')}</span>
                       </div>
-                      {(effectivePlan === 'elite' || effectivePlan === 'empresarial') && (
+                      {session?.isMasterImpersonation && (
                         <button
                           type="button"
                           onClick={() => {
                             const nextNum = profileBranches.length + 1;
+                            const baseSt = effectivePlan === 'pro' ? 5 : effectivePlan === 'elite' ? 15 : effectivePlan === 'empresarial' ? 30 : 0;
+                            const baseMgr = effectivePlan === 'pro' ? 1 : effectivePlan === 'elite' ? 3 : effectivePlan === 'empresarial' ? 10 : 0;
                             const newExtraBranch: Branch = {
                               id: `sede-${nextNum}-${Date.now().toString().slice(-4)}`,
-                              name: `Sede ${nextNum} - Parque 93 (Master)`,
-                              address: 'Cl. 93 # 13-45',
-                              city: 'Bogotá',
-                              locality: 'Parque 93',
-                              googleReviewUrl: 'https://search.google.com/local/writereview',
-                              googlePlaceId: `ChIJextra${nextNum}`,
-                              googleBusinessStatus: 'connected',
+                              name: `Sede ${nextNum}`,
+                              address: '',
+                              city: profileBranches[0]?.city || '',
+                              locality: '',
+                              googleReviewUrl: '',
+                              googlePlaceId: '',
+                              googleBusinessStatus: 'pending',
                               googleManagedBy: 'prestigia_central',
                               googleAuditedAt: new Date().toISOString(),
                               googleAuditNotes: 'Sede extra autorizada desde administración Master de Prestigia.',
                               googleSelfServiceEnabled: false,
-                              managerPhone: '+57 300 456 7890',
+                              managerPhone: session.business.ownerPhone || '',
                               managerPassword: '1234',
-                              managerUsername: `encargado.sede${nextNum}`,
+                              managerUsername: `${session.business.id}.sede${nextNum}`,
                               managerName: `Encargado Sede ${nextNum}`,
                               managerRole: 'Gerente de Sede',
-                              managerEmail: `sede${nextNum}@prestigia.com`,
+                              managerEmail: '',
                               managers: [],
                               scheduleWeekdays: '08:00 AM - 08:00 PM',
                               scheduleWeekends: '09:00 AM - 05:00 PM',
                               scheduleHolidays: '10:00 AM - 03:00 PM',
                               responseTimeSla: '< 15 min',
-                              timezone: 'GMT-5 (Bogotá, Lima, Quito)',
+                              timezone: profileBranches[0]?.timezone || 'GMT-5 (Bogotá, Lima, Quito)',
                               lastAuditUpdate: 'Hoy',
                               containmentMessage: 'Gracias por tu visita. Nuestro equipo atenderá tu caso de inmediato.',
                               status: 'active',
-                              websiteUrl: 'https://laburguesia.prestigia.com',
-                              staffMembers: [
-                                { name: 'Colaborador 1', role: 'Atención al Cliente', joinedAt: 'Hoy' },
-                                { name: 'Colaborador 2', role: 'Servicio en Sala', joinedAt: 'Hoy' },
-                              ],
-                              staffQuota: 10,
-                              managersQuota: 1,
+                              websiteUrl: '',
+                              staffMembers: [],
+                              staffQuota: baseSt,
+                              managersQuota: baseMgr,
                             };
                             setProfileBranches((prev) => [...prev, newExtraBranch]);
                             setActiveBranchEditIdx(profileBranches.length);
                             showPrestigiaAlert(
                               lang === 'en'
-                                ? `Sede ${nextNum} successfully added from Prestigia Master.`
-                                : `Sede ${nextNum} añadida exitosamente desde la administración Master de Prestigia.`
+                                ? `Sede ${nextNum} added from Prestigia Master. Fill in its details and Save.`
+                                : `Sede ${nextNum} añadida desde Prestigia Master. Completa sus datos y guarda los cambios.`
                             );
                           }}
                           className="px-2.5 py-1.5 rounded-xl bg-purple-600/20 hover:bg-purple-600/30 text-purple-700 dark:text-purple-300 border border-purple-500/40 text-xs font-bold transition flex items-center gap-1 cursor-pointer active:scale-95 shadow-xs"
