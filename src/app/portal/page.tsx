@@ -7320,7 +7320,7 @@ export default function PortalPage() {
     }
 
     const text = buildReactivationMessage(contact.name);
-    const waUrl = `https://wa.me/${fullPhone}?text=${encodeURIComponent(text)}`;
+    const waUrl = `https://api.whatsapp.com/send?phone=${fullPhone}&text=${encodeURIComponent(text)}`;
     window.open(waUrl, '_blank');
 
     const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
@@ -13477,8 +13477,8 @@ export default function PortalPage() {
                                   }`}
                                 >
                                   <option value="all">{lang === 'en' ? 'All Campaigns (Global)' : 'Todas las Campañas'}</option>
-                                  <option value={campaignData.campaignCode || 'CAMP-2026-SEP-01'}>
-                                    🟢 {campaignData.campaignCode || 'CAMP-2026-SEP-01'} ({lang === 'en' ? 'Active Cycle' : 'Sorteo Activo'})
+                                  <option value={campaignData?.active ? (campaignData.campaignCode || 'SORTEO-VIP') : 'CLUB-VIP'}>
+                                    {campaignData?.active ? '🟢' : '💎'} {campaignData?.active ? (campaignData.campaignCode || 'SORTEO-VIP') : 'CLUB-VIP'} ({campaignData?.active ? (lang === 'en' ? 'Active Campaign' : 'Campaña Activa') : (lang === 'en' ? 'VIP Club' : 'Club VIP')})
                                   </option>
                                   {pastGiveaways.map((p) => (
                                     <option key={p.id} value={p.campaignCode || p.id}>
@@ -18627,14 +18627,18 @@ export default function PortalPage() {
                           ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30'
                           : isTopWinner
                           ? theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
-                          : st.complaints > 0
+                          : st.complaints > 0 && st.resolved < st.complaints
                           ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                          : st.complaints > 0
+                          ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
                           : theme === 'light' ? 'bg-slate-200 text-slate-600' : 'bg-slate-800 text-slate-400'
                       }`}>
                         {isTopWinner
                           ? (idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3)
-                          : st.complaints > 0
+                          : st.complaints > 0 && st.resolved < st.complaints
                           ? (lang === 'en' ? '⚠️ Follow-up' : '⚠️ En Seguimiento')
+                          : st.complaints > 0
+                          ? (lang === 'en' ? '✓ Case Resolved' : '✓ Caso Resuelto')
                           : (lang === 'en' ? 'No ratings yet' : 'Sin calificaciones')}
                       </span>
                     </div>
