@@ -849,6 +849,20 @@ export default function PortalPage() {
   // Session persistence & Device tracking State
   const [sessionHydrated, setSessionHydrated] = useState<boolean>(false);
   const [showLoginPassword, setShowLoginPassword] = useState<boolean>(false);
+  const [prestigiaAlert, setPrestigiaAlert] = useState<{
+    message: string;
+    tone: 'success' | 'warning' | 'info';
+  } | null>(null);
+  const showPrestigiaAlert = (message: string) => {
+    const lower = (message || '').toLowerCase();
+    const tone: 'success' | 'warning' | 'info' =
+      lower.includes('error') || lower.includes('límite') || lower.includes('limit') || lower.includes('cupo máximo') || lower.includes('alcanzado') || lower.includes('solo el') || lower.includes('only the') || lower.includes('missing') || lower.includes('falta') || lower.includes('ya existe') || lower.includes('already') || lower.includes('no hay')
+        ? 'warning'
+        : lower.includes('éxito') || lower.includes('exitosa') || lower.includes('guardad') || lower.includes('saved') || lower.includes('ampliado') || lower.includes('copiad') || lower.includes('copied') || lower.includes('added') || lower.includes('añadida') || lower.includes('archiv') || lower.includes('success') || lower.includes('increased')
+        ? 'success'
+        : 'info';
+    setPrestigiaAlert({ message, tone });
+  };
   const lastMasterSyncRef = useRef<number>(0);
   const [deviceInfo, setDeviceInfo] = useState<{
     deviceId: string;
@@ -5410,7 +5424,7 @@ export default function PortalPage() {
     if (typeof window === 'undefined') return;
     const printWindow = window.open('', '_blank');
     if (!printWindow) {
-      alert(lang === 'en' ? 'Please allow popups to generate the PDF.' : 'Por favor permite ventanas emergentes para generar el PDF.');
+      showPrestigiaAlert(lang === 'en' ? 'Please allow popups to generate the PDF.' : 'Por favor permite ventanas emergentes para generar el PDF.');
       return;
     }
 
@@ -6918,7 +6932,7 @@ export default function PortalPage() {
     if (!newCustPhone.trim()) return;
     const cleanDigits = normalizeCustomerPhone(newCustPhone);
     if (cleanDigits.length < 7) {
-      alert(lang === 'en' ? 'Please enter a valid phone number (minimum 7 digits).' : 'Por favor ingresa un número de teléfono válido (mínimo 7 dígitos).');
+      showPrestigiaAlert(lang === 'en' ? 'Please enter a valid phone number (minimum 7 digits).' : 'Por favor ingresa un número de teléfono válido (mínimo 7 dígitos).');
       return;
     }
 
@@ -6928,7 +6942,7 @@ export default function PortalPage() {
     );
     if (existingIndex >= 0) {
       const existing = reactivationContacts[existingIndex];
-      alert(
+      showPrestigiaAlert(
         lang === 'en'
           ? `This phone (${cleanDigits}) is already registered under "${existing.name}". Its details have been updated without creating duplicates.`
           : `Este teléfono (${cleanDigits}) ya se encuentra registrado a nombre de "${existing.name}". Se actualizaron sus datos para evitar duplicados en la base.`
@@ -7019,19 +7033,19 @@ export default function PortalPage() {
       setReactivationContacts((prev) => [...imported, ...prev]);
       setPasteImportText('');
       setPasteImportOpen(false);
-      alert(
+      showPrestigiaAlert(
         lang === 'en'
           ? `Successfully imported ${imported.length} new contacts! (${duplicateCount} duplicate numbers omitted to keep your database clean).`
           : `¡Se importaron ${imported.length} contactos nuevos exitosamente! (${duplicateCount} números duplicados omitidos para proteger la base de datos).`
       );
     } else if (duplicateCount > 0) {
-      alert(
+      showPrestigiaAlert(
         lang === 'en'
           ? `All ${duplicateCount} contacts in the batch were already registered in your database. No duplicates created.`
           : `Todos los ${duplicateCount} contactos del lote ya estaban registrados en tu base de clientes. No se crearon duplicados.`
       );
     } else {
-      alert(
+      showPrestigiaAlert(
         lang === 'en'
           ? 'No valid phone numbers found. Paste a list formatted as: Name, Phone or one number per line.'
           : 'No se detectaron teléfonos válidos. Pega una lista con formato: Nombre, Teléfono o un número por línea.'
@@ -7061,7 +7075,7 @@ export default function PortalPage() {
   // Download Full Customer Database CSV
   const handleDownloadAllCustomersCsv = () => {
     if (reactivationContacts.length === 0) {
-      alert(lang === 'en' ? 'No customers in database to export.' : 'No hay clientes registrados en la base de datos para exportar.');
+      showPrestigiaAlert(lang === 'en' ? 'No customers in database to export.' : 'No hay clientes registrados en la base de datos para exportar.');
       return;
     }
 
@@ -7467,7 +7481,7 @@ export default function PortalPage() {
     e.preventDefault();
     if (!session) return;
     if (effectiveRole !== 'owner') {
-      alert(lang === 'en' ? 'Only the brand owner has permission to configure and save campaigns.' : 'Solo el dueño de la marca tiene permisos para configurar y guardar campañas.');
+      showPrestigiaAlert(lang === 'en' ? 'Only the brand owner has permission to configure and save campaigns.' : 'Solo el dueño de la marca tiene permisos para configurar y guardar campañas.');
       return;
     }
     try {
@@ -7502,7 +7516,7 @@ export default function PortalPage() {
     if (e) e.preventDefault();
     if (!session) return;
     if (effectiveRole !== 'owner') {
-      alert(lang === 'en' ? 'Only the brand owner has permission to customize visual branding.' : 'Solo el dueño de la marca tiene permisos para personalizar la identidad visual.');
+      showPrestigiaAlert(lang === 'en' ? 'Only the brand owner has permission to customize visual branding.' : 'Solo el dueño de la marca tiene permisos para personalizar la identidad visual.');
       return;
     }
     try {
@@ -7555,7 +7569,7 @@ export default function PortalPage() {
     }
 
     if (participants.length === 0) {
-      alert(lang === 'en' ? 'There are no participants registered in the campaign yet.' : 'Aún no hay participantes registrados en la campaña.');
+      showPrestigiaAlert(lang === 'en' ? 'There are no participants registered in the campaign yet.' : 'Aún no hay participantes registrados en la campaña.');
       return;
     }
 
@@ -7689,7 +7703,7 @@ export default function PortalPage() {
       : participants.filter((p) => p.isWinner);
 
     if (currentWinners.length === 0) {
-      alert(
+      showPrestigiaAlert(
         lang === 'en'
           ? 'You must spin the raffle and select at least one winner before archiving this edition.'
           : 'Debes realizar el sorteo y seleccionar al menos un ganador antes de archivar esta edición.'
@@ -7841,7 +7855,7 @@ export default function PortalPage() {
       console.error('Error clearing participants via API:', err);
     }
 
-    alert(
+    showPrestigiaAlert(
       lang === 'en'
         ? `🎉 Giveaway successfully archived with Code [${currentCampCode}]!\n\n• Active raffle list is now cleared (0 participants) for the new cycle.\n• Next campaign code [${nextCode}] is ready.\n• All customer participation records, VIP tiers and campaign history are permanently saved in "Reactivate 5★".`
         : `🎉 ¡Campaña archivada con éxito bajo el Código [${currentCampCode}]!\n\n• La lista de la tómbola activa ha quedado limpia (0 participantes) para el nuevo ciclo.\n• Nuevo código [${nextCode}] asignado para el próximo sorteo.\n• El historial de cada cliente, sus premios ganados y niveles de fidelidad VIP quedaron actualizados en "Reactivar 5★".`
@@ -7892,7 +7906,7 @@ export default function PortalPage() {
       return newItems.length > 0 ? [...newItems, ...prev] : prev;
     });
 
-    alert(
+    showPrestigiaAlert(
       lang === 'en'
         ? `Added 5 new simulated QR registrations to the active giveaway and master database!`
         : `¡Se simularon 5 nuevos registros por QR para la tómbola activa y la base maestra!`
@@ -8589,7 +8603,7 @@ export default function PortalPage() {
     if (!file) return;
 
     if (file.size > 2 * 1024 * 1024) {
-      alert(lang === 'en' ? 'The logo image must be under 2MB.' : 'El archivo de imagen debe ser menor a 2MB para asegurar una carga ultrarrápida.');
+      showPrestigiaAlert(lang === 'en' ? 'The logo image must be under 2MB.' : 'El archivo de imagen debe ser menor a 2MB para asegurar una carga ultrarrápida.');
       return;
     }
 
@@ -8610,7 +8624,7 @@ export default function PortalPage() {
     if (!file) return;
 
     if (file.size > 15 * 1024 * 1024) {
-      alert(lang === 'en' ? 'The PDF or document must be under 15MB.' : 'El archivo PDF o carta digital debe ser menor a 15MB.');
+      showPrestigiaAlert(lang === 'en' ? 'The PDF or document must be under 15MB.' : 'El archivo PDF o carta digital debe ser menor a 15MB.');
       return;
     }
 
@@ -8693,7 +8707,7 @@ export default function PortalPage() {
     if (e && e.preventDefault) e.preventDefault();
     if (!session) return;
     if (effectiveRole !== 'owner') {
-      alert(lang === 'en' ? 'Only the general owner has permission to modify brand settings.' : 'Solo el dueño general tiene permisos para modificar la configuración de la marca.');
+      showPrestigiaAlert(lang === 'en' ? 'Only the general owner has permission to modify brand settings.' : 'Solo el dueño general tiene permisos para modificar la configuración de la marca.');
       return;
     }
 
@@ -8825,7 +8839,7 @@ export default function PortalPage() {
   const handleSavePortalStaffRole = () => {
     const roleClean = sanitizeStaffName(newPortalRoleInput);
     if (!roleClean) {
-      alert(lang === 'en' ? 'Please enter role name (e.g. Waiter, Cook, Cashier).' : 'Ingresa el nombre del puesto (ej: Mesero, Parrillero, Cajero).');
+      showPrestigiaAlert(lang === 'en' ? 'Please enter role name (e.g. Waiter, Cook, Cashier).' : 'Ingresa el nombre del puesto (ej: Mesero, Parrillero, Cajero).');
       return;
     }
     setProfileBranches((prev) => {
@@ -8862,7 +8876,7 @@ export default function PortalPage() {
   const handleAddStaff = () => {
     const cleanName = sanitizeStaffName(newStaffInput);
     if (!cleanName) {
-      alert(lang === 'en' ? 'Please enter the name of the team member.' : 'Por favor ingresa el nombre del colaborador o empleado.');
+      showPrestigiaAlert(lang === 'en' ? 'Please enter the name of the team member.' : 'Por favor ingresa el nombre del colaborador o empleado.');
       return;
     }
 
@@ -8872,7 +8886,7 @@ export default function PortalPage() {
 
     const cleanRole = sanitizeStaffName(roleToUse);
     if (!cleanRole) {
-      alert(
+      showPrestigiaAlert(
         lang === 'en'
           ? 'Please select or create a position for this team member (e.g. Waiter, Cook).'
           : 'Por favor selecciona o crea un cargo o puesto para este integrante (ej: Mesero, Parrillero, Cajero).'
@@ -8887,7 +8901,7 @@ export default function PortalPage() {
 
     if (currentStaff.length >= maxStaffQuota) {
       if (effectivePlan === 'pro') {
-        alert(
+        showPrestigiaAlert(
           lang === 'en'
             ? `Plan Pro allows a maximum of ${maxStaffQuota} employees per branch. Upgrade to Plan Elite to expand your team quota.`
             : `El Plan Pro permite un máximo de ${maxStaffQuota} colaboradores por sede. Mejora a Plan Élite o contacta a Soporte Prestigia para ampliar el cupo.`
@@ -8895,7 +8909,7 @@ export default function PortalPage() {
         setUpsellModalOpen(true);
         return;
       }
-      alert(
+      showPrestigiaAlert(
         lang === 'en'
           ? `You have reached the maximum quota of ${maxStaffQuota} collaborators allowed for this branch in your plan. Contact Prestigia Support to expand your capacity.`
           : `Has alcanzado el cupo máximo de ${maxStaffQuota} colaboradores contratados para esta sede. Contacta a Soporte Prestigia para ampliar tu capacidad.`
@@ -8909,7 +8923,7 @@ export default function PortalPage() {
     });
 
     if (alreadyExists) {
-      alert(lang === 'en' ? 'This team member is already added.' : 'Este miembro del equipo ya está registrado.');
+      showPrestigiaAlert(lang === 'en' ? 'This team member is already added.' : 'Este miembro del equipo ya está registrado.');
       return;
     }
 
@@ -8969,7 +8983,7 @@ export default function PortalPage() {
     const maxManagersQuota = currentBranch?.managersQuota || (session?.business?.masterAddOns?.extraManagers ? session.business.masterAddOns.extraManagers : baseManagersPlan);
 
     if (currentManagers.length >= maxManagersQuota) {
-      alert(
+      showPrestigiaAlert(
         lang === 'en'
           ? `You have reached the maximum quota of ${maxManagersQuota} duty managers allowed for this branch in your plan. Contact Prestigia Support to increase your capacity.`
           : `Has alcanzado el cupo máximo de ${maxManagersQuota} encargados de turno autorizados para esta sede. Contacta a Soporte Prestigia para ampliar tu capacidad.`
@@ -8984,7 +8998,7 @@ export default function PortalPage() {
     );
 
     if (alreadyExists) {
-      alert(lang === 'en' ? 'A manager with this name or phone already exists.' : 'Ya existe un encargado con este nombre o teléfono.');
+      showPrestigiaAlert(lang === 'en' ? 'A manager with this name or phone already exists.' : 'Ya existe un encargado con este nombre o teléfono.');
       return;
     }
 
@@ -9040,7 +9054,7 @@ export default function PortalPage() {
             <PrestigiaIcon className="w-14 h-14 animate-pulse" />
             <p className="text-xs font-bold text-slate-400">Verificando sesión segura...</p>
           </div>
-        </main>
+    </main>
       );
     }
 
@@ -9280,7 +9294,7 @@ export default function PortalPage() {
             </p>
           </div>
         </div>
-      </main>
+    </main>
     );
   }
 
@@ -9346,7 +9360,7 @@ export default function PortalPage() {
             </button>
           </div>
         </div>
-      </main>
+    </main>
     );
   }
 
@@ -19731,7 +19745,7 @@ export default function PortalPage() {
                                 `💰 Facturación Salvada de Fuga: $${clientPreservedCOP.toLocaleString('es-CO')} COP\n` +
                                 `📍 Certificado Oficial Prestigia Intelligence`;
                               navigator.clipboard.writeText(summary);
-                              alert(lang === 'en' ? 'Case study summary copied to clipboard!' : '¡Resumen de Caso de Éxito copiado al portapapeles!');
+                              showPrestigiaAlert(lang === 'en' ? 'Case study summary copied to clipboard!' : '¡Resumen de Caso de Éxito copiado al portapapeles!');
                             }}
                             className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-lg shadow-amber-500/25 cursor-pointer transition active:scale-95"
                           >
@@ -22097,7 +22111,7 @@ export default function PortalPage() {
                               `🔒 *Certificado de Auditoría:* Prestigia Intelligence Engine (Blindaje 100% Trazable)`;
 
                           navigator.clipboard.writeText(summaryText);
-                          alert(t.reports.sec4CopiedAlert);
+                          showPrestigiaAlert(t.reports.sec4CopiedAlert);
                         }}
                         className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 transition flex items-center gap-2 active:scale-95"
                         title={lang === 'en' ? 'Copy formatted WhatsApp/Slack summary to clipboard' : 'Copiar resumen ejecutivo formateado para WhatsApp o mensajería'}
@@ -23573,7 +23587,7 @@ export default function PortalPage() {
                             };
                             setProfileBranches((prev) => [...prev, newExtraBranch]);
                             setActiveBranchEditIdx(profileBranches.length);
-                            alert(
+                            showPrestigiaAlert(
                               lang === 'en'
                                 ? `Sede ${nextNum} successfully added from Prestigia Master.`
                                 : `Sede ${nextNum} añadida exitosamente desde la administración Master de Prestigia.`
@@ -24492,7 +24506,7 @@ export default function PortalPage() {
                                     return copy;
                                   });
                                   setIsStaffDirty(true);
-                                  alert(lang === 'en' ? 'Shift manager quota increased by 1 from Master. Remember to Save.' : 'Cupo de encargados de turno ampliado en +1 desde administración Master. Recuerda Guardar.');
+                                  showPrestigiaAlert(lang === 'en' ? 'Shift manager quota increased by 1 from Master. Remember to Save.' : 'Cupo de encargados de turno ampliado en +1 desde administración Master. Recuerda Guardar.');
                                 }}
                                 className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-purple-500/20 hover:bg-purple-500/30 text-purple-700 dark:text-purple-300 border border-purple-500/40 flex items-center gap-1 transition cursor-pointer active:scale-95"
                                 title="Habilitar cupo para encargado adicional en esta sede desde la administración Master"
@@ -24807,7 +24821,7 @@ export default function PortalPage() {
                                     return copy;
                                   });
                                   setIsStaffDirty(true);
-                                  alert(
+                                  showPrestigiaAlert(
                                     lang === 'en'
                                       ? 'Staff quota increased by 5 from Master. Remember to Save.'
                                       : 'Cupo de colaboradores ampliado en +5 desde administración Master. Recuerda Guardar.'
@@ -29498,6 +29512,78 @@ export default function PortalPage() {
                   {lang === 'en' ? 'Cancel' : 'Cancelar'}
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Branded Prestigia Notice Modal (Replaces native browser alert) */}
+      {prestigiaAlert && (
+        <div
+          className="fixed inset-0 z-[120] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-150"
+          onClick={() => setPrestigiaAlert(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`w-full max-w-md rounded-3xl border p-6 shadow-2xl space-y-4 ${
+              theme === 'light'
+                ? 'bg-white border-slate-200 text-slate-900'
+                : 'bg-[#0D1424] border-indigo-500/35 text-white'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div
+                  className={`w-10 h-10 rounded-2xl flex items-center justify-center border shrink-0 ${
+                    prestigiaAlert.tone === 'success'
+                      ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-400'
+                      : prestigiaAlert.tone === 'warning'
+                      ? 'bg-amber-500/15 border-amber-500/35 text-amber-400'
+                      : 'bg-indigo-500/15 border-indigo-500/35 text-indigo-400'
+                  }`}
+                >
+                  {prestigiaAlert.tone === 'success' ? (
+                    <CheckCircle2 className="w-5 h-5" />
+                  ) : prestigiaAlert.tone === 'warning' ? (
+                    <AlertTriangle className="w-5 h-5" />
+                  ) : (
+                    <ShieldCheck className="w-5 h-5" />
+                  )}
+                </div>
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-indigo-400 block">
+                    PRESTIGIA • AVISO OFICIAL
+                  </span>
+                  <h4 className="text-sm font-black">
+                    {prestigiaAlert.tone === 'success'
+                      ? (lang === 'en' ? 'Action Completed' : 'Operación Confirmada')
+                      : prestigiaAlert.tone === 'warning'
+                      ? (lang === 'en' ? 'Attention Required' : 'Atención')
+                      : (lang === 'en' ? 'System Notice' : 'Información del Sistema')}
+                  </h4>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPrestigiaAlert(null)}
+                className="p-1.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800/70 transition cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className={`text-xs sm:text-sm leading-relaxed ${theme === 'light' ? 'text-slate-600' : 'text-slate-300'}`}>
+              {prestigiaAlert.message}
+            </p>
+
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setPrestigiaAlert(null)}
+                className="px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-black shadow-lg shadow-indigo-600/25 transition active:scale-95 cursor-pointer"
+              >
+                {lang === 'en' ? 'Got it' : 'Entendido'}
+              </button>
             </div>
           </div>
         </div>
