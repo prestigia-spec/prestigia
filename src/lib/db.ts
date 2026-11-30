@@ -976,6 +976,24 @@ export async function getShiftIncidents(
   businessId: string,
   branchId?: string
 ): Promise<ShiftIncident[]> {
+  const supabase = getSupabase();
+  if (supabase) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? bRow.branding : {}) as Record<string, any>;
+        const list: ShiftIncident[] = Array.isArray(brandingObj.__shiftIncidents) ? brandingObj.__shiftIncidents : [];
+        return list.filter((inc) => !branchId || branchId === 'all' || inc.branchId === branchId);
+      }
+    } catch (err) {
+      console.warn('Supabase getShiftIncidents fallback:', err);
+    }
+  }
+
   const db = ensureDbFile();
   const rawIncidents = [
     ...(db.incidents || []),
@@ -1012,13 +1030,34 @@ export async function getShiftIncidents(
 export async function createShiftIncident(
   data: Omit<ShiftIncident, 'id' | 'createdAt'>
 ): Promise<ShiftIncident> {
-  const db = ensureDbFile();
-  if (!db.incidents) db.incidents = [];
   const newIncident: ShiftIncident = {
     ...data,
     id: `inc-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     createdAt: new Date().toISOString(),
   };
+
+  const supabase = getSupabase();
+  if (supabase && data.businessId) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', data.businessId)
+        .maybeSingle();
+      if (bRow) {
+        const brandingObj = (bRow.branding && typeof bRow.branding === 'object' ? { ...bRow.branding } : {}) as Record<string, any>;
+        const existing: ShiftIncident[] = Array.isArray(brandingObj.__shiftIncidents) ? brandingObj.__shiftIncidents : [];
+        brandingObj.__shiftIncidents = [newIncident, ...existing].slice(0, 200);
+        await supabase.from('businesses').update({ branding: brandingObj }).eq('id', data.businessId);
+        return newIncident;
+      }
+    } catch (err) {
+      console.warn('Supabase createShiftIncident fallback:', err);
+    }
+  }
+
+  const db = ensureDbFile();
+  if (!db.incidents) db.incidents = [];
   db.incidents.unshift(newIncident);
   writeDbFile(db);
   return newIncident;

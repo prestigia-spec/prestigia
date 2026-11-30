@@ -18530,10 +18530,6 @@ export default function PortalPage() {
               ? session.branches[0].staffMembers
               : [];
 
-          const staffMember1 = branchStaffMembers[0] || 'Camilo';
-          const staffMember2 = branchStaffMembers[1] || 'Valentina';
-          const staffMember3 = branchStaffMembers[2] || 'Sebastián';
-
           const formatStaffRole = (item: any, defaultEs: string, defaultEn: string) => {
             if (typeof item === 'object' && item !== null) {
               return `${item.name} (${item.role || (lang === 'en' ? defaultEn : defaultEs)})`;
@@ -18542,6 +18538,44 @@ export default function PortalPage() {
             if (str.includes('(')) return str;
             return `${str} (${lang === 'en' ? defaultEn : defaultEs})`;
           };
+
+          const buildRealStaffRanking = (sourceFbs: Feedback[]) => {
+            const map = new Map<string, { label: string; fiveStars: number; complaints: number; resolved: number }>();
+            branchStaffMembers.forEach((s: any) => {
+              const name = typeof s === 'object' && s !== null ? String(s.name || '').trim() : String(s || '').trim();
+              if (!name) return;
+              map.set(name.toLowerCase(), {
+                label: formatStaffRole(s, 'Atención / Servicio', 'Customer Care'),
+                fiveStars: 0,
+                complaints: 0,
+                resolved: 0,
+              });
+            });
+            sourceFbs.forEach((fb) => {
+              const rawName = (fb.attendedBy || '').trim();
+              if (!rawName || rawName.toLowerCase().includes('no recuerdo')) return;
+              const key = rawName.toLowerCase();
+              const entry = map.get(key) || {
+                label: rawName,
+                fiveStars: 0,
+                complaints: 0,
+                resolved: 0,
+              };
+              if (fb.rating >= 4) {
+                entry.fiveStars += 1;
+              } else {
+                entry.complaints += 1;
+                if (fb.status === 'resolved') entry.resolved += 1;
+              }
+              map.set(key, entry);
+            });
+            return Array.from(map.values())
+              .sort((a, b) => (b.fiveStars - a.fiveStars) || (a.complaints - b.complaints))
+              .slice(0, 3);
+          };
+
+          const dailyStaffRanking = buildRealStaffRanking(todayFeedbacks);
+          const weeklyStaffRanking = buildRealStaffRanking(periodFeedbacks);
 
           return (
             <div className="space-y-6">
@@ -18743,7 +18777,7 @@ export default function PortalPage() {
                               lang === 'en'
                                 ? `*OFFICIAL SHIFT CLOSING - PRESTIGIA*\n` +
                                   `📍 *Location:* ${session.activeBranch?.name || 'Branch'}\n` +
-                                  `👤 *Shift Manager:* ${session.activeBranch?.managerName || 'Shift Manager'}\n` +
+                                  `👤 *Shift Manager:* ${session.activeManager ? `${session.activeManager.name} (${session.activeManager.role})` : (session.activeBranch?.managerName || 'Shift Manager')}\n` +
                                   `📅 *Date:* ${new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}\n\n` +
                                   `📊 *Shift Operational Balance:*\n` +
                                   `• Reviews received today: ${todayReceivedCount} (${todayGoogle.length} Google Maps / ${todayFeedbacks.length} Smart QR)\n` +
@@ -18753,7 +18787,7 @@ export default function PortalPage() {
                                   `✅ *Status:* ${todayPendingCount === 0 ? 'Shift ended successfully with no open issues.' : 'Shift closed with follow-ups pending.'}`
                                 : `*CIERRE DE TURNO OFICIAL - PRESTIGIA*\n` +
                                   `📍 *Sede:* ${session.activeBranch?.name || 'Sede'}\n` +
-                                  `👤 *Encargado:* ${session.activeBranch?.managerName || 'Encargado de Turno'}\n` +
+                                  `👤 *Encargado:* ${session.activeManager ? `${session.activeManager.name} (${session.activeManager.role})` : (session.activeBranch?.managerName || 'Encargado de Turno')}\n` +
                                   `📅 *Fecha:* ${new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}\n\n` +
                                   `📊 *Balance Operativo del Turno:*\n` +
                                   `• Reseñas recibidas hoy: ${todayReceivedCount} (${todayGoogle.length} Google Maps / ${todayFeedbacks.length} Smart QR)\n` +
@@ -19006,7 +19040,7 @@ export default function PortalPage() {
                                   </span>
                                 ) : (
                                   <a
-                                    href={`https://wa.me/${f.customerPhone.replace(/[^0-9]/g, '')}`}
+                                    href={`https://wa.me/${formatWaPhone(f.customerPhone)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition"
@@ -19124,52 +19158,47 @@ export default function PortalPage() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div className={`p-4 rounded-xl border space-y-1.5 shadow-sm ${
-                          theme === 'light' ? 'bg-amber-50/70 border-amber-300' : 'bg-[#070A12] border-amber-500/30'
+                      {dailyStaffRanking.length === 0 ? (
+                        <div className={`p-4 rounded-xl border text-center text-xs ${
+                          theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-[#070A12] border-slate-800 text-slate-400'
                         }`}>
-                          <div className="flex items-center justify-between">
-                            <span className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                              {formatStaffRole(staffMember1, 'Atención / Servicio', 'Customer Care / Service')}
-                            </span>
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-600 font-bold border border-amber-500/30">
-                              {t.reports.rankingTop1}
-                            </span>
-                          </div>
-                          <div className="text-sm font-black text-amber-500">9 {lang === 'en' ? '5★ ratings' : 'valoraciones 5★'}</div>
-                          <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>{t.reports.rankingComplaintsNeutralized}</p>
+                          {lang === 'en' ? 'Register staff members in Profile to see live shift rankings.' : 'Registra colaboradores en Perfil para ver el podio del turno en vivo.'}
                         </div>
-
-                        <div className={`p-4 rounded-xl border space-y-1.5 ${
-                          theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
-                        }`}>
-                          <div className="flex items-center justify-between">
-                            <span className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                              {formatStaffRole(staffMember2, 'Especialista / Servicios', 'Specialist / Services')}
-                            </span>
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-600 font-bold border border-indigo-500/30">
-                              {t.reports.rankingTop2}
-                            </span>
-                          </div>
-                          <div className="text-sm font-black text-amber-500">7 {lang === 'en' ? '5★ ratings' : 'valoraciones 5★'}</div>
-                          <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>{lang === 'en' ? '0 registered complaints' : '0 quejas registradas'}</p>
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                          {dailyStaffRanking.map((st, idx) => (
+                            <div
+                              key={st.label}
+                              className={`p-4 rounded-xl border space-y-1.5 ${
+                                idx === 0
+                                  ? theme === 'light' ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-[#070A12] border-amber-500/30'
+                                  : theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className={`font-bold text-xs truncate ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                                  {st.label}
+                                </span>
+                                <span className={`text-[10px] px-2 py-0.5 rounded font-bold shrink-0 ${
+                                  idx === 0
+                                    ? 'bg-amber-500/20 text-amber-600 border border-amber-500/30'
+                                    : idx === 1
+                                    ? 'bg-indigo-500/20 text-indigo-600 border border-indigo-500/30'
+                                    : theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
+                                }`}>
+                                  {idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3}
+                                </span>
+                              </div>
+                              <div className="text-sm font-black text-amber-500">
+                                {st.fiveStars} {lang === 'en' ? '5★ ratings' : 'valoraciones 5★'}
+                              </div>
+                              <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
+                                {st.complaints} {lang === 'en' ? 'registered complaints' : 'quejas registradas'} ({st.resolved} {lang === 'en' ? 'resolved' : 'resueltas'})
+                              </p>
+                            </div>
+                          ))}
                         </div>
-
-                        <div className={`p-4 rounded-xl border space-y-1.5 ${
-                          theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
-                        }`}>
-                          <div className="flex items-center justify-between">
-                            <span className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                              {formatStaffRole(staffMember3, 'Operaciones / Calidad', 'Operations / Quality')}
-                            </span>
-                            <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'}`}>
-                              {t.reports.rankingTop3}
-                            </span>
-                          </div>
-                          <div className="text-sm font-black text-amber-500">4 {lang === 'en' ? '5★ ratings' : 'valoraciones 5★'}</div>
-                          <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>{t.reports.rankingSpeed}</p>
-                        </div>
-                      </div>
+                      )}
                     </div>
 
                   </div>
@@ -19243,52 +19272,45 @@ export default function PortalPage() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                        <div className={`p-4 rounded-xl border space-y-1.5 ${
-                          theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
+                      {weeklyStaffRanking.length === 0 ? (
+                        <div className={`p-4 rounded-xl border text-center text-xs ${
+                          theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-[#070A12] border-slate-800 text-slate-400'
                         }`}>
-                          <div className="flex items-center justify-between">
-                            <span className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                              {formatStaffRole(staffMember1, 'Atención / Servicio', 'Customer Care / Service')}
-                            </span>
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-600 font-bold">
-                              {t.reports.rankingTop1}
-                            </span>
-                          </div>
-                          <div className="text-sm font-black text-amber-500">9 {t.reports.rankingPositiveMentions}</div>
-                          <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>{lang === 'en' ? '1 complaint resolved smoothly' : '1 reclamo resuelto amablemente'}</p>
+                          {lang === 'en' ? 'Register staff members in Profile to see weekly team rankings.' : 'Registra colaboradores en Perfil para ver el rendimiento semanal del equipo.'}
                         </div>
-
-                        <div className={`p-4 rounded-xl border space-y-1.5 ${
-                          theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
-                        }`}>
-                          <div className="flex items-center justify-between">
-                            <span className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                              {formatStaffRole(staffMember2, 'Especialista / Servicios', 'Specialist / Services')}
-                            </span>
-                            <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-600 font-bold">
-                              {t.reports.rankingTop2}
-                            </span>
-                          </div>
-                          <div className="text-sm font-black text-amber-500">7 {t.reports.rankingPositiveMentions}</div>
-                          <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>{lang === 'en' ? '1 issue in progress' : '1 reclamo en proceso'}</p>
+                      ) : (
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                          {weeklyStaffRanking.map((st, idx) => (
+                            <div
+                              key={st.label}
+                              className={`p-4 rounded-xl border space-y-1.5 ${
+                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className={`font-bold text-xs truncate ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                                  {st.label}
+                                </span>
+                                <span className={`text-[10px] px-2 py-0.5 rounded font-bold shrink-0 ${
+                                  idx === 0
+                                    ? 'bg-emerald-500/20 text-emerald-600'
+                                    : idx === 1
+                                    ? 'bg-indigo-500/20 text-indigo-600'
+                                    : theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
+                                }`}>
+                                  {idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3}
+                                </span>
+                              </div>
+                              <div className="text-sm font-black text-amber-500">
+                                {st.fiveStars} {t.reports.rankingPositiveMentions}
+                              </div>
+                              <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
+                                {st.complaints} {lang === 'en' ? 'registered complaints' : 'reclamos registrados'} ({st.resolved} {lang === 'en' ? 'resolved' : 'resueltos'})
+                              </p>
+                            </div>
+                          ))}
                         </div>
-
-                        <div className={`p-4 rounded-xl border space-y-1.5 ${
-                          theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
-                        }`}>
-                          <div className="flex items-center justify-between">
-                            <span className={`font-bold text-xs ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                              {formatStaffRole(staffMember3, 'Operaciones / Calidad', 'Operations / Quality')}
-                            </span>
-                            <span className={`text-[10px] px-2 py-0.5 rounded font-bold ${theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'}`}>
-                              {t.reports.rankingTop3}
-                            </span>
-                          </div>
-                          <div className="text-sm font-black text-amber-500">4 {t.reports.rankingPositiveMentions}</div>
-                          <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>{lang === 'en' ? '0 registered complaints' : '0 reclamos registrados'}</p>
-                        </div>
-                      </div>
+                      )}
                     </div>
 
                     {/* Operational Recommendation Card */}
