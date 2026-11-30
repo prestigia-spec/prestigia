@@ -666,6 +666,9 @@ export async function decideLoginRequest(params: {
     os: req.os,
     browser: req.browser,
     ipAddress: req.ipAddress,
+    country: (req as any).country,
+    countryCode: (req as any).countryCode,
+    city: (req as any).city,
     businessId: req.businessId,
     branchId: req.branchId,
     branchName: req.branchName,
@@ -735,6 +738,15 @@ export async function verifyDeviceSessionStatus(
       if (geo.country) found.country = geo.country;
       if (geo.countryCode) found.countryCode = geo.countryCode;
       if (geo.city) found.city = geo.city;
+      const recentLoginLog = store.auditLogs.find(
+        (l) => l.deviceId === found.deviceId && l.event === 'login_success' && !l.country
+      );
+      if (recentLoginLog) {
+        if (geo.ipAddress) recentLoginLog.ipAddress = geo.ipAddress;
+        if (geo.country) recentLoginLog.country = geo.country;
+        if (geo.countryCode) recentLoginLog.countryCode = geo.countryCode;
+        if (geo.city) recentLoginLog.city = geo.city;
+      }
       dirty = true;
     }
 

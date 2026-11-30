@@ -15,7 +15,7 @@ import { DeviceType } from '@/lib/types';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-function extractGeoFromRequest(request: Request) {
+async function extractGeoFromRequest(request: Request) {
   const forwardedFor = request.headers.get('x-forwarded-for');
   const realIp = request.headers.get('x-real-ip');
   const ipAddress = forwardedFor
@@ -24,7 +24,7 @@ function extractGeoFromRequest(request: Request) {
     ? realIp.trim()
     : '127.0.0.1';
 
-  const rawCountryCode = (
+  let rawCountryCode = (
     request.headers.get('x-vercel-ip-country') ||
     request.headers.get('cf-ipcountry') ||
     ''
@@ -33,15 +33,33 @@ function extractGeoFromRequest(request: Request) {
     .toUpperCase();
 
   const rawCity = request.headers.get('x-vercel-ip-city') || '';
-  const city = rawCity ? decodeURIComponent(rawCity) : undefined;
-
+  let city = rawCity ? decodeURIComponent(rawCity) : undefined;
   let country: string | undefined = undefined;
+
+  if ((!rawCountryCode || rawCountryCode === 'XX') && ipAddress && ipAddress !== '127.0.0.1' && ipAddress !== '::1') {
+    try {
+      const geoRes = await fetch(`https://ipwho.is/${encodeURIComponent(ipAddress)}`, {
+        signal: AbortSignal.timeout(1500),
+      });
+      if (geoRes.ok) {
+        const geoData = await geoRes.json();
+        if (geoData?.success !== false) {
+          if (geoData.country_code) rawCountryCode = String(geoData.country_code).trim().toUpperCase();
+          if (geoData.city && !city) city = String(geoData.city).trim();
+          if (geoData.country) country = String(geoData.country).trim();
+        }
+      }
+    } catch {
+      // ignore timeout/network errors on fallback geo lookup
+    }
+  }
+
   if (rawCountryCode && rawCountryCode !== 'XX') {
     try {
       const displayNames = new Intl.DisplayNames(['es'], { type: 'region' });
-      country = displayNames.of(rawCountryCode) || rawCountryCode;
+      country = displayNames.of(rawCountryCode) || country || rawCountryCode;
     } catch {
-      country = rawCountryCode;
+      country = country || rawCountryCode;
     }
   }
 
@@ -78,7 +96,7 @@ export async function GET(request: Request) {
       return NextResponse.json({ error: 'Falta businessId' }, { status: 400 });
     }
 
-    const geo = extractGeoFromRequest(request);
+    const geo = await extractGeoFromRequest(request);
     const status = await verifyDeviceSessionStatus(deviceId, businessId, branchId, geo);
     return NextResponse.json(
       {
@@ -103,7 +121,7 @@ export async function POST(request: Request) {
     const { action } = body;
 
     // Helper: read client IP & geolocation
-    const geo = extractGeoFromRequest(request);
+    const geo = await extractGeoFromRequest(request);
     const ipAddress = geo.ipAddress;
 
     // 1. REQUEST LOGIN (2FA Handshake between devices)
