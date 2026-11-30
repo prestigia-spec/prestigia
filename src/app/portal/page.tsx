@@ -30,6 +30,7 @@ import {
   TrendingDown,
   AlertCircle,
   Eye,
+  EyeOff,
   Send,
   UserCheck,
   BarChart3,
@@ -846,6 +847,7 @@ export default function PortalPage() {
 
   // Session persistence & Device tracking State
   const [sessionHydrated, setSessionHydrated] = useState<boolean>(false);
+  const [showLoginPassword, setShowLoginPassword] = useState<boolean>(false);
   const lastMasterSyncRef = useRef<number>(0);
   const [deviceInfo, setDeviceInfo] = useState<{
     deviceId: string;
@@ -9225,15 +9227,26 @@ export default function PortalPage() {
                 <label className="text-xs font-semibold text-slate-300">
                   {lang === 'en' ? 'Security PIN / Password' : 'PIN de Seguridad / Contraseña'}
                 </label>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder={lang === 'en' ? 'Password' : 'Contraseña'}
-                  className="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 transition shadow-inner font-mono"
-                  required
-                  autoComplete="new-password"
-                />
+                <div className="relative">
+                  <input
+                    type={showLoginPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder={lang === 'en' ? 'Password' : 'Contraseña'}
+                    className="w-full pl-4 pr-11 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 transition shadow-inner font-mono"
+                    required
+                    autoComplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowLoginPassword((v) => !v)}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white transition p-1 cursor-pointer"
+                    aria-label={showLoginPassword ? (lang === 'en' ? 'Hide password' : 'Ocultar contraseña') : (lang === 'en' ? 'Show password' : 'Ver contraseña')}
+                    title={showLoginPassword ? (lang === 'en' ? 'Hide' : 'Ocultar') : (lang === 'en' ? 'Show' : 'Mostrar')}
+                  >
+                    {showLoginPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
               </div>
 
               <button
