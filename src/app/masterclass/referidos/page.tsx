@@ -226,7 +226,7 @@ export default function MasterclassReferidosPage() {
             <td colspan="8" class="banner-main">PRESTIGIA HQ &bull; REPORTE EJECUTIVO DE INVITADOS MASTERCLASS</td>
           </tr>
           <tr>
-            <td colspan="8" class="banner-sub">Masterclass de Posicionamiento Local &bull; 10 de Diciembre 2026 &bull; Director General: Luisma</td>
+            <td colspan="8" class="banner-sub">Masterclass de Posicionamiento Local &bull; 17 de Diciembre 2026 &bull; Director General: Luisma</td>
           </tr>
           <tr><td colspan="8"></td></tr>
           <tr>
@@ -256,7 +256,7 @@ export default function MasterclassReferidosPage() {
                 const bg = idx % 2 === 1 ? 'td-alt' : '';
                 const cleanPhone = (lead.phone || '').replace(/[^0-9]/g, '');
                 const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-                  `Hola ${lead.fullName}, te saluda Luisma. Veo que te registraste para la Masterclass del 10 de Diciembre. ¿Pudiste entrar al grupo VIP de WhatsApp?`
+                  `Hola ${lead.fullName}, te saluda Luisma. Veo que te registraste para la Masterclass del 17 de Diciembre. ¿Pudiste entrar al grupo VIP de WhatsApp?`
                 )}`;
                 const dt = new Date(lead.createdAt).toLocaleString('es-CO');
                 const refCode = (lead.referredBy || 'DIRECTO').toUpperCase();
@@ -344,7 +344,7 @@ export default function MasterclassReferidosPage() {
               Gestión Oficial de Aliados y Referidos
             </h1>
             <p className="text-xs sm:text-sm text-slate-400 mt-1">
-              Monitorea los prospectos de la Masterclass del 10 de Diciembre, filtra por aliado, elimina registros y descarga reportes profesionales en Excel.
+              Monitorea los prospectos de la Masterclass del 17 de Diciembre, filtra por aliado, elimina registros y descarga reportes profesionales en Excel.
             </p>
           </div>
 
@@ -506,7 +506,7 @@ export default function MasterclassReferidosPage() {
                   <div className="flex items-center gap-2 shrink-0">
                     <a
                       href={`https://wa.me/?text=${encodeURIComponent(
-                        `¡Hola! Luisma me invitó a la Masterclass VIP de posicionamiento de negocios en Google Maps del 10 de Dic. Regístrate gratis aquí con mi pase: ${createdFriendLink}`
+                        `¡Hola! Luisma me invitó a la Masterclass VIP de posicionamiento de negocios en Google Maps del 17 de Dic. Regístrate gratis aquí con mi pase: ${createdFriendLink}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -748,7 +748,7 @@ export default function MasterclassReferidosPage() {
                       {filteredLeads.map((lead) => {
                         const cleanPhone = lead.phone.replace(/[^0-9]/g, '');
                         const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
-                          `Hola ${lead.fullName}, te saluda Luisma. Veo que te registraste para la Masterclass del 10 de Diciembre. ¿Pudiste entrar al grupo VIP de WhatsApp?`
+                          `Hola ${lead.fullName}, te saluda Luisma. Veo que te registraste para la Masterclass del 17 de Diciembre. ¿Pudiste entrar al grupo VIP de WhatsApp?`
                         )}`;
 
                         return (

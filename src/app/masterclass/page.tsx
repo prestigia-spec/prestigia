@@ -295,9 +295,9 @@ function MasterclassContent() {
   const isEn = lang === 'en';
   const copy = isEn ? COPIES_EN[selectedAngle] : COPIES_ES[selectedAngle];
 
-  // Countdown Timer: Targets official date: Jueves 10 de Diciembre 2026 at 7:00 PM Colombia/Miami time (2026-12-10T19:00:00-05:00)
+  // Countdown Timer: Targets official date: Jueves 17 de Diciembre 2026 at 7:00 PM Colombia/Miami time (2026-12-17T19:00:00-05:00)
   const targetDate = useMemo(() => {
-    return new Date('2026-12-10T19:00:00-05:00');
+    return new Date('2026-12-17T19:00:00-05:00');
   }, []);
 
   const [timeLeft, setTimeLeft] = useState<{ days: number; hours: number; minutes: number; seconds: number }>({
@@ -522,7 +522,7 @@ function MasterclassContent() {
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs font-bold text-slate-400 uppercase tracking-wider pb-1 border-b border-slate-800/80">
                   <span className="flex items-center gap-1.5 text-amber-400">
                     <Calendar className="w-4 h-4 text-amber-400" />
-                    <span>{isEn ? '🗓 Thursday, Dec 10 • 7:00 PM EST' : '🗓 Jueves, 10 de Diciembre • 7:00 PM (Col/Miami)'}</span>
+                    <span>{isEn ? '🗓 Thursday, Dec 17 • 7:00 PM EST' : '🗓 Jueves, 17 de Diciembre • 7:00 PM (Col/Miami)'}</span>
                   </span>
                   <span className="text-emerald-400 font-mono text-[11px]">
                     {isEn ? '⚡ Limited Seats Available' : '⚡ Cupos de Transmisión Limitados'}
@@ -661,9 +661,9 @@ function MasterclassContent() {
                         onChange={(e) => setRole(e.target.value)}
                         className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400 text-xs cursor-pointer"
                       >
-                        <option value="independent">{isEn ? 'Freelancer / Independent' : 'Independiente / Ventas'}</option>
-                        <option value="beginner">{isEn ? 'Want to earn from home' : 'Quiero generar ingresos desde casa'}</option>
-                        <option value="agency">{isEn ? 'Marketing Agency / Consultant' : 'Agencia de Marketing / Consultor'}</option>
+                        <option value="independent">{isEn ? 'Freelancer / Independent' : 'Freelancer / Independiente / Ventas'}</option>
+                        <option value="beginner">{isEn ? 'Work from home / Homemaker / AI Enthusiast' : 'Teletrabajo / Ama de casa / Aprender con IA'}</option>
+                        <option value="agency">{isEn ? 'Marketing Agency / Entrepreneur' : 'Agencia de Marketing / Emprendedor'}</option>
                         <option value="business_owner">{isEn ? 'Local Business Owner' : 'Dueño de Negocio Local'}</option>
                       </select>
                     </div>
