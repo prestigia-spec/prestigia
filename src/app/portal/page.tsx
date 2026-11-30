@@ -18773,28 +18773,28 @@ export default function PortalPage() {
                         {/* WhatsApp Shift Closing to Owner (Plan Élite & Empresarial) */}
                         {(effectivePlan === 'elite' || effectivePlan === 'empresarial') ? (
                           <a
-                            href={`https://wa.me/${formatWaPhone(session.business.ownerPhone || session.activeBranch?.managerPhone || session.branches?.[0]?.managerPhone || '')}?text=${encodeURIComponent(
+                            href={`https://api.whatsapp.com/send?phone=${formatWaPhone(session.business.ownerPhone || session.activeBranch?.managerPhone || session.branches?.[0]?.managerPhone || '')}&text=${encodeURIComponent(
                               lang === 'en'
                                 ? `*OFFICIAL SHIFT CLOSING - PRESTIGIA*\n` +
-                                  `📍 *Location:* ${session.activeBranch?.name || 'Branch'}\n` +
-                                  `👤 *Shift Manager:* ${session.activeManager ? `${session.activeManager.name} (${session.activeManager.role})` : (session.activeBranch?.managerName || 'Shift Manager')}\n` +
-                                  `📅 *Date:* ${new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}\n\n` +
-                                  `📊 *Shift Operational Balance:*\n` +
+                                  `▸ *Location:* ${session.activeBranch?.name || 'Branch'}\n` +
+                                  `▸ *Shift Manager:* ${session.activeManager ? `${session.activeManager.name} (${session.activeManager.role})` : (session.activeBranch?.managerName || 'Shift Manager')}\n` +
+                                  `▸ *Date:* ${new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}\n\n` +
+                                  `*Shift Operational Balance:*\n` +
                                   `• Reviews received today: ${todayReceivedCount} (${todayGoogle.length} Google Maps / ${todayFeedbacks.length} Smart QR)\n` +
                                   `• Answered / Handled: ${todayAnsweredCount} (${todayResponseRate}% effectiveness)\n` +
                                   `• Pending customers: ${todayPendingCount} ${todayPendingCount === 0 ? '(All clear)' : '(Action needed)'}\n` +
                                   `• Shift incidents: ${incidents.length} recorded in logbook\n\n` +
-                                  `✅ *Status:* ${todayPendingCount === 0 ? 'Shift ended successfully with no open issues.' : 'Shift closed with follow-ups pending.'}`
+                                  `✓ *Status:* ${todayPendingCount === 0 ? 'Shift ended successfully with no open issues.' : 'Shift closed with follow-ups pending.'}`
                                 : `*CIERRE DE TURNO OFICIAL - PRESTIGIA*\n` +
-                                  `📍 *Sede:* ${session.activeBranch?.name || 'Sede'}\n` +
-                                  `👤 *Encargado:* ${session.activeManager ? `${session.activeManager.name} (${session.activeManager.role})` : (session.activeBranch?.managerName || 'Encargado de Turno')}\n` +
-                                  `📅 *Fecha:* ${new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}\n\n` +
-                                  `📊 *Balance Operativo del Turno:*\n` +
+                                  `▸ *Sede:* ${session.activeBranch?.name || 'Sede'}\n` +
+                                  `▸ *Encargado:* ${session.activeManager ? `${session.activeManager.name} (${session.activeManager.role})` : (session.activeBranch?.managerName || 'Encargado de Turno')}\n` +
+                                  `▸ *Fecha:* ${new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}\n\n` +
+                                  `*Balance Operativo del Turno:*\n` +
                                   `• Reseñas recibidas hoy: ${todayReceivedCount} (${todayGoogle.length} Google Maps / ${todayFeedbacks.length} Smart QR)\n` +
                                   `• Respondidas / Atendidas: ${todayAnsweredCount} (${todayResponseRate}% efectividad)\n` +
                                   `• Clientes pendientes: ${todayPendingCount} ${todayPendingCount === 0 ? '(Al día)' : '(Requieren atención)'}\n` +
                                   `• Novedades de turno: ${incidents.length} registradas en bitácora\n\n` +
-                                  `✅ *Estado:* ${todayPendingCount === 0 ? 'Turno concluido exitosamente sin quejas abiertas.' : 'Turno cerrado con pendientes bajo seguimiento.'}`
+                                  `✓ *Estado:* ${todayPendingCount === 0 ? 'Turno concluido exitosamente sin quejas abiertas.' : 'Turno cerrado con pendientes bajo seguimiento.'}`
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
