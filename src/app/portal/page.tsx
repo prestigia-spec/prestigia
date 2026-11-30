@@ -19166,11 +19166,13 @@ export default function PortalPage() {
                         </div>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                          {dailyStaffRanking.map((st, idx) => (
+                          {dailyStaffRanking.map((st, idx) => {
+                            const hasStars = st.fiveStars > 0;
+                            return (
                             <div
                               key={st.label}
                               className={`p-4 rounded-xl border space-y-1.5 ${
-                                idx === 0
+                                hasStars && idx === 0
                                   ? theme === 'light' ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-[#070A12] border-amber-500/30'
                                   : theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
                               }`}
@@ -19180,23 +19182,31 @@ export default function PortalPage() {
                                   {st.label}
                                 </span>
                                 <span className={`text-[10px] px-2 py-0.5 rounded font-bold shrink-0 ${
-                                  idx === 0
+                                  hasStars && idx === 0
                                     ? 'bg-amber-500/20 text-amber-600 border border-amber-500/30'
-                                    : idx === 1
+                                    : hasStars && idx === 1
                                     ? 'bg-indigo-500/20 text-indigo-600 border border-indigo-500/30'
-                                    : theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
+                                    : hasStars
+                                    ? theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
+                                    : st.complaints > 0
+                                    ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                                    : theme === 'light' ? 'bg-slate-200 text-slate-600' : 'bg-slate-800 text-slate-400'
                                 }`}>
-                                  {idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3}
+                                  {hasStars
+                                    ? (idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3)
+                                    : st.complaints > 0
+                                    ? (lang === 'en' ? '⚠️ Follow-up' : '⚠️ En Seguimiento')
+                                    : (lang === 'en' ? 'No ratings yet' : 'Sin 5★ aún')}
                                 </span>
                               </div>
-                              <div className="text-sm font-black text-amber-500">
+                              <div className={`text-sm font-black ${hasStars ? 'text-amber-500' : 'text-slate-400'}`}>
                                 {st.fiveStars} {lang === 'en' ? '5★ ratings' : 'valoraciones 5★'}
                               </div>
                               <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                                 {st.complaints} {lang === 'en' ? 'registered complaints' : 'quejas registradas'} ({st.resolved} {lang === 'en' ? 'resolved' : 'resueltas'})
                               </p>
                             </div>
-                          ))}
+                          );})}
                         </div>
                       )}
                     </div>
@@ -19280,7 +19290,9 @@ export default function PortalPage() {
                         </div>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                          {weeklyStaffRanking.map((st, idx) => (
+                          {weeklyStaffRanking.map((st, idx) => {
+                            const hasStars = st.fiveStars > 0;
+                            return (
                             <div
                               key={st.label}
                               className={`p-4 rounded-xl border space-y-1.5 ${
@@ -19292,23 +19304,31 @@ export default function PortalPage() {
                                   {st.label}
                                 </span>
                                 <span className={`text-[10px] px-2 py-0.5 rounded font-bold shrink-0 ${
-                                  idx === 0
+                                  hasStars && idx === 0
                                     ? 'bg-emerald-500/20 text-emerald-600'
-                                    : idx === 1
+                                    : hasStars && idx === 1
                                     ? 'bg-indigo-500/20 text-indigo-600'
-                                    : theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
+                                    : hasStars
+                                    ? theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
+                                    : st.complaints > 0
+                                    ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                                    : theme === 'light' ? 'bg-slate-200 text-slate-600' : 'bg-slate-800 text-slate-400'
                                 }`}>
-                                  {idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3}
+                                  {hasStars
+                                    ? (idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3)
+                                    : st.complaints > 0
+                                    ? (lang === 'en' ? '⚠️ Follow-up' : '⚠️ En Seguimiento')
+                                    : (lang === 'en' ? 'No ratings yet' : 'Sin 5★ aún')}
                                 </span>
                               </div>
-                              <div className="text-sm font-black text-amber-500">
+                              <div className={`text-sm font-black ${hasStars ? 'text-amber-500' : 'text-slate-400'}`}>
                                 {st.fiveStars} {t.reports.rankingPositiveMentions}
                               </div>
                               <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                                 {st.complaints} {lang === 'en' ? 'registered complaints' : 'reclamos registrados'} ({st.resolved} {lang === 'en' ? 'resolved' : 'resueltos'})
                               </p>
                             </div>
-                          ))}
+                          );})}
                         </div>
                       )}
                     </div>
