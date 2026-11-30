@@ -7519,6 +7519,23 @@ export default function PortalPage() {
       const data = await res.json();
       if (data.success) {
         setBrandIdentity(data.branding);
+        setSession((prev) => {
+          if (!prev) return prev;
+          const updated = {
+            ...prev,
+            business: {
+              ...prev.business,
+              branding: {
+                ...(prev.business.branding || {}),
+                ...data.branding,
+              },
+            },
+          };
+          try {
+            localStorage.setItem('prestigia_portal_session', JSON.stringify(updated));
+          } catch {}
+          return updated;
+        });
         setBrandingSaveSuccess(true);
         setTimeout(() => setBrandingSaveSuccess(false), 3000);
       }
@@ -22536,7 +22553,7 @@ export default function PortalPage() {
                       </div>
                       {(() => {
                         const maxQuota = session.business.supportTicketsQuota ?? (effectivePlan === 'empresarial' ? 12 : effectivePlan === 'elite' ? 8 : effectivePlan === 'pro' ? 4 : 2);
-                        const usedTickets = session.business.supportTicketsUsed ?? 1;
+                        const usedTickets = session.business.supportTicketsUsed ?? 0;
                         const remaining = Math.max(0, maxQuota - usedTickets);
                         const percentUsed = Math.min(100, Math.round((usedTickets / maxQuota) * 100));
                         return (

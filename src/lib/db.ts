@@ -1230,6 +1230,28 @@ export async function saveCampaign(
 }
 
 export async function getBusinessBranding(businessId: string): Promise<BrandIdentity | null> {
+  const supabase = getSupabase();
+  if (supabase && businessId) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+      if (bRow && bRow.branding && typeof bRow.branding === 'object') {
+        const b = bRow.branding as Record<string, any>;
+        return {
+          logoUrl: b.logoUrl || '',
+          primaryColor: b.primaryColor || '#6366F1',
+          accentColor: b.accentColor || '#4F46E5',
+          ...(b.customDomain ? { customDomain: b.customDomain } : {}),
+        } as BrandIdentity;
+      }
+    } catch (err) {
+      console.warn('Supabase getBusinessBranding fallback:', err);
+    }
+  }
+
   const db = ensureDbFile();
   const business = db.businesses.find((b) => b.id === businessId);
   return business?.branding || null;
@@ -1239,17 +1261,54 @@ export async function saveBusinessBranding(
   businessId: string,
   branding: BrandIdentity
 ): Promise<BrandIdentity> {
+  const cleanVisual: BrandIdentity = {
+    logoUrl: branding.logoUrl || '',
+    primaryColor: branding.primaryColor || '#6366F1',
+    accentColor: branding.accentColor || '#4F46E5',
+    ...((branding as any).customDomain ? { customDomain: (branding as any).customDomain } : {}),
+  };
+
+  const supabase = getSupabase();
+  if (supabase && businessId) {
+    try {
+      const { data: bRow } = await supabase
+        .from('businesses')
+        .select('branding')
+        .eq('id', businessId)
+        .maybeSingle();
+
+      if (bRow) {
+        const existingObj = (bRow.branding && typeof bRow.branding === 'object' ? { ...bRow.branding } : {}) as Record<string, any>;
+        const merged = {
+          ...existingObj,
+          ...cleanVisual,
+        };
+        const { error: updErr } = await supabase
+          .from('businesses')
+          .update({ branding: merged })
+          .eq('id', businessId);
+        if (updErr) {
+          throw new Error(`Supabase saveBusinessBranding failed: ${updErr.message}`);
+        }
+        return cleanVisual;
+      }
+    } catch (err) {
+      console.error('Supabase saveBusinessBranding error:', err);
+      throw err;
+    }
+  }
+
   const db = ensureDbFile();
   const business = db.businesses.find((b) => b.id === businessId);
   if (!business) throw new Error('Business not found');
 
   business.branding = {
     ...business.branding,
-    ...branding,
+    ...cleanVisual,
   };
 
   writeDbFile(db);
-  return business.branding;
+  return cleanVisual;
 }
 
 export interface OutboundClickEvent {
