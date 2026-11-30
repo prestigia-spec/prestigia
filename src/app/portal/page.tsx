@@ -18540,15 +18540,29 @@ export default function PortalPage() {
           };
 
           const buildRealStaffRanking = (sourceFbs: Feedback[]) => {
-            const map = new Map<string, { label: string; fiveStars: number; complaints: number; resolved: number }>();
+            type StaffStat = {
+              label: string;
+              counts: Record<1 | 2 | 3 | 4 | 5, number>;
+              totalRatings: number;
+              sumStars: number;
+              fiveStars: number;
+              complaints: number;
+              resolved: number;
+              avgRating: number;
+            };
+            const map = new Map<string, StaffStat>();
             branchStaffMembers.forEach((s: any) => {
               const name = typeof s === 'object' && s !== null ? String(s.name || '').trim() : String(s || '').trim();
               if (!name) return;
               map.set(name.toLowerCase(), {
                 label: formatStaffRole(s, 'Atención / Servicio', 'Customer Care'),
+                counts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+                totalRatings: 0,
+                sumStars: 0,
                 fiveStars: 0,
                 complaints: 0,
                 resolved: 0,
+                avgRating: 0,
               });
             });
             sourceFbs.forEach((fb) => {
@@ -18557,21 +18571,128 @@ export default function PortalPage() {
               const key = rawName.toLowerCase();
               const entry = map.get(key) || {
                 label: rawName,
+                counts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
+                totalRatings: 0,
+                sumStars: 0,
                 fiveStars: 0,
                 complaints: 0,
                 resolved: 0,
+                avgRating: 0,
               };
-              if (fb.rating >= 4) {
+              const r = Math.min(5, Math.max(1, Math.round(Number(fb.rating) || 5))) as 1 | 2 | 3 | 4 | 5;
+              entry.counts[r] += 1;
+              entry.totalRatings += 1;
+              entry.sumStars += r;
+              if (r >= 4) {
                 entry.fiveStars += 1;
               } else {
                 entry.complaints += 1;
                 if (fb.status === 'resolved') entry.resolved += 1;
               }
+              entry.avgRating = Number((entry.sumStars / entry.totalRatings).toFixed(1));
               map.set(key, entry);
             });
             return Array.from(map.values())
-              .sort((a, b) => (b.fiveStars - a.fiveStars) || (a.complaints - b.complaints))
+              .sort((a, b) => (b.avgRating - a.avgRating) || (b.fiveStars - a.fiveStars) || (b.totalRatings - a.totalRatings))
               .slice(0, 3);
+          };
+
+          const renderStaffStarCard = (
+            st: ReturnType<typeof buildRealStaffRanking>[number],
+            idx: number,
+            isDaily: boolean
+          ) => {
+            const hasRatings = st.totalRatings > 0;
+            const isTopWinner = st.avgRating >= 4.0 && st.fiveStars > 0;
+            const barMax = Math.max(1, st.totalRatings);
+            return (
+              <div
+                key={st.label}
+                className={`p-4 rounded-xl border space-y-2.5 ${
+                  isDaily && isTopWinner && idx === 0
+                    ? theme === 'light' ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-[#070A12] border-amber-500/30'
+                    : theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className={`font-bold text-xs truncate ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
+                      {st.label}
+                    </div>
+                    <div className="mt-1">
+                      <span className={`text-[10px] px-2 py-0.5 rounded font-bold inline-block ${
+                        isTopWinner && idx === 0
+                          ? 'bg-amber-500/20 text-amber-500 border border-amber-500/30'
+                          : isTopWinner && idx === 1
+                          ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30'
+                          : isTopWinner
+                          ? theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
+                          : st.complaints > 0
+                          ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+                          : theme === 'light' ? 'bg-slate-200 text-slate-600' : 'bg-slate-800 text-slate-400'
+                      }`}>
+                        {isTopWinner
+                          ? (idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3)
+                          : st.complaints > 0
+                          ? (lang === 'en' ? '⚠️ Follow-up' : '⚠️ En Seguimiento')
+                          : (lang === 'en' ? 'No ratings yet' : 'Sin calificaciones')}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Top-right corner: Overall Star Score */}
+                  <div className="text-right shrink-0">
+                    <div className={`text-base font-black leading-none flex items-center justify-end gap-1 ${
+                      !hasRatings ? 'text-slate-400' : st.avgRating >= 4 ? 'text-amber-400' : st.avgRating >= 3 ? 'text-amber-500' : 'text-rose-400'
+                    }`}>
+                      <span>{hasRatings ? st.avgRating.toFixed(1) : '--'}</span>
+                      <span className="text-sm">★</span>
+                    </div>
+                    <div className="text-[10px] text-slate-400 font-mono mt-0.5">
+                      {st.totalRatings} {lang === 'en' ? (st.totalRatings === 1 ? 'rating' : 'ratings') : (st.totalRatings === 1 ? 'calif.' : 'califs.')}
+                    </div>
+                  </div>
+                </div>
+
+                {/* 5-Star Horizontal Bar Chart */}
+                <div className="space-y-1 pt-1">
+                  {([5, 4, 3, 2, 1] as const).map((star) => {
+                    const count = st.counts[star];
+                    const pct = Math.round((count / barMax) * 100);
+                    const barColor =
+                      star === 5
+                        ? 'bg-emerald-500'
+                        : star === 4
+                        ? 'bg-cyan-500'
+                        : star === 3
+                        ? 'bg-amber-500'
+                        : star === 2
+                        ? 'bg-orange-500'
+                        : 'bg-rose-500';
+                    return (
+                      <div key={star} className="flex items-center gap-2 text-[10px] font-mono">
+                        <span className="w-6 text-slate-400 font-bold shrink-0">{star}★</span>
+                        <div className={`flex-1 h-1.5 rounded-full overflow-hidden ${theme === 'light' ? 'bg-slate-200' : 'bg-slate-800'}`}>
+                          <div
+                            className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                        <span className={`w-5 text-right font-bold shrink-0 ${count > 0 ? (theme === 'light' ? 'text-slate-800' : 'text-slate-200') : 'text-slate-500'}`}>
+                          {count}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {st.complaints > 0 && (
+                  <p className={`text-[10px] pt-1 border-t ${theme === 'light' ? 'border-slate-200 text-slate-600' : 'border-slate-800 text-slate-400'}`}>
+                    {st.complaints} {lang === 'en' ? 'complaint(s) logged' : 'queja(s) registrada(s)'} ({st.resolved} {lang === 'en' ? 'resolved' : 'resueltas'})
+                  </p>
+                )}
+              </div>
+            );
           };
 
           const dailyStaffRanking = buildRealStaffRanking(todayFeedbacks);
@@ -19166,47 +19287,7 @@ export default function PortalPage() {
                         </div>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                          {dailyStaffRanking.map((st, idx) => {
-                            const hasStars = st.fiveStars > 0;
-                            return (
-                            <div
-                              key={st.label}
-                              className={`p-4 rounded-xl border space-y-1.5 ${
-                                hasStars && idx === 0
-                                  ? theme === 'light' ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-[#070A12] border-amber-500/30'
-                                  : theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
-                              }`}
-                            >
-                              <div className="flex items-center justify-between gap-2">
-                                <span className={`font-bold text-xs truncate ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                                  {st.label}
-                                </span>
-                                <span className={`text-[10px] px-2 py-0.5 rounded font-bold shrink-0 ${
-                                  hasStars && idx === 0
-                                    ? 'bg-amber-500/20 text-amber-600 border border-amber-500/30'
-                                    : hasStars && idx === 1
-                                    ? 'bg-indigo-500/20 text-indigo-600 border border-indigo-500/30'
-                                    : hasStars
-                                    ? theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
-                                    : st.complaints > 0
-                                    ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
-                                    : theme === 'light' ? 'bg-slate-200 text-slate-600' : 'bg-slate-800 text-slate-400'
-                                }`}>
-                                  {hasStars
-                                    ? (idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3)
-                                    : st.complaints > 0
-                                    ? (lang === 'en' ? '⚠️ Follow-up' : '⚠️ En Seguimiento')
-                                    : (lang === 'en' ? 'No ratings yet' : 'Sin 5★ aún')}
-                                </span>
-                              </div>
-                              <div className={`text-sm font-black ${hasStars ? 'text-amber-500' : 'text-slate-400'}`}>
-                                {st.fiveStars} {lang === 'en' ? '5★ ratings' : 'valoraciones 5★'}
-                              </div>
-                              <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-                                {st.complaints} {lang === 'en' ? 'registered complaints' : 'quejas registradas'} ({st.resolved} {lang === 'en' ? 'resolved' : 'resueltas'})
-                              </p>
-                            </div>
-                          );})}
+                          {dailyStaffRanking.map((st, idx) => renderStaffStarCard(st, idx, true))}
                         </div>
                       )}
                     </div>
@@ -19290,45 +19371,7 @@ export default function PortalPage() {
                         </div>
                       ) : (
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                          {weeklyStaffRanking.map((st, idx) => {
-                            const hasStars = st.fiveStars > 0;
-                            return (
-                            <div
-                              key={st.label}
-                              className={`p-4 rounded-xl border space-y-1.5 ${
-                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
-                              }`}
-                            >
-                              <div className="flex items-center justify-between gap-2">
-                                <span className={`font-bold text-xs truncate ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                                  {st.label}
-                                </span>
-                                <span className={`text-[10px] px-2 py-0.5 rounded font-bold shrink-0 ${
-                                  hasStars && idx === 0
-                                    ? 'bg-emerald-500/20 text-emerald-600'
-                                    : hasStars && idx === 1
-                                    ? 'bg-indigo-500/20 text-indigo-600'
-                                    : hasStars
-                                    ? theme === 'light' ? 'bg-slate-200 text-slate-700' : 'bg-slate-800 text-slate-300'
-                                    : st.complaints > 0
-                                    ? 'bg-rose-500/15 text-rose-400 border border-rose-500/30'
-                                    : theme === 'light' ? 'bg-slate-200 text-slate-600' : 'bg-slate-800 text-slate-400'
-                                }`}>
-                                  {hasStars
-                                    ? (idx === 0 ? t.reports.rankingTop1 : idx === 1 ? t.reports.rankingTop2 : t.reports.rankingTop3)
-                                    : st.complaints > 0
-                                    ? (lang === 'en' ? '⚠️ Follow-up' : '⚠️ En Seguimiento')
-                                    : (lang === 'en' ? 'No ratings yet' : 'Sin 5★ aún')}
-                                </span>
-                              </div>
-                              <div className={`text-sm font-black ${hasStars ? 'text-amber-500' : 'text-slate-400'}`}>
-                                {st.fiveStars} {t.reports.rankingPositiveMentions}
-                              </div>
-                              <p className={`text-[10px] ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
-                                {st.complaints} {lang === 'en' ? 'registered complaints' : 'reclamos registrados'} ({st.resolved} {lang === 'en' ? 'resolved' : 'resueltos'})
-                              </p>
-                            </div>
-                          );})}
+                          {weeklyStaffRanking.map((st, idx) => renderStaffStarCard(st, idx, false))}
                         </div>
                       )}
                     </div>
