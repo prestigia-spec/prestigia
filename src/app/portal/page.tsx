@@ -830,6 +830,7 @@ export default function PortalPage() {
     activeBranch?: Branch;
     branches: Branch[];
     activeManager?: BranchManager;
+    isMasterImpersonation?: boolean;
   } | null>(null);
 
   // Live Plan & Role Audit Simulation Bar State (Hidden by default, only for Master)
@@ -1036,25 +1037,7 @@ export default function PortalPage() {
                   localStorage.setItem('prestigia_portal_session', JSON.stringify(newSession));
                 } catch {}
 
-                // Register session on server
-                fetch('/api/portal/sessions', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    action: 'register',
-                    deviceId: dev.deviceId,
-                    deviceName: dev.deviceName,
-                    deviceType: dev.deviceType,
-                    os: dev.os,
-                    browser: dev.browser,
-                    businessId: biz.id,
-                    branchId: biz.branches?.[0]?.id || biz.id,
-                    branchName: biz.branches?.[0]?.name || biz.name,
-                    userRole: newSession.role,
-                    username: biz.ownerName || 'dueno',
-                  }),
-                }).catch(() => {});
-
+                // Master Impersonation runs in silent support mode: do NOT register/displace the client's active session
                 return;
               }
             }
@@ -1142,36 +1125,38 @@ export default function PortalPage() {
                     ? `${parsed.business.ownerName} (Dueño)`
                     : 'dueno');
 
-            fetch('/api/portal/sessions', {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                action: 'register',
-                deviceId: dev.deviceId,
-                deviceName: dev.deviceName,
-                deviceType: dev.deviceType,
-                os: dev.os,
-                browser: dev.browser,
-                businessId: parsed.business.id,
-                branchId: activeBranchId,
-                branchName: activeBranchName,
-                userRole: parsed.role,
-                username,
-              }),
-            })
-              .then((r) => r.json())
-              .then((res) => {
-                if (res.displacedSession && res.displacedSession.deviceId === dev.deviceId) {
-                  setDisplacedInfo({
-                    byDeviceName: res.displacedSession.displacedByDeviceName,
-                    at: res.displacedSession.displacedAt,
-                    isOwner: parsed.role === 'owner',
-                  });
-                  localStorage.removeItem('prestigia_portal_session');
-                  setSession(null);
-                }
+            if (!parsed.isMasterImpersonation) {
+              fetch('/api/portal/sessions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  action: 'register',
+                  deviceId: dev.deviceId,
+                  deviceName: dev.deviceName,
+                  deviceType: dev.deviceType,
+                  os: dev.os,
+                  browser: dev.browser,
+                  businessId: parsed.business.id,
+                  branchId: activeBranchId,
+                  branchName: activeBranchName,
+                  userRole: parsed.role,
+                  username,
+                }),
               })
-              .catch((err) => console.error('Error registering device on mount:', err));
+                .then((r) => r.json())
+                .then((res) => {
+                  if (res.displacedSession && res.displacedSession.deviceId === dev.deviceId) {
+                    setDisplacedInfo({
+                      byDeviceName: res.displacedSession.displacedByDeviceName,
+                      at: res.displacedSession.displacedAt,
+                      isOwner: parsed.role === 'owner',
+                    });
+                    localStorage.removeItem('prestigia_portal_session');
+                    setSession(null);
+                  }
+                })
+                .catch((err) => console.error('Error registering device on mount:', err));
+            }
           } else {
             // If stored session belongs to an outdated business, clear it
             localStorage.removeItem('prestigia_portal_session');
@@ -1207,25 +1192,27 @@ export default function PortalPage() {
         );
         if (res.ok) {
           const data = await res.json();
-          if (data.isBlocked) {
-            setDisplacedInfo({
-              byDeviceName: 'Administración Central (Dispositivo Bloqueado por Seguridad)',
-              at: new Date().toISOString(),
-              isOwner: effectiveRole === 'owner',
-            });
-            localStorage.removeItem('prestigia_portal_session');
-            setSession(null);
-            return;
-          }
-          if (data.isDisplaced) {
-            setDisplacedInfo({
-              byDeviceName: data.displacedByDeviceName,
-              at: data.displacedAt,
-              isOwner: effectiveRole === 'owner',
-            });
-            localStorage.removeItem('prestigia_portal_session');
-            setSession(null);
-            return;
+          if (!session.isMasterImpersonation) {
+            if (data.isBlocked) {
+              setDisplacedInfo({
+                byDeviceName: 'Administración Central (Dispositivo Bloqueado por Seguridad)',
+                at: new Date().toISOString(),
+                isOwner: effectiveRole === 'owner',
+              });
+              localStorage.removeItem('prestigia_portal_session');
+              setSession(null);
+              return;
+            }
+            if (data.isDisplaced) {
+              setDisplacedInfo({
+                byDeviceName: data.displacedByDeviceName,
+                at: data.displacedAt,
+                isOwner: effectiveRole === 'owner',
+              });
+              localStorage.removeItem('prestigia_portal_session');
+              setSession(null);
+              return;
+            }
           }
           if (Array.isArray(data.activeSessions)) {
             setActiveDeviceSessions(data.activeSessions);
