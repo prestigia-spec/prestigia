@@ -18861,13 +18861,21 @@ export default function PortalPage() {
                   </div>
                 </div>
 
-                {/* MANAGER VIEW: DIARIO EN VIVO */}
-                {(reportPeriod === 'daily' || reportPeriod === 'yesterday') && (
+                {/* MANAGER VIEW: DIARIO EN VIVO / AYER */}
+                {(reportPeriod === 'daily' || reportPeriod === 'yesterday') && (() => {
+                  const isYesterdayView = reportPeriod === 'yesterday';
+                  const dayGoogleList = periodReviews;
+                  const dayFeedbackList = periodFeedbacks;
+                  const dayReceivedCount = periodReceived;
+                  const dayAnsweredCount = periodAnswered;
+                  const dayPendingCount = periodPending;
+                  const dayResponseRate = periodResponseRate;
+                  return (
                   <div className="space-y-6">
                     {/* Shift Status Banner */}
                     <div
                       className={`p-4 rounded-2xl border flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm ${
-                        todayPendingCount === 0
+                        dayPendingCount === 0
                           ? theme === 'light'
                             ? 'bg-emerald-50/90 border-emerald-300 text-emerald-800'
                             : 'bg-emerald-950/20 border-emerald-500/40 text-emerald-300'
@@ -18877,20 +18885,22 @@ export default function PortalPage() {
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
-                        {todayPendingCount === 0 ? (
+                        {dayPendingCount === 0 ? (
                           <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
                         ) : (
                           <AlertTriangle className="w-5 h-5 text-red-500 shrink-0" />
                         )}
                         <span>
-                          {todayPendingCount === 0 ? (
+                          {dayPendingCount === 0 ? (
                             <strong>{t.reports.shiftUpToDate}</strong>
                           ) : (
                             <strong>{t.reports.shiftNeedsAttention}</strong>
                           )}{' '}
-                          {todayPendingCount === 0
-                            ? t.reports.shiftUpToDateDesc
-                            : `${todayPendingCount} ${t.reports.shiftNeedsAttentionDesc}`}
+                          {dayPendingCount === 0
+                            ? (isYesterdayView
+                                ? (lang === 'en' ? 'All reviews and complaints from yesterday in this branch were answered.' : 'Todas las reseñas y quejas de ayer en esta sede fueron respondidas.')
+                                : t.reports.shiftUpToDateDesc)
+                            : `${dayPendingCount} ${t.reports.shiftNeedsAttentionDesc}`}
                         </span>
                       </div>
 
@@ -18905,21 +18915,21 @@ export default function PortalPage() {
                                   `▸ *Shift Manager:* ${session.activeManager ? `${session.activeManager.name} (${session.activeManager.role})` : (session.activeBranch?.managerName || 'Shift Manager')}\n` +
                                   `▸ *Date:* ${new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}\n\n` +
                                   `*Shift Operational Balance:*\n` +
-                                  `• Reviews received today: ${todayReceivedCount} (${todayGoogle.length} Google Maps / ${todayFeedbacks.length} Smart QR)\n` +
-                                  `• Answered / Handled: ${todayAnsweredCount} (${todayResponseRate}% effectiveness)\n` +
-                                  `• Pending customers: ${todayPendingCount} ${todayPendingCount === 0 ? '(All clear)' : '(Action needed)'}\n` +
+                                  `• Reviews received: ${dayReceivedCount} (${dayGoogleList.length} Google Maps / ${dayFeedbackList.length} Smart QR)\n` +
+                                  `• Answered / Handled: ${dayAnsweredCount} (${dayResponseRate}% effectiveness)\n` +
+                                  `• Pending customers: ${dayPendingCount} ${dayPendingCount === 0 ? '(All clear)' : '(Action needed)'}\n` +
                                   `• Shift incidents: ${incidents.length} recorded in logbook\n\n` +
-                                  `✓ *Status:* ${todayPendingCount === 0 ? 'Shift ended successfully with no open issues.' : 'Shift closed with follow-ups pending.'}`
+                                  `✓ *Status:* ${dayPendingCount === 0 ? 'Shift ended successfully with no open issues.' : 'Shift closed with follow-ups pending.'}`
                                 : `*CIERRE DE TURNO OFICIAL - PRESTIGIA*\n` +
                                   `▸ *Sede:* ${session.activeBranch?.name || 'Sede'}\n` +
                                   `▸ *Encargado:* ${session.activeManager ? `${session.activeManager.name} (${session.activeManager.role})` : (session.activeBranch?.managerName || 'Encargado de Turno')}\n` +
                                   `▸ *Fecha:* ${new Date().toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' })}\n\n` +
                                   `*Balance Operativo del Turno:*\n` +
-                                  `• Reseñas recibidas hoy: ${todayReceivedCount} (${todayGoogle.length} Google Maps / ${todayFeedbacks.length} Smart QR)\n` +
-                                  `• Respondidas / Atendidas: ${todayAnsweredCount} (${todayResponseRate}% efectividad)\n` +
-                                  `• Clientes pendientes: ${todayPendingCount} ${todayPendingCount === 0 ? '(Al día)' : '(Requieren atención)'}\n` +
+                                  `• Reseñas recibidas: ${dayReceivedCount} (${dayGoogleList.length} Google Maps / ${dayFeedbackList.length} Smart QR)\n` +
+                                  `• Respondidas / Atendidas: ${dayAnsweredCount} (${dayResponseRate}% efectividad)\n` +
+                                  `• Clientes pendientes: ${dayPendingCount} ${dayPendingCount === 0 ? '(Al día)' : '(Requieren atención)'}\n` +
                                   `• Novedades de turno: ${incidents.length} registradas en bitácora\n\n` +
-                                  `✓ *Estado:* ${todayPendingCount === 0 ? 'Turno concluido exitosamente sin quejas abiertas.' : 'Turno cerrado con pendientes bajo seguimiento.'}`
+                                  `✓ *Estado:* ${dayPendingCount === 0 ? 'Turno concluido exitosamente sin quejas abiertas.' : 'Turno cerrado con pendientes bajo seguimiento.'}`
                             )}`}
                             target="_blank"
                             rel="noopener noreferrer"
@@ -18946,7 +18956,7 @@ export default function PortalPage() {
                           </button>
                         )}
 
-                        {todayGoogle.some((r) => r.status === 'unanswered') && (
+                        {dayGoogleList.some((r) => r.status === 'unanswered') && (
                           <button
                             onClick={() => setActiveTab('radar')}
                             className="px-3 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-600 font-bold transition text-xs"
@@ -18954,7 +18964,7 @@ export default function PortalPage() {
                             {t.reports.btnReplyGoogle}
                           </button>
                         )}
-                        {todayFeedbacks.some((f) => f.status === 'pending') && (
+                        {dayFeedbackList.some((f) => f.status === 'pending') && (
                           <button
                             onClick={() => setActiveTab('quejas')}
                             className="px-3 py-1 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-600 font-bold transition text-xs"
@@ -18972,13 +18982,13 @@ export default function PortalPage() {
                       }`}>
                         <span className={`text-xs font-semibold flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                           <Calendar className="w-4 h-4 text-indigo-500" />
-                          <span>{t.reports.kpiReceivedToday}</span>
+                          <span>{isYesterdayView ? (lang === 'en' ? 'Reviews Received Yesterday' : 'Reseñas Llegadas Ayer') : t.reports.kpiReceivedToday}</span>
                         </span>
                         <div className={`text-3xl font-black ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
-                          {todayReceivedCount}
+                          {dayReceivedCount}
                         </div>
                         <p className={`text-[11px] ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
-                          {todayGoogle.length} {lang === 'en' ? 'on Google Maps' : 'en Google Maps'} • {todayFeedbacks.length} {lang === 'en' ? 'via Smart QR' : 'por Smart QR'}
+                          {dayGoogleList.length} {lang === 'en' ? 'on Google Maps' : 'en Google Maps'} • {dayFeedbackList.length} {lang === 'en' ? 'via Smart QR' : 'por Smart QR'}
                         </p>
                       </div>
 
@@ -18987,11 +18997,11 @@ export default function PortalPage() {
                       }`}>
                         <span className={`text-xs font-semibold flex items-center gap-1.5 ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                           <CheckCircle2 className="w-4 h-4 text-emerald-500" />
-                          <span>{t.reports.kpiAnsweredToday}</span>
+                          <span>{isYesterdayView ? (lang === 'en' ? 'Answered Yesterday' : 'Reseñas Respondidas Ayer') : t.reports.kpiAnsweredToday}</span>
                         </span>
-                        <div className="text-3xl font-black text-emerald-500">{todayAnsweredCount}</div>
+                        <div className="text-3xl font-black text-emerald-500">{dayAnsweredCount}</div>
                         <p className={`text-[11px] ${theme === 'light' ? 'text-emerald-700 font-semibold' : 'text-emerald-400/80'}`}>
-                          {t.reports.kpiAnsweredTodayRate}: {todayResponseRate}%
+                          {t.reports.kpiAnsweredTodayRate}: {dayResponseRate}%
                         </p>
                       </div>
 
@@ -19004,13 +19014,13 @@ export default function PortalPage() {
                         </span>
                         <div
                           className={`text-3xl font-black ${
-                            todayPendingCount > 0 ? 'text-red-500' : 'text-emerald-500'
+                            dayPendingCount > 0 ? 'text-red-500' : 'text-emerald-500'
                           }`}
                         >
-                          {todayPendingCount}
+                          {dayPendingCount}
                         </div>
                         <p className={`text-[11px] ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
-                          {todayPendingCount > 0 ? t.reports.kpiPendingTodayDescAlert : t.reports.kpiPendingTodayDescOk}
+                          {dayPendingCount > 0 ? t.reports.kpiPendingTodayDescAlert : t.reports.kpiPendingTodayDescOk}
                         </p>
                       </div>
                     </div>
@@ -19027,20 +19037,20 @@ export default function PortalPage() {
                             <span>{t.reports.channelPublicTitle}</span>
                           </h4>
                           <span className={`text-xs px-2 py-0.5 rounded ${theme === 'light' ? 'bg-slate-100 text-slate-700' : 'bg-slate-800 text-slate-300'}`}>
-                            {todayGoogle.length} {t.reports.channelPublicToday}
+                            {dayGoogleList.length} {isYesterdayView ? (lang === 'en' ? 'yesterday' : 'ayer') : t.reports.channelPublicToday}
                           </span>
                         </div>
                         <div className="space-y-1.5 text-xs">
                           <div className={`flex justify-between py-1 border-b ${theme === 'light' ? 'border-slate-200' : 'border-slate-800'}`}>
                             <span className={theme === 'light' ? 'text-slate-600' : 'text-slate-400'}>{t.reports.answeredWithAi}:</span>
                             <span className="font-bold text-emerald-500">
-                              {todayGoogle.filter((r) => r.status === 'answered').length}
+                              {dayGoogleList.filter((r) => r.status === 'answered').length}
                             </span>
                           </div>
                           <div className={`flex justify-between py-1 border-b ${theme === 'light' ? 'border-slate-200' : 'border-slate-800'}`}>
                             <span className={theme === 'light' ? 'text-slate-600' : 'text-slate-400'}>{t.reports.unanswered}:</span>
                             <span className="font-bold text-amber-500">
-                              {todayGoogle.filter((r) => r.status === 'unanswered').length}
+                              {dayGoogleList.filter((r) => r.status === 'unanswered').length}
                             </span>
                           </div>
                         </div>
@@ -19067,20 +19077,20 @@ export default function PortalPage() {
                             <span>{t.reports.channelPrivateTitle}</span>
                           </h4>
                           <span className={`text-xs px-2 py-0.5 rounded ${theme === 'light' ? 'bg-slate-100 text-slate-700' : 'bg-slate-800 text-slate-300'}`}>
-                            {todayFeedbacks.length} {t.reports.channelPrivateToday}
+                            {dayFeedbackList.length} {isYesterdayView ? (lang === 'en' ? 'yesterday' : 'ayer') : t.reports.channelPrivateToday}
                           </span>
                         </div>
                         <div className="space-y-1.5 text-xs">
                           <div className={`flex justify-between py-1 border-b ${theme === 'light' ? 'border-slate-200' : 'border-slate-800'}`}>
                             <span className={theme === 'light' ? 'text-slate-600' : 'text-slate-400'}>{t.reports.rescuedClients}:</span>
                             <span className="font-bold text-emerald-500">
-                              {todayFeedbacks.filter((f) => f.status === 'resolved').length}
+                              {dayFeedbackList.filter((f) => f.status === 'resolved').length}
                             </span>
                           </div>
                           <div className={`flex justify-between py-1 border-b ${theme === 'light' ? 'border-slate-200' : 'border-slate-800'}`}>
                             <span className={theme === 'light' ? 'text-slate-600' : 'text-slate-400'}>{t.reports.pendingToContact}:</span>
                             <span className="font-bold text-red-500">
-                              {todayFeedbacks.filter((f) => f.status === 'pending').length}
+                              {dayFeedbackList.filter((f) => f.status === 'pending').length}
                             </span>
                           </div>
                         </div>
@@ -19104,16 +19114,16 @@ export default function PortalPage() {
                     }`}>
                       <h4 className={`text-sm font-bold flex items-center gap-2 ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>
                         <Clock className={`w-4 h-4 ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`} />
-                        <span>{t.reports.logbookTitle}</span>
+                        <span>{isYesterdayView ? (lang === 'en' ? 'Activity Log (Yesterday)' : 'Bitácora de Movimientos (Ayer)') : t.reports.logbookTitle}</span>
                       </h4>
 
-                      {todayReceivedCount === 0 ? (
+                      {dayReceivedCount === 0 ? (
                         <p className={`text-xs py-3 text-center ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>
-                          {t.reports.noReviewsToday}
+                          {isYesterdayView ? (lang === 'en' ? 'No reviews or complaints recorded yesterday.' : 'No se registraron reseñas ni quejas ayer.') : t.reports.noReviewsToday}
                         </p>
                       ) : (
                         <div className="space-y-2">
-                          {todayGoogle.map((r) => (
+                          {dayGoogleList.map((r) => (
                             <div
                               key={r.id}
                               className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
@@ -19142,7 +19152,7 @@ export default function PortalPage() {
                             </div>
                           ))}
 
-                          {todayFeedbacks.map((f) => (
+                          {dayFeedbackList.map((f) => (
                             <div
                               key={f.id}
                               className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
@@ -19297,7 +19307,8 @@ export default function PortalPage() {
                     </div>
 
                   </div>
-                )}
+                  );
+                })()}
 
                 {/* MANAGER VIEW: SEMANAL */}
                 {reportPeriod === 'weekly' && (
@@ -19311,7 +19322,7 @@ export default function PortalPage() {
                           {t.reports.weeklyReceived}
                         </span>
                         <div className={`text-2xl sm:text-3xl font-black ${theme === 'light' ? 'text-slate-900' : 'text-white'}`}>{periodReceived}</div>
-                        <p className="text-[11px] text-emerald-500 font-bold">{t.reports.weeklyReceivedDiff}</p>
+                        <p className="text-[11px] text-emerald-500 font-bold">{lang === 'en' ? 'Last 7 days (Live)' : 'Últimos 7 días (En vivo)'}</p>
                       </div>
 
                       <div className={`p-5 rounded-2xl border space-y-1 transition-all ${
@@ -19347,7 +19358,7 @@ export default function PortalPage() {
                         <div className="text-2xl sm:text-3xl font-black text-cyan-600">
                           {periodResponseRate}%
                         </div>
-                        <p className={`text-[11px] ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>{t.reports.weeklyAvgTime}</p>
+                        <p className={`text-[11px] ${theme === 'light' ? 'text-slate-500' : 'text-slate-400'}`}>{periodAnswered} {lang === 'en' ? 'handled' : 'atendidas'}</p>
                       </div>
                     </div>
 
