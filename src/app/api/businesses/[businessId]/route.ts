@@ -186,7 +186,7 @@ export async function PUT(
 
       // Sanitizar y limitar encargados según cupo contratado en Master
       const baseManagers = existing.plan === 'independiente' ? 0 : existing.plan === 'pro' ? 1 : existing.plan === 'elite' ? 3 : 10;
-      const totalManagersQuota = existing.masterAddOns?.extraManagers ? existing.masterAddOns.extraManagers : baseManagers;
+      const totalManagersQuota = baseManagers + (existing.masterAddOns?.extraManagers || 0);
       const maxManagers = b.managersQuota || totalManagersQuota;
       let cleanedManagers = b.managers || [];
       if (Array.isArray(incoming.managers)) {

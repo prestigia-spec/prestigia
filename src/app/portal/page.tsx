@@ -8980,7 +8980,7 @@ export default function PortalPage() {
     const currentBranch = profileBranches[activeBranchEditIdx];
     const currentManagers = currentBranch?.managers ? [...currentBranch.managers] : [];
     const baseManagersPlan = effectivePlan === 'independiente' ? 0 : effectivePlan === 'pro' ? 1 : effectivePlan === 'elite' ? 3 : 10;
-    const maxManagersQuota = currentBranch?.managersQuota || (session?.business?.masterAddOns?.extraManagers ? session.business.masterAddOns.extraManagers : baseManagersPlan);
+    const maxManagersQuota = currentBranch?.managersQuota || (baseManagersPlan + (session?.business?.masterAddOns?.extraManagers || 0));
 
     if (currentManagers.length >= maxManagersQuota) {
       showPrestigiaAlert(
@@ -24482,7 +24482,7 @@ export default function PortalPage() {
                             }`}>
                               {(() => {
                                 const baseMgr = effectivePlan === 'elite' ? 3 : 10;
-                                const quotaMgr = profileBranches[activeBranchEditIdx].managersQuota || (session?.business?.masterAddOns?.extraManagers ? session.business.masterAddOns.extraManagers : baseMgr);
+                                const quotaMgr = profileBranches[activeBranchEditIdx].managersQuota || (baseMgr + (session?.business?.masterAddOns?.extraManagers || 0));
                                 return lang === 'en'
                                   ? `${profileBranches[activeBranchEditIdx].managers?.length || 0} of ${quotaMgr} Shift Managers`
                                   : `${profileBranches[activeBranchEditIdx].managers?.length || 0} de ${quotaMgr} Encargados de Turno`;
