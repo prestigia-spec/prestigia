@@ -1128,11 +1128,11 @@ export default function PortalPage() {
             const activeBranchId =
               parsed.role === 'branch_manager' && parsed.activeBranch
                 ? parsed.activeBranch.id
-                : parsed.business.branches?.[0]?.id || parsed.business.id;
+                : 'owner-hq';
             const activeBranchName =
               parsed.role === 'branch_manager' && parsed.activeBranch
                 ? parsed.activeBranch.name
-                : parsed.business.branches?.[0]?.name || parsed.business.name;
+                : (lang === 'en' ? 'Central Owner HQ' : 'Administración Central (Dueño)');
             const username =
               parsed.role === 'branch_manager'
                 ? (parsed.activeManager?.name
@@ -2978,11 +2978,11 @@ export default function PortalPage() {
       const activeBranchId =
         data.role === 'branch_manager' && data.activeBranch
           ? data.activeBranch.id
-          : data.business.branches?.[0]?.id || data.business.id;
+          : 'owner-hq';
       const activeBranchName =
         data.role === 'branch_manager' && data.activeBranch
           ? data.activeBranch.name
-          : data.business.branches?.[0]?.name || data.business.name;
+          : (lang === 'en' ? 'Central Owner HQ' : 'Administración Central (Dueño)');
       const username =
         data.role === 'branch_manager'
           ? (data.activeManager?.name

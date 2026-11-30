@@ -325,7 +325,11 @@ export async function registerOrRefreshDeviceSession(payload: {
     }
   } else {
     const activeBranchSessions = store.sessions.filter(
-      (s) => s.branchId === payload.branchId && s.status === 'active' && s.deviceId !== payload.deviceId
+      (s) =>
+        s.userRole !== 'owner' &&
+        s.branchId === payload.branchId &&
+        s.status === 'active' &&
+        s.deviceId !== payload.deviceId
     );
 
     if (activeBranchSessions.length >= 2) {
@@ -475,7 +479,11 @@ export async function requestLoginApproval(payload: {
   }
 
   const activeBranchSessions = store.sessions.filter(
-    (s) => s.branchId === payload.branchId && s.status === 'active' && s.deviceId !== payload.deviceId
+    (s) =>
+      s.userRole !== 'owner' &&
+      s.branchId === payload.branchId &&
+      s.status === 'active' &&
+      s.deviceId !== payload.deviceId
   );
 
   const existingActive = store.sessions.find(
@@ -487,7 +495,8 @@ export async function requestLoginApproval(payload: {
     return { requiresApproval: false, session: existingActive };
   }
 
-  if (activeBranchSessions.length === 0) {
+  // Allow up to 2 active devices per branch before requiring 2FA approval
+  if (activeBranchSessions.length < 2) {
     const res = await registerOrRefreshDeviceSession(payload);
     return { requiresApproval: false, session: res.session };
   }
