@@ -24019,6 +24019,11 @@ export default function PortalPage() {
                                       <span className="font-mono">{(curBranch as any).googleConnectedEmail}</span>
                                     </div>
                                   )}
+                                  {googleSyncFeedback && (
+                                    <div className={`mt-1 text-[11px] font-semibold ${googleSyncFeedback.includes('⚠️') || googleSyncFeedback.includes('Error') ? 'text-rose-400' : 'text-emerald-400'}`}>
+                                      {googleSyncFeedback}
+                                    </div>
+                                  )}
                                 </div>
                               </div>
 
