@@ -24013,6 +24013,12 @@ export default function PortalPage() {
                                           : `Última verificación: ${new Date(curBranch.googleAuditedAt).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' })}. El Place ID asignado aísla con exactitud esta sede.`)
                                       : (lang === 'en' ? 'Audit verified and guaranteed by central administration.' : 'Auditoría y enlace verificado por administración central.')}
                                   </span>
+                                  {(curBranch as any)?.googleConnectedEmail && (
+                                    <div className="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-500">
+                                      <span>✓ {lang === 'en' ? 'Connected account:' : 'Cuenta conectada:'}</span>
+                                      <span className="font-mono">{(curBranch as any).googleConnectedEmail}</span>
+                                    </div>
+                                  )}
                                 </div>
                               </div>
 
