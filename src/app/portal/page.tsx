@@ -24020,8 +24020,12 @@ export default function PortalPage() {
                                     </div>
                                   )}
                                   {googleSyncFeedback && (
-                                    <div className={`mt-1 text-[11px] font-semibold ${googleSyncFeedback.includes('⚠️') || googleSyncFeedback.includes('Error') ? 'text-rose-400' : 'text-emerald-400'}`}>
-                                      {googleSyncFeedback}
+                                    <div className={`mt-1 text-[11px] font-semibold ${googleSyncFeedback.includes('⚠️') || googleSyncFeedback.includes('Error') ? 'text-rose-400' : 'text-amber-400'}`}>
+                                      {googleSyncFeedback.includes('Quota exceeded') || googleSyncFeedback.includes('mybusinessaccountmanagement')
+                                        ? (lang === 'en'
+                                            ? 'ℹ️ Google account linked. Live review sync is awaiting Google Business Profile API quota approval.'
+                                            : 'ℹ️ Cuenta Google vinculada. La sincronización en vivo está en espera de aprobación de cuota API de Google Business.')
+                                        : googleSyncFeedback}
                                     </div>
                                   )}
                                 </div>
