@@ -43,7 +43,11 @@ export async function sendTransactionalEmail(
 ): Promise<{ success: boolean; provider: string; error?: string; messageId?: string }> {
   const resendKey = config?.resendApiKey || process.env.RESEND_API_KEY;
   const brevoKey = config?.brevoApiKey || process.env.BREVO_API_KEY;
-  const fromEmail = config?.resendFromEmail || process.env.RESEND_FROM_EMAIL || 'Prestigia <notificaciones@tssapps.com>';
+  const rawFrom = config?.resendFromEmail || process.env.RESEND_FROM_EMAIL || '';
+  const fromEmail =
+    rawFrom && !rawFrom.includes('onboarding@resend.dev') && !rawFrom.includes('prestigia.app')
+      ? rawFrom
+      : 'Prestigia <notificaciones@tssapps.com>';
 
   // 1. Try Resend API (First priority)
   if (resendKey && resendKey.startsWith('re_')) {
