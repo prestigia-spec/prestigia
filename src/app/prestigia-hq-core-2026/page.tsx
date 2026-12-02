@@ -4007,7 +4007,7 @@ export default function MasterAdminPage() {
 
       {/* Main Tabs Navigation Bar */}
       <nav className="bg-[#0A0D15]/95 px-3 sm:px-6 py-1.5 overflow-x-auto scrollbar-thin scrollbar-thumb-slate-700 w-full">
-        <div className="flex items-center gap-1.5 min-w-max">
+        <div className="flex items-center justify-center mx-auto gap-1.5 min-w-max">
           <button
             type="button"
             onClick={() => setActiveTab('directorio')}
