@@ -85,12 +85,54 @@ export async function POST(request: Request) {
       const accounts = Array.isArray(accData?.accounts) ? accData.accounts : [];
 
       if (accounts.length === 0) {
+        const rawErr = accData?.error?.message || '';
+        const isQuotaWait = accRes.status === 429 || rawErr.toLowerCase().includes('quota');
+        const placesKey =
+          process.env.GOOGLE_PLACES_API_KEY ||
+          process.env.GOOGLE_MAPS_API_KEY ||
+          process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+
+        if (isQuotaWait && placesKey && branch?.googlePlaceId) {
+          try {
+            const pRes = await fetch(
+              `https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(
+                branch.googlePlaceId
+              )}&fields=reviews,rating,user_ratings_total&language=es&key=${placesKey}`
+            );
+            const pData = await pRes.json();
+            const pReviews = Array.isArray(pData?.result?.reviews) ? pData.result.reviews : [];
+            if (pReviews.length > 0) {
+              const mappedPlaces: GoogleReview[] = pReviews.map((r: any, idx: number) => ({
+                id: `places-${branch.id}-${r.time || idx}`,
+                businessId: business.id,
+                branchId: branch.id || 'main',
+                authorName: r.author_name || 'Cliente de Google',
+                rating: Number(r.rating) || 5,
+                comment: r.text || '',
+                createdAt: r.time ? new Date(r.time * 1000).toISOString() : new Date().toISOString(),
+                status: 'unanswered',
+              }));
+              const syncedCount = await upsertGoogleReviews(mappedPlaces);
+              return NextResponse.json({
+                success: true,
+                syncedCount,
+                totalFound: mappedPlaces.length,
+                averageRating: pData?.result?.rating || null,
+                totalReviewCount: pData?.result?.user_ratings_total || mappedPlaces.length,
+                message: `✅ Sincronizadas ${syncedCount} reseñas recientes de Google Maps (en espera de cuota GBP oficial para historial completo y respuesta en 1 clic).`,
+              });
+            }
+          } catch {}
+        }
+
         return NextResponse.json(
           {
             success: false,
-            error: accData?.error?.message || 'No se encontraron cuentas de Google Business Profile en este Gmail.',
+            error: isQuotaWait
+              ? '⏳ Cuenta Google vinculada. En espera de aprobación de cuota API de Google Business (#9-0758000042120) para sincronizar reseñas en vivo.'
+              : rawErr || 'No se encontraron cuentas de Google Business Profile en este Gmail.',
           },
-          { status: 404 }
+          { status: isQuotaWait ? 429 : 404 }
         );
       }
 
