@@ -884,6 +884,8 @@ export default function MasterAdminPage() {
   const [directoryViewMode, setDirectoryViewMode] = useState<'list' | 'cards'>('list');
   const [copiedText, setCopiedText] = useState<string | null>(null);
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
+  const [masterNotice, setMasterNotice] = useState<string | null>(null);
+  const showMasterNotice = (msg: string) => setMasterNotice(msg);
 
   // Corporate VIP Communications & Mailer State (Tab 8)
   const [emailDispatches, setEmailDispatches] = useState<EmailDispatchRecord[]>([]);
@@ -2119,10 +2121,10 @@ export default function MasterAdminPage() {
         });
         setTimeout(() => setNotification(null), 4000);
       } else {
-        alert(data.error || 'Error al calibrar línea base.');
+        showMasterNotice(data.error || 'Error al calibrar línea base.');
       }
     } catch {
-      alert('Error de conexión al calibrar la línea base.');
+      showMasterNotice('Error de conexión al calibrar la línea base.');
     } finally {
       setIsSavingBaseline(false);
     }
@@ -2151,7 +2153,7 @@ export default function MasterAdminPage() {
       setBranchGoogleQuery(branchToEdit.googlePlaceId || branchToEdit.name || '');
     } else {
       if (isBranchQuotaReached) {
-        alert(
+        showMasterNotice(
           `⚠️ CAPACIDAD DE SEDES COMPLETA (${currentBranchesCount}/${totalAuthorizedBranches})\n\n` +
           `Esta marca en Plan ${activePlan.toUpperCase()} tiene autorizadas ${totalAuthorizedBranches} sede(s) física(s) (${basePlanBranches} del plan + ${addonState.extraBranches} extras), y actualmente tiene ${currentBranchesCount} operando.\n\n` +
           `Para dar de alta una nueva sede física, primero debes ampliar el cupo en 'Sedes Físicas Extras' en la Sección 2 (Conmutador de Add-Ons) haciendo clic en [+] y guardando los cambios.`
@@ -2240,7 +2242,7 @@ export default function MasterAdminPage() {
     e.preventDefault();
     if (!currentBusiness) return;
     if (!branchFormData.name.trim()) {
-      alert('El nombre de la sede es obligatorio.');
+      showMasterNotice('El nombre de la sede es obligatorio.');
       return;
     }
     setBranchSavingLoading(true);
@@ -2261,10 +2263,10 @@ export default function MasterAdminPage() {
         setTimeout(() => setNotification(null), 4000);
         fetchMasterData();
       } else {
-        alert(data.error || 'Error al guardar la sede');
+        showMasterNotice(data.error || 'Error al guardar la sede');
       }
     } catch {
-      alert('Error de red al conectar con el servidor');
+      showMasterNotice('Error de red al conectar con el servidor');
     } finally {
       setBranchSavingLoading(false);
     }
@@ -2290,10 +2292,10 @@ export default function MasterAdminPage() {
         setTimeout(() => setNotification(null), 4000);
         fetchMasterData();
       } else {
-        alert(data.error || 'Error al eliminar la sede');
+        showMasterNotice(data.error || 'Error al eliminar la sede');
       }
     } catch {
-      alert('Error de conexión');
+      showMasterNotice('Error de conexión');
     }
   };
 
@@ -2323,10 +2325,10 @@ export default function MasterAdminPage() {
         setTimeout(() => setNotification(null), 3500);
         fetchMasterData();
       } else {
-        alert(data.error || 'Error al cambiar estado de la sede');
+        showMasterNotice(data.error || 'Error al cambiar estado de la sede');
       }
     } catch {
-      alert('Error de conexión al actualizar estado de la sede');
+      showMasterNotice('Error de conexión al actualizar estado de la sede');
     }
   };
 
@@ -2373,7 +2375,7 @@ export default function MasterAdminPage() {
   const handleSaveNewStaffRole = () => {
     const roleClean = newStaffRoleInput.trim();
     if (!roleClean) {
-      alert('Ingresa el nombre del puesto (ej: Mesero, Parrillero, Cajero).');
+      showMasterNotice('Ingresa el nombre del puesto (ej: Mesero, Parrillero, Cajero).');
       return;
     }
     if (!teamStaffRoles.some(r => r.toLowerCase() === roleClean.toLowerCase())) {
@@ -2399,7 +2401,7 @@ export default function MasterAdminPage() {
 
   const handleAddTeamManager = () => {
     if (!newTeamMgrName.trim()) {
-      alert('Ingresa el nombre del encargado.');
+      showMasterNotice('Ingresa el nombre del encargado.');
       return;
     }
     const newMgr: BranchManager = {
@@ -2422,7 +2424,7 @@ export default function MasterAdminPage() {
 
   const handleAddTeamStaff = () => {
     if (!newTeamStaffName.trim()) {
-      alert('Ingresa el nombre del colaborador.');
+      showMasterNotice('Ingresa el nombre del colaborador.');
       return;
     }
     const roleAssigned = (isCreatingStaffRole && newStaffRoleInput.trim())
@@ -2430,7 +2432,7 @@ export default function MasterAdminPage() {
       : (newTeamStaffRole.trim() || newStaffRoleInput.trim());
 
     if (!roleAssigned) {
-      alert('Selecciona un puesto de la lista o escribe uno nuevo con [+ Nuevo Puesto].');
+      showMasterNotice('Selecciona un puesto de la lista o escribe uno nuevo con [+ Nuevo Puesto].');
       return;
     }
     const today = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: 'short', year: 'numeric' });
@@ -2483,10 +2485,10 @@ export default function MasterAdminPage() {
         setSelectedTeamBranch(null);
         fetchMasterData();
       } else {
-        alert(data.error || 'Error al guardar el equipo de la sede.');
+        showMasterNotice(data.error || 'Error al guardar el equipo de la sede.');
       }
     } catch {
-      alert('Error de conexión con el servidor.');
+      showMasterNotice('Error de conexión con el servidor.');
     } finally {
       setIsSavingTeam(false);
     }
@@ -2600,7 +2602,7 @@ export default function MasterAdminPage() {
     if (!file) return;
 
     if (!file.type.startsWith('image/')) {
-      alert('Por favor selecciona un archivo de imagen válido (PNG, JPG, SVG o WebP).');
+      showMasterNotice('Por favor selecciona un archivo de imagen válido (PNG, JPG, SVG o WebP).');
       return;
     }
 
@@ -2668,10 +2670,10 @@ export default function MasterAdminPage() {
         setSelectedBusinessId(data.business.id);
         setActiveTab('casos');
       } else {
-        alert(data.error || 'Error al dar de alta la marca');
+        showMasterNotice(data.error || 'Error al dar de alta la marca');
       }
     } catch (err) {
-      alert('Error de conexión al crear marca');
+      showMasterNotice('Error de conexión al crear marca');
     }
   };
 
@@ -2715,7 +2717,7 @@ export default function MasterAdminPage() {
     e.preventDefault();
     if (!currentBusiness) return;
     if (!ownerEditForm.ownerName.trim()) {
-      alert('Ingresa el nombre del representante legal / titular.');
+      showMasterNotice('Ingresa el nombre del representante legal / titular.');
       return;
     }
     setIsSavingOwner(true);
@@ -2736,10 +2738,10 @@ export default function MasterAdminPage() {
         setShowOwnerEditModal(false);
         setBusinesses(prev => prev.map(b => b.id === currentBusiness.id ? { ...b, ...ownerEditForm } : b));
       } else {
-        alert(data.error || 'Error al actualizar datos del dueño.');
+        showMasterNotice(data.error || 'Error al actualizar datos del dueño.');
       }
     } catch {
-      alert('Error de conexión con el servidor.');
+      showMasterNotice('Error de conexión con el servidor.');
     } finally {
       setIsSavingOwner(false);
     }
@@ -2800,10 +2802,10 @@ export default function MasterAdminPage() {
         fetchMasterData();
         setKillSwitchConfirmTarget(null);
       } else {
-        alert(data.error || 'Error al cambiar estado');
+        showMasterNotice(data.error || 'Error al cambiar estado');
       }
     } catch {
-      alert('Error de conexión al cambiar estado');
+      showMasterNotice('Error de conexión al cambiar estado');
     } finally {
       setKillSwitchLoading(false);
     }
@@ -3405,8 +3407,8 @@ export default function MasterAdminPage() {
     campaignParticipants.forEach((p) => {
       const estCountry = (p as any).country || 'Colombia';
       const detected = detectPhoneOrigin(p.customerPhone, estCountry);
-      const originCountry = (p as any).customerOriginCountry || detected.country;
-      const originFlag = (p as any).customerOriginFlag || detected.flag;
+      const originCountry = detected.country || (p as any).customerOriginCountry || 'Colombia';
+      const originFlag = detected.flag || (p as any).customerOriginFlag || '🇨🇴';
       list.push({
         id: p.id,
         customerName: p.customerName || 'Cliente Anónimo',
@@ -3435,8 +3437,8 @@ export default function MasterAdminPage() {
     feedbacks.forEach((f) => {
       const estCountry = (f as any).country || 'Colombia';
       const detected = detectPhoneOrigin(f.customerPhone, estCountry);
-      const originCountry = (f as any).customerOriginCountry || detected.country;
-      const originFlag = (f as any).customerOriginFlag || detected.flag;
+      const originCountry = detected.country || (f as any).customerOriginCountry || 'Colombia';
+      const originFlag = detected.flag || (f as any).customerOriginFlag || '🇨🇴';
       list.push({
         id: f.id,
         customerName: f.customerName || 'Cliente Registrado',
@@ -3453,7 +3455,7 @@ export default function MasterAdminPage() {
         branchName: f.branchName || 'Sede Principal',
         nicheCategory: (f as any).category || (f as any).nicheCategory || 'Gastronomía & Servicios',
         rating: Number(f.rating) || 3,
-        source: '📱 QR Mesa / Opinión',
+        source: '📱 QR en Sala / Opinión',
         sourceType: 'feedback',
         complaintReason: f.complaintReason || (Number(f.rating) >= 4 ? 'Experiencia 5★ positiva registrada en sala con consentimiento de fidelización.' : 'Incidencia de servicio interceptada en sala antes de salir a Google Maps.'),
         attendedBy: (f as any).attendedBy || (f as any).staffAttended,
@@ -5233,7 +5235,7 @@ export default function MasterAdminPage() {
                           `🔑 Usuario: ${currentBusiness.id}\n` +
                           `🔒 Clave: ${currentBusiness.password || 'admin'}`;
                         navigator.clipboard.writeText(creds);
-                        alert('✅ Credenciales de la Cuenta Dueño copiadas al portapapeles.');
+                        showMasterNotice('✅ Credenciales de la Cuenta Dueño copiadas al portapapeles.');
                       }}
                       className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                       title="Copiar credenciales de acceso del dueño"
@@ -5414,19 +5416,19 @@ export default function MasterAdminPage() {
                       </div>
 
                       {/* Card Action Buttons */}
-                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-2.5 border-t border-slate-800">
+                      <div className="space-y-2.5 pt-3 border-t border-slate-800">
                         {/* Team summary pill */}
-                        <div className="flex items-center gap-2 text-[11px] text-slate-400">
-                          <span className="flex items-center gap-1 font-semibold text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded-full border border-purple-500/20">
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                          <span className="flex items-center gap-1.5 font-semibold text-purple-300 bg-purple-500/10 px-2.5 py-1 rounded-full border border-purple-500/20 whitespace-nowrap">
                             <Users className="w-3 h-3 text-purple-400" />
-                            {branch.managers && branch.managers.length > 0 ? branch.managers.length : (branch.managerName ? 1 : 0)} Encargado(s)
+                            <span>{branch.managers && branch.managers.length > 0 ? branch.managers.length : (branch.managerName ? 1 : 0)} Encargado(s)</span>
                           </span>
-                          <span className="flex items-center gap-1 font-semibold text-emerald-300 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                            {branch.staffMembers?.length || 0} Colaborador(es)
+                          <span className="flex items-center gap-1.5 font-semibold text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/20 whitespace-nowrap">
+                            <span>{branch.staffMembers?.length || 0} Colaborador(es)</span>
                           </span>
                         </div>
 
-                        <div className="flex items-center gap-2 flex-wrap">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 w-full">
                           <button
                             type="button"
                             onClick={() => handleOpenTeamModal(branch)}
@@ -5470,7 +5472,7 @@ export default function MasterAdminPage() {
                             onClick={() => {
                               const authUrl = `${window.location.origin}/api/auth/google/login?businessId=${encodeURIComponent(currentBusiness.id)}&branchId=${encodeURIComponent(branch.id)}&returnUrl=/portal`;
                               navigator.clipboard.writeText(authUrl);
-                              alert(`🔗 Enlace de autorización Google copiado para enviar por WhatsApp al dueño de ${branch.name}:\n\n${authUrl}`);
+                              showMasterNotice(`🔗 Enlace de autorización Google copiado para enviar por WhatsApp al dueño de ${branch.name}:\n\n${authUrl}`);
                             }}
                             className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                             title="Copiar enlace OAuth para que el dueño autorice desde su celular"
@@ -7037,7 +7039,7 @@ export default function MasterAdminPage() {
             let cleanPhone = rawPhone.replace(/[^0-9]/g, '');
 
             if (!cleanPhone) {
-              alert(`No se encontró un número de teléfono para '${biz.name}'. Por favor regístralo en la Cuenta Dueño en el Directorio.`);
+              showMasterNotice(`No se encontró un número de teléfono para '${biz.name}'. Por favor regístralo en la Cuenta Dueño en el Directorio.`);
               return;
             }
 
@@ -7049,11 +7051,11 @@ export default function MasterAdminPage() {
             const clientName = biz.ownerName || biz.contractSignerName || 'Estimado(a) Cliente';
             const cutDay = biz.billingDay || 5;
             const branchesCount = biz.branches?.length || 1;
-            const branchLabel = branchesCount === 1 ? '1 Sede' : `${branchesCount} Sedes`;
+            const branchLabel = branchesCount === 1 ? '1 Sede blindada' : `${branchesCount} Sedes blindadas`;
 
             const feeDisplay = mrrCurrencyMode === 'usd'
               ? `${formatCurrencyDisplay(fin.totalUSD, 'USD')} USD`
-              : `${formatCurrencyDisplay(fin.totalLocal, fin.currency.code)} ${fin.currency.code} (≈ ${formatCurrencyDisplay(fin.totalUSD, 'USD')} USD)`;
+              : `${formatCurrencyDisplay(fin.totalLocal, fin.currency.code)} ${fin.currency.code} (aprox. ${formatCurrencyDisplay(fin.totalUSD, 'USD')} USD)`;
 
             const cycleDisplay = biz.billingCycle === 'annual'
               ? 'Anual Contratado'
@@ -7063,20 +7065,20 @@ export default function MasterAdminPage() {
               ? 'Semestral'
               : 'Mensual Recurrente';
 
-            const messageText = `Hola *${clientName}*, un cordial saludo del equipo de Finanzas & Facturación de *Prestigia Enterprise*.
+            const messageText = `Hola *${clientName}*, un cordial saludo de *Luis Loaiza — Dirección Prestigia*.
 
 Te compartimos el resumen de facturación de tu plataforma para *${biz.name}*:
 
-📅 *Día de corte mensual:* Día ${cutDay} de cada mes
-💼 *Plan & Alcance:* Plan ${biz.plan.toUpperCase()} (${branchLabel} blindadas)
-💳 *Inversión acordada:* ${feeDisplay}
-🔄 *Modalidad de cobro:* ${cycleDisplay}
+• *Día de corte mensual:* Día ${cutDay} de cada mes
+• *Plan & Alcance:* Plan ${biz.plan.toUpperCase()} (${branchLabel})
+• *Inversión acordada:* ${feeDisplay}
+• *Modalidad de cobro:* ${cycleDisplay}
 
 Quedamos atentos a la confirmación o recepción de tu soporte de pago para mantener tus servicios y soporte VIP activos.
 
 ¡Agradecemos tu confianza en Prestigia!`;
 
-            const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(messageText)}`;
+            const waUrl = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(messageText)}`;
             window.open(waUrl, '_blank');
           };
 
@@ -7116,7 +7118,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                             setTimeout(() => setNotification(null), 4000);
                           }
                         } catch {
-                          alert('Error al sincronizar TRM');
+                          showMasterNotice('Error al sincronizar TRM');
                         } finally {
                           setIsRefreshingTrm(false);
                         }
@@ -7783,14 +7785,18 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                         onClick={async () => {
                           setMrrSavingFee(true);
                           try {
+                            const bizCurr = getBusinessCurrency(mrrEditingBiz.country);
+                            const usdVal = Number(mrrFeeInputUSD) || 0;
+                            const copRate = exchangeRates?.rates?.COP || 3148;
+                            const copVal = bizCurr.code === 'COP' ? (Number(mrrFeeInputLocal) || 0) : Math.round(usdVal * copRate);
                             const res = await fetch('/api/master', {
                               method: 'POST',
                               headers: { 'Content-Type': 'application/json' },
                               body: JSON.stringify({
                                 action: 'update_owner_details',
                                 businessId: mrrEditingBiz.id,
-                                agreedMonthlyFeeUSD: Number(mrrFeeInputUSD) || 0,
-                                agreedMonthlyFeeCOP: Number(mrrFeeInputLocal) || 0,
+                                agreedMonthlyFeeUSD: usdVal,
+                                agreedMonthlyFeeCOP: copVal,
                                 billingCycle: mrrBillingCycle,
                                 billingDay: Number(mrrBillingDay) || 5,
                               }),
@@ -7810,10 +7816,10 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                               setMrrEditingBiz(null);
                               fetchMasterData();
                             } else {
-                              alert(data.error || 'Error al actualizar la tarifa');
+                              showMasterNotice(data.error || 'Error al actualizar la tarifa');
                             }
                           } catch {
-                            alert('Error de conexión con el servidor');
+                            showMasterNotice('Error de conexión con el servidor');
                           } finally {
                             setMrrSavingFee(false);
                           }
@@ -8075,40 +8081,69 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                 }
 
                 return (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {filteredLeads.map((lead) => {
-                      let cleanPhoneDigits = lead.phone.replace(/[^0-9]/g, '');
-                      if (cleanPhoneDigits.length === 10 && cleanPhoneDigits.startsWith('3')) {
-                        cleanPhoneDigits = '57' + cleanPhoneDigits;
-                      }
-                      const waText = encodeURIComponent(
-                        `Hola ${lead.fullName}, te habla Luis Loaiza de la dirección de Prestigia. Recibí tu solicitud para ${lead.businessName}. Vi que te interesa "${lead.primaryGoal || 'escalar tus ventas y blindar reputación'}" y prefieres coordinar en horario ${lead.preferredTime || 'laboral'}. ¿Cuándo te viene bien una llamada de 10 min para revisar tus números?`
-                      );
-                      const waUrl = `https://wa.me/${cleanPhoneDigits}?text=${waText}`;
+                  <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-[#111622]">
+                    <table className="w-full text-left text-xs text-slate-300">
+                      <thead className="bg-[#141A26] text-[11px] uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                        <tr>
+                          <th className="py-3 px-4">Prospecto & Contacto</th>
+                          <th className="py-3 px-4">Origen / Detalle</th>
+                          <th className="py-3 px-4">Ubicación & Fecha</th>
+                          <th className="py-3 px-4">Estado</th>
+                          <th className="py-3 px-4 text-right">Acciones</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-800/70">
+                        {filteredLeads.map((lead) => {
+                          let cleanPhoneDigits = lead.phone.replace(/[^0-9]/g, '');
+                          if (cleanPhoneDigits.length === 10 && cleanPhoneDigits.startsWith('3')) {
+                            cleanPhoneDigits = '57' + cleanPhoneDigits;
+                          }
+                          const displayBusiness =
+                            lead.businessName === 'BOLD_CHECKOUT_ORDER' ? 'Intento de Pago Bold' : lead.businessName;
+                          let detailSummary = lead.primaryGoal === 'new_plan' ? 'Plan Nuevo' : lead.primaryGoal || 'Auditoría / Registro';
+                          if (lead.notes && lead.notes.trim().startsWith('{')) {
+                            try {
+                              const parsed = JSON.parse(lead.notes.trim());
+                              const parts: string[] = [];
+                              if (parsed.planName) parts.push(parsed.planName);
+                              if (parsed.amount) parts.push(`$${Number(parsed.amount).toLocaleString('es-CO')} ${parsed.currency || ''}`.trim());
+                              if (parsed.status) parts.push(parsed.status === 'pending' ? 'Pendiente' : parsed.status);
+                              if (parsed.source === 'masterclass_registration') parts.push('Registro Masterclass');
+                              if (parsed.referredBy) parts.push(`Ref: ${parsed.referredBy}`);
+                              if (parts.length > 0) detailSummary = parts.join(' • ');
+                            } catch {}
+                          } else if (lead.notes) {
+                            detailSummary = lead.notes;
+                          }
+                          const waText = encodeURIComponent(
+                            `Hola ${lead.fullName}, te habla Luis Loaiza de la dirección de Prestigia. Recibí tu solicitud para ${displayBusiness}. ¿Cuándo te viene bien una llamada de 10 min para revisar tu proyecto?`
+                          );
+                          const waUrl = `https://api.whatsapp.com/send?phone=${cleanPhoneDigits}&text=${waText}`;
 
-                      return (
-                        <div
-                          key={lead.id}
-                          className="bg-[#141A26] border border-slate-800 hover:border-slate-700 rounded-2xl p-5 transition-all shadow-md flex flex-col justify-between gap-4"
-                        >
-                          <div>
-                            {/* Header row */}
-                            <div className="flex items-start justify-between gap-2">
-                              <div>
-                                <span className="text-[11px] font-mono text-amber-400 font-semibold uppercase tracking-wider">
-                                  {lead.category || 'Comercio General'}
-                                </span>
-                                <h4 className="text-base font-bold text-white mt-0.5">
-                                  {lead.businessName}
-                                </h4>
-                                <p className="text-xs text-slate-300 flex items-center gap-1.5 mt-0.5">
-                                  <Users className="w-3.5 h-3.5 text-slate-400" />
-                                  {lead.fullName}
+                          return (
+                            <tr key={lead.id} className="hover:bg-[#141A26]/80 transition-colors">
+                              <td className="py-3.5 px-4">
+                                <p className="font-bold text-white text-xs sm:text-sm">{lead.fullName}</p>
+                                <p className="text-[11px] font-mono text-emerald-400 mt-0.5">{lead.phone}</p>
+                                <p className="text-[10px] text-amber-400 font-semibold uppercase mt-0.5">{displayBusiness}</p>
+                              </td>
+                              <td className="py-3.5 px-4 max-w-xs">
+                                <p className="text-slate-200 font-medium line-clamp-2">{detailSummary}</p>
+                                {Number(lead.branchCount) > 100 ? (
+                                  <span className="inline-block mt-1 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-mono">
+                                    ${Number(lead.branchCount).toLocaleString('es-CO')} (Orden Bold)
+                                  </span>
+                                ) : (
+                                  <span className="text-[10px] text-slate-400">{lead.branchCount} sede(s)</span>
+                                )}
+                              </td>
+                              <td className="py-3.5 px-4 whitespace-nowrap">
+                                <p className="text-slate-200">{lead.city} • {lead.country || 'Colombia'}</p>
+                                <p className="text-[10px] text-slate-400 mt-0.5">
+                                  {new Date(lead.createdAt).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}
                                 </p>
-                              </div>
-
-                              {/* Status Selector */}
-                              <div className="flex items-center gap-2">
+                              </td>
+                              <td className="py-3.5 px-4 whitespace-nowrap">
                                 <select
                                   value={lead.status}
                                   disabled={updatingLeadId === lead.id}
@@ -8125,115 +8160,39 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                                       : 'bg-slate-800 text-slate-400 border-slate-700'
                                   }`}
                                 >
-                                  <option value="new" className="bg-[#0F1420] text-amber-400">🟡 Nuevo</option>
-                                  <option value="contacted" className="bg-[#0F1420] text-blue-400">🔵 Contactado</option>
-                                  <option value="negotiating" className="bg-[#0F1420] text-purple-400">🟣 En Negociación</option>
-                                  <option value="won" className="bg-[#0F1420] text-emerald-400">🟢 Cliente Cerrado</option>
-                                  <option value="dismissed" className="bg-[#0F1420] text-slate-400">⚪ Descartado</option>
+                                  <option value="new" className="bg-[#0F1420] text-amber-400">Nuevo</option>
+                                  <option value="contacted" className="bg-[#0F1420] text-blue-400">Contactado</option>
+                                  <option value="negotiating" className="bg-[#0F1420] text-purple-400">En Negociación</option>
+                                  <option value="won" className="bg-[#0F1420] text-emerald-400">Cliente Cerrado</option>
+                                  <option value="dismissed" className="bg-[#0F1420] text-slate-400">Descartado</option>
                                 </select>
-                              </div>
-                            </div>
-
-                            {/* Preferred time & Goal Badges */}
-                            {(lead.preferredTime || lead.primaryGoal) && (
-                              <div className="flex flex-wrap gap-1.5 mt-3">
-                                {lead.preferredTime && (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/20 text-[11px] font-medium text-amber-300">
-                                    <Clock className="w-3 h-3 text-amber-400" />
-                                    Horario: {lead.preferredTime}
-                                  </span>
-                                )}
-                                {lead.primaryGoal && (
-                                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-medium text-emerald-300">
-                                    <Sparkles className="w-3 h-3 text-emerald-400" />
-                                    Meta: {lead.primaryGoal}
-                                  </span>
-                                )}
-                              </div>
-                            )}
-
-                            {/* Details Grid */}
-                            <div className="grid grid-cols-2 gap-2 mt-3 text-xs text-slate-400 bg-[#0E121B] p-3 rounded-xl border border-slate-800/80">
-                              <div className="flex items-center gap-1.5">
-                                <MapPin className="w-3.5 h-3.5 text-slate-500" />
-                                <span>{lead.city} • {lead.country || 'Colombia'}</span>
-                              </div>
-                              <div className="flex items-center gap-1.5">
-                                <Store className="w-3.5 h-3.5 text-slate-500" />
-                                <span>
-                                  {Number(lead.branchCount) > 100
-                                    ? `$${Number(lead.branchCount).toLocaleString('es-CO')} (Orden de Pago)`
-                                    : `${lead.branchCount} sede(s)`}
-                                </span>
-                              </div>
-                              <div className="flex items-center gap-1.5">
-                                <Phone className="w-3.5 h-3.5 text-slate-500" />
-                                <span className="font-mono text-slate-300">
-                                  {lead.phone}
-                                </span>
-                              </div>
-                              <div className="flex items-center gap-1.5">
-                                <Clock className="w-3.5 h-3.5 text-slate-500" />
-                                <span>{new Date(lead.createdAt).toLocaleDateString('es-ES', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })}</span>
-                              </div>
-                            </div>
-
-                            {lead.notes && (() => {
-                              const trimmed = lead.notes.trim();
-                              if (trimmed.startsWith('{')) {
-                                try {
-                                  const parsed = JSON.parse(trimmed);
-                                  const parts: string[] = [];
-                                  if (parsed.planName) parts.push(`Plan: ${parsed.planName}`);
-                                  if (parsed.amount) parts.push(`Monto: $${Number(parsed.amount).toLocaleString('es-CO')} ${parsed.currency || ''}`.trim());
-                                  if (parsed.status) parts.push(`Estado: ${parsed.status === 'pending' ? 'Pendiente' : parsed.status}`);
-                                  if (parsed.source === 'masterclass_registration') parts.push('Registro Masterclass');
-                                  if (parsed.referredBy) parts.push(`Referido por: ${parsed.referredBy}`);
-                                  if (parts.length > 0) {
-                                    return (
-                                      <p className="text-xs text-slate-300 mt-2.5 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                                        {parts.join(' • ')}
-                                      </p>
-                                    );
-                                  }
-                                } catch {}
-                              }
-                              return (
-                                <p className="text-xs text-slate-400 italic mt-2.5 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                                  &ldquo;{lead.notes}&rdquo;
-                                </p>
-                              );
-                            })()}
-                          </div>
-
-                          {/* Quick WhatsApp Action Button */}
-                          <div className="pt-2 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2">
-<span className="text-[11px] text-slate-500">
-                              IP: {privacyMode ? '•••.•••.•••' : lead.ip || '127.0.0.1'} • {lead.device || 'Móvil'}
-                            </span>
-                            <div className="flex items-center gap-2">
-                              <button
-                                onClick={() => handleOnboardFromLead(lead)}
-                                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-xs flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
-                                title="Crear marca directamente con estos datos"
-                              >
-                                <Rocket className="w-3.5 h-3.5 text-amber-400" />
-                                Crear Marca
-                              </button>
-<a
-                              href={waUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 transition-all shadow-md shadow-emerald-500/20 cursor-pointer"
-                            >
-                              <MessageCircle className="w-4 h-4" />
-                              Contactar por WhatsApp
-                            </a>
-                            </div>
-                          </div>
-                        </div>
-                      );
-                    })}
+                              </td>
+                              <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                                <div className="inline-flex items-center gap-2">
+                                  <button
+                                    onClick={() => handleOnboardFromLead(lead)}
+                                    className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-[11px] flex items-center gap-1 cursor-pointer"
+                                    title="Crear marca directamente con estos datos"
+                                  >
+                                    <Rocket className="w-3 h-3 text-amber-400" />
+                                    <span>Crear Marca</span>
+                                  </button>
+                                  <a
+                                    href={waUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-[11px] flex items-center gap-1 cursor-pointer"
+                                  >
+                                    <MessageCircle className="w-3.5 h-3.5" />
+                                    <span>WhatsApp</span>
+                                  </a>
+                                </div>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
                   </div>
                 );
               })()}
@@ -11786,7 +11745,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                         onClick={() => {
                           const authUrl = `${window.location.origin}/api/auth/google/login?businessId=${encodeURIComponent(currentBusiness.id)}&branchId=${encodeURIComponent(editingBranch.id)}&returnUrl=/portal`;
                           navigator.clipboard.writeText(authUrl);
-                          alert(`🔗 Link OAuth copiado para enviar por WhatsApp al dueño de ${editingBranch.name}:\n\n${authUrl}`);
+                          showMasterNotice(`🔗 Link OAuth copiado para enviar por WhatsApp al dueño de ${editingBranch.name}:\n\n${authUrl}`);
                         }}
                         className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
                       >
@@ -12309,6 +12268,35 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                   <Check className="w-4 h-4" />
                 )}
                 <span>Guardar y Sincronizar en Vivo con App del Negocio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Branded Prestigia Notice Modal (Replaces browser showMasterNotice()) */}
+      {masterNotice && (
+        <div className="fixed inset-0 z-[120] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-[#0E131F] border border-amber-500/40 rounded-3xl p-6 shadow-2xl space-y-4">
+            <div className="flex items-center gap-2.5 border-b border-slate-800 pb-3">
+              <div className="w-8 h-8 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <ShieldCheck className="w-4 h-4" />
+              </div>
+              <div>
+                <h3 className="text-sm font-bold text-white">Prestigia Master</h3>
+                <p className="text-[10px] text-amber-400 uppercase tracking-wider font-semibold">Aviso Oficial del Sistema</p>
+              </div>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-200 whitespace-pre-line break-all leading-relaxed">
+              {masterNotice}
+            </p>
+            <div className="flex justify-end pt-2">
+              <button
+                type="button"
+                onClick={() => setMasterNotice(null)}
+                className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer transition"
+              >
+                Entendido
               </button>
             </div>
           </div>
