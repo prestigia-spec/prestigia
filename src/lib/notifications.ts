@@ -43,7 +43,7 @@ export async function sendTransactionalEmail(
 ): Promise<{ success: boolean; provider: string; error?: string; messageId?: string }> {
   const resendKey = config?.resendApiKey || process.env.RESEND_API_KEY;
   const brevoKey = config?.brevoApiKey || process.env.BREVO_API_KEY;
-  const fromEmail = config?.resendFromEmail || process.env.RESEND_FROM_EMAIL || 'Prestigia Security <onboarding@resend.dev>';
+  const fromEmail = config?.resendFromEmail || process.env.RESEND_FROM_EMAIL || 'Prestigia <notificaciones@tssapps.com>';
 
   // 1. Try Resend API (First priority)
   if (resendKey && resendKey.startsWith('re_')) {
@@ -86,7 +86,7 @@ export async function sendTransactionalEmail(
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          sender: { name: 'Prestigia Core Security', email: 'seguridad@prestigia.app' },
+          sender: { name: 'Prestigia Core Security', email: 'notificaciones@tssapps.com' },
           to: [{ email: payload.to }],
           subject: payload.subject,
           htmlContent: payload.html,
@@ -228,7 +228,7 @@ export function buildEmergencyOtpHtml(code: string, expiresMinutes: number = 5):
           <!-- Footer -->
           <tr>
             <td align="center" style="padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.08); font-size: 10px; color: #64748B;">
-              Prestigia Big Data Lake & Reputation Cloud © 2026. Todos los derechos reservados.<br/>
+              Prestigia & Reputation Cloud © 2026. Todos los derechos reservados.<br/>
               Sesión Cifrada SHA-256 • IP & Device Fingerprinting Activo.
             </td>
           </tr>
@@ -321,7 +321,7 @@ export function buildWelcomeCredentialsHtml(params: {
   portalUrl?: string;
   googleMapsUrl?: string;
 }): string {
-  const { businessName, ownerName, plan, businessId, password = 'admin', portalUrl = 'https://prestigia.app/portal', googleMapsUrl } = params;
+  const { businessName, ownerName, plan, businessId, password = 'admin', portalUrl = 'https://prestigia.tssapps.com/portal', googleMapsUrl } = params;
   return `<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="UTF-8"><title>Bienvenido a Prestigia</title></head>
@@ -350,11 +350,11 @@ export function buildWelcomeCredentialsHtml(params: {
             <a href="${portalUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#07090E;font-weight:800;font-size:13px;text-decoration:none;border-radius:14px;box-shadow:0 10px 25px -5px rgba(245,158,11,0.4);">INGRESAR A MI PORTAL DE CLIENTE ↗</a>
           </div>
           <p style="font-size:11px;color:#94A3B8;line-height:1.6;margin:0;">
-            💡 <strong>Siguiente paso:</strong> Dentro de tu portal podrás descargar tus Códigos QR de Mesa de alta resolución e imprimir tus placas para comenzar a blindar tu reputación en Google Maps.
+            💡 <strong>Siguiente paso:</strong> Dentro de tu portal podrás descargar tus Códigos QR en Sala de alta resolución e imprimir tus placas para comenzar a blindar tu reputación en Google Maps.
           </p>
         </td></tr>
         <tr><td align="center" style="padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748B;">
-          Prestigia Big Data Lake © 2026 • Soporte VIP: contacto@prestigia.app
+          Prestigia © 2026 • Soporte VIP: prestigiaprincipal@gmail.com
         </td></tr>
       </table>
     </td></tr>
@@ -372,7 +372,7 @@ export function buildReactivationWinbackHtml(params: {
   offerDetails?: string;
   portalUrl?: string;
 }): string {
-  const { businessName, ownerName, discountPercent = 25, offerDetails = '30 días de Add-ons VIP (Live Wallboard & Sentiment 360) sin costo', portalUrl = 'https://prestigia.app/portal' } = params;
+  const { businessName, ownerName, discountPercent = 25, offerDetails = '30 días de Add-ons VIP (Live Wallboard & Sentiment 360) sin costo', portalUrl = 'https://prestigia.tssapps.com/portal' } = params;
   return `<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="UTF-8"><title>Te extrañamos en Prestigia</title></head>
@@ -403,7 +403,7 @@ export function buildReactivationWinbackHtml(params: {
           </p>
         </td></tr>
         <tr><td align="center" style="padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748B;">
-          Prestigia Big Data Lake © 2026 • Campaña Oficial de Fidelización Comercial
+          Prestigia © 2026 • Campaña Oficial de Fidelización Comercial
         </td></tr>
       </table>
     </td></tr>
@@ -525,7 +525,7 @@ export function buildAnnouncementHtml(params: {
   actionUrl?: string;
   actionText?: string;
 }): string {
-  const { title, message, actionUrl = 'https://prestigia.app/portal', actionText = 'CONOCER MÁS EN MI PORTAL ↗' } = params;
+  const { title, message, actionUrl = 'https://prestigia.tssapps.com/portal', actionText = 'CONOCER MÁS EN MI PORTAL ↗' } = params;
   return `<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="UTF-8"><title>${title}</title></head>
@@ -547,7 +547,7 @@ export function buildAnnouncementHtml(params: {
           </div>
         </td></tr>
         <tr><td align="center" style="padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748B;">
-          Prestigia Big Data Lake © 2026 • Comunicación Institucional Verificada
+          Prestigia © 2026 • Comunicación Institucional Verificada
         </td></tr>
       </table>
     </td></tr>
@@ -566,7 +566,7 @@ export function buildBillingRenewalHtml(params: {
   dueDate: string;
   paymentUrl?: string;
 }): string {
-  const { businessName, ownerName, plan, amountCOP, dueDate, paymentUrl = 'https://prestigia.app/portal/facturacion' } = params;
+  const { businessName, ownerName, plan, amountCOP, dueDate, paymentUrl = 'https://prestigia.tssapps.com/portal/facturacion' } = params;
   return `<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="UTF-8"><title>Aviso de Renovación Prestigia</title></head>
@@ -593,7 +593,7 @@ export function buildBillingRenewalHtml(params: {
           </div>
         </td></tr>
         <tr><td align="center" style="padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748B;">
-          Prestigia Big Data Lake © 2026 • Soporte de Facturación: facturacion@prestigia.app
+          Prestigia © 2026 • Soporte de Facturación: prestigiaprincipal@gmail.com
         </td></tr>
       </table>
     </td></tr>
