@@ -3388,12 +3388,25 @@ export default function MasterAdminPage() {
       registeredAt: string;
     }> = [];
 
-    // 1. Sorteos & Ruletas (campaignParticipants - 50 registros)
+    const detectPhoneOrigin = (phone?: string, estCountry?: string) => {
+      const clean = (phone || '').trim();
+      let country = 'Colombia';
+      let flag = '🇨🇴';
+      if (clean.startsWith('+58') || clean.startsWith('58')) { country = 'Venezuela'; flag = '🇻🇪'; }
+      else if (clean.startsWith('+56') || clean.startsWith('56')) { country = 'Chile'; flag = '🇨🇱'; }
+      else if (clean.startsWith('+52') || clean.startsWith('52')) { country = 'México'; flag = '🇲🇽'; }
+      else if (clean.startsWith('+34') || clean.startsWith('34')) { country = 'España'; flag = '🇪🇸'; }
+      else if (clean.startsWith('+1')) { country = 'USA'; flag = '🇺🇸'; }
+      const est = (estCountry || 'Colombia').toLowerCase();
+      return { country, flag, isTourist: !est.includes(country.toLowerCase()) };
+    };
+
+    // 1. Sorteos & Ruletas (campaignParticipants)
     campaignParticipants.forEach((p) => {
-      const isChilePhone = p.customerPhone?.startsWith('+56');
-      const originCountry = (p as any).customerOriginCountry || (isChilePhone ? 'Chile' : 'Colombia');
-      const originFlag = (p as any).customerOriginFlag || (isChilePhone ? '🇨🇱' : '🇨🇴');
       const estCountry = (p as any).country || 'Colombia';
+      const detected = detectPhoneOrigin(p.customerPhone, estCountry);
+      const originCountry = (p as any).customerOriginCountry || detected.country;
+      const originFlag = (p as any).customerOriginFlag || detected.flag;
       list.push({
         id: p.id,
         customerName: p.customerName || 'Cliente Anónimo',
@@ -3403,7 +3416,7 @@ export default function MasterAdminPage() {
         locality: p.locality || 'Principal',
         customerOriginCountry: originCountry,
         customerOriginFlag: originFlag,
-        isTourist: Boolean((p as any).isTourist || (isChilePhone && estCountry === 'Colombia')),
+        isTourist: !estCountry.toLowerCase().includes(originCountry.toLowerCase()),
         businessId: p.businessId,
         businessName: p.businessName || 'Negocio Registrado',
         branchId: p.branchId || '',
@@ -3418,12 +3431,12 @@ export default function MasterAdminPage() {
       });
     });
 
-    // 2. Opiniones y Feedbacks QR en Mesa (feedbacks - 30 registros)
+    // 2. Opiniones y Feedbacks QR en Sala (feedbacks)
     feedbacks.forEach((f) => {
-      const isChilePhone = f.customerPhone?.startsWith('+56');
-      const originCountry = (f as any).customerOriginCountry || (isChilePhone ? 'Chile' : 'Colombia');
-      const originFlag = (f as any).customerOriginFlag || (isChilePhone ? '🇨🇱' : '🇨🇴');
       const estCountry = (f as any).country || 'Colombia';
+      const detected = detectPhoneOrigin(f.customerPhone, estCountry);
+      const originCountry = (f as any).customerOriginCountry || detected.country;
+      const originFlag = (f as any).customerOriginFlag || detected.flag;
       list.push({
         id: f.id,
         customerName: f.customerName || 'Cliente Registrado',
@@ -3433,7 +3446,7 @@ export default function MasterAdminPage() {
         locality: (f as any).locality || 'Principal',
         customerOriginCountry: originCountry,
         customerOriginFlag: originFlag,
-        isTourist: Boolean((f as any).isTourist || (isChilePhone && estCountry === 'Colombia')),
+        isTourist: !estCountry.toLowerCase().includes(originCountry.toLowerCase()),
         businessId: f.businessId,
         businessName: (f as any).businessName || f.businessId,
         branchId: f.branchId || '',
