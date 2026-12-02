@@ -709,7 +709,7 @@ const maskSafePhone = (phone: string) => {
 };
 
 const maskSafeEmail = (email: string) => {
-  if (!email) return '•••@prestigia.app';
+  if (!email) return '•••@prestigia.tssapps.com';
   return email.replace(/(.{2})(.*)(@.*)/, '$1••••$3');
 };
 
@@ -3889,10 +3889,10 @@ export default function MasterAdminPage() {
             <div className="flex items-center gap-2">
               <h1 className="font-bold text-white text-sm sm:text-base tracking-tight whitespace-nowrap">PRESTIGIA MASTER ADMIN</h1>
               <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase whitespace-nowrap">
-                Bank Guard Live
+                Seguridad Activa
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 hidden sm:block">Consola Central de Dirección General & Big Data Lake</p>
+            <p className="text-[10px] text-slate-400 hidden sm:block">Consola Central de Dirección General & Base de Datos</p>
           </div>
         </div>
 
@@ -3908,19 +3908,17 @@ export default function MasterAdminPage() {
           </div>
           <div className="hidden 2xl:flex px-2 py-1 rounded-xl bg-[#141A26] border border-slate-800 text-slate-300 items-center gap-1.5 whitespace-nowrap">
             <Users className="w-3.5 h-3.5 text-purple-400" />
-            <span>Data Lake: <strong className="text-white">{campaignParticipants.length + feedbacks.length}</strong></span>
+            <span>Base de Datos: <strong className="text-white">{campaignParticipants.length + feedbacks.length}</strong></span>
           </div>
           <div
             onClick={() => setActiveTab('mrr')}
             className="px-2.5 py-1 rounded-xl bg-[#141A26] hover:bg-slate-800/80 border border-slate-800 text-slate-300 flex items-center gap-1.5 whitespace-nowrap cursor-pointer transition-all shadow-sm"
-            title="Ver Matriz Financiera & MRR en tiempo real"
+            title="Ver Matriz Financiera e Ingresos en tiempo real"
           >
             <DollarSign className="w-3.5 h-3.5 text-amber-400" />
             <span>
-              MRR: <strong className="text-amber-300 font-mono">
-                {privacyMode
-                  ? '••••••••'
-                  : mrrCurrencyMode === 'usd'
+              Ingresos/Mes: <strong className="text-amber-300 font-mono">
+                {mrrCurrencyMode === 'usd'
                   ? formatCurrencyDisplay(activeMrrTotals.usd, 'USD')
                   : formatCurrencyDisplay(activeMrrTotals.cop, 'COP')}
               </strong>
@@ -3930,20 +3928,6 @@ export default function MasterAdminPage() {
 
         {/* Right Security & Control Buttons */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {/* Privacy Masking Toggle */}
-          <button
-            type="button"
-            onClick={() => setPrivacyMode(!privacyMode)}
-            title="Modo Privacidad Bancaria (Ocultar cifras sensibles en pantalla)"
-            className={`px-2.5 py-1.5 rounded-xl border text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
-              privacyMode
-                ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
-                : 'bg-[#141A26] border-slate-700 text-slate-300 hover:text-white'
-            }`}
-          >
-            {privacyMode ? <EyeOff className="w-3.5 h-3.5 text-amber-400" /> : <Eye className="w-3.5 h-3.5 text-slate-400" />}
-            <span className="hidden sm:inline">{privacyMode ? 'Privacidad: ON' : 'Ocultar Cifras'}</span>
-          </button>
 
           {/* Security Credentials Config Button */}
           <button
@@ -4020,33 +4004,33 @@ export default function MasterAdminPage() {
             }`}
           >
             <Building2 className="w-4 h-4" />
-            1. Directorio de Marcas & Clientes
+            1. Directorio
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('conmutador')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'conmutador'
                 ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
             }`}
           >
             <Sliders className="w-4 h-4" />
-            2. Conmutador de Planes & Add-Ons
+            2. Planes & Cupos
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('casos')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'casos'
                 ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
             }`}
           >
             <Award className="w-4 h-4" />
-            3. Auditoría Día 1 & Casos de Éxito
+            3. Casos de Éxito
             <span className="px-1.5 py-0.5 rounded-md bg-amber-950/80 text-amber-300 text-[10px] font-mono border border-amber-500/40">
               Ventas
             </span>
@@ -4055,40 +4039,40 @@ export default function MasterAdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab('bigdata')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'bigdata'
                 ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
             }`}
           >
             <Globe className="w-4 h-4" />
-            4. Big Data Lake Global (Habeas Data)
+            4. Base de Datos
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('mrr')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'mrr'
                 ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
             }`}
           >
             <DollarSign className="w-4 h-4" />
-            5. Facturación Master & MRR
+            5. Facturación
           </button>
 
           <button
             type="button"
             onClick={() => setActiveTab('trafico')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'trafico'
                 ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
             }`}
           >
             <Radio className="w-4 h-4 text-emerald-400 animate-pulse" />
-            6. Tráfico Web & Prospectos (Leads)
+            6. Tráfico & Prospectos
             {commercialLeads.filter((l) => l.status === 'new').length > 0 && (
               <span className="px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-bold text-[10px]">
                 {commercialLeads.filter((l) => l.status === 'new').length} nuevos
@@ -4099,14 +4083,14 @@ export default function MasterAdminPage() {
           <button
             type="button"
             onClick={() => setActiveTab('comunicaciones')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap ${
+            className={`px-3 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
               activeTab === 'comunicaciones'
                 ? 'bg-amber-500 text-slate-950 shadow-lg shadow-amber-500/20'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/50'
             }`}
           >
             <Mail className="w-4 h-4" />
-            7. Comunicaciones VIP & Mailer
+            7. Comunicación
             {emailDispatches.length > 0 && (
               <span className="px-1.5 py-0.5 rounded-full bg-amber-950/80 text-amber-300 text-[10px] font-mono border border-amber-500/30">
                 {emailDispatches.length} envíos
@@ -5231,7 +5215,7 @@ export default function MasterAdminPage() {
                           `🏢 Marca: ${currentBusiness.name}\n` +
                           `👤 Titular: ${currentBusiness.ownerName}\n` +
                           `📱 WhatsApp: ${currentBusiness.ownerPhone}\n` +
-                          `🌐 Enlace Portal: https://prestigia.app/portal\n` +
+                          `🌐 Enlace Portal: https://prestigia.tssapps.com/portal\n` +
                           `🔑 Usuario: ${currentBusiness.id}\n` +
                           `🔒 Clave: ${currentBusiness.password || 'admin'}`;
                         navigator.clipboard.writeText(creds);
@@ -5299,7 +5283,7 @@ export default function MasterAdminPage() {
                   const branchMapsUrl = branchPlaceId
                     ? `https://www.google.com/maps/place/?q=place_id:${branchPlaceId}`
                     : (branch.googleReviewUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.name + ' ' + branch.city)}`);
-                  const qrEvaluationUrl = `https://prestigia.app/evaluar/${branch.id}`;
+                  const qrEvaluationUrl = `https://prestigia.tssapps.com/evaluar/${branch.id}`;
 
                   return (
                     <div
@@ -5632,7 +5616,7 @@ export default function MasterAdminPage() {
                       `• Facturación Salvada de Fuga: ${formatMoneyCOP(historicalMetrics.preservedRevenueCOP)} / ${formatMoneyUSD(historicalMetrics.preservedRevenueUSD)} (${historicalMetrics.privateComplaintsIntercepted} mesas × ${formatMoneyCOP(historicalMetrics.baseline.averageTicketCOP)})\n\n` +
                       `🗣️ TESTIMONIO DEL RESPONSABLE (${historicalMetrics.baseline.founderName}):\n` +
                       `"${customTestimonialQuote || historicalMetrics.baseline.clientQuote}"\n\n` +
-                      `👉 Descubre cómo blindar tu reputación en: prestigia.app`;
+                      `👉 Descubre cómo blindar tu reputación en: prestigia.tssapps.com`;
                     handleCopy(text, 'whatsapp-summary');
                   }}
                   className="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer shadow-lg shadow-emerald-500/20 transition-all"
@@ -6554,7 +6538,7 @@ export default function MasterAdminPage() {
                         `Hola ${participant.customerName}, te saluda el equipo directivo de Prestigia.\n\n` +
                         `¡Muchas gracias por haber interactuado a través de nuestra plataforma en ${participant.businessName} (${participant.branchName})!\n\n` +
                         `Notamos tu participación y nos encantaría mostrarte cómo Prestigia impulsa a todo tipo de empresas, negocios, comercios y profesionales independientes a blindar su reputación en Google Maps, multiplicar sus reseñas de 5 estrellas y fidelizar a sus clientes y pacientes.\n\n` +
-                        `🚀 Conoce nuestra tecnología y solicita una demostración gratuita para tu empresa o actividad profesional aquí:\nhttps://prestigia.app\n\n` +
+                        `🚀 Conoce nuestra tecnología y solicita una demostración gratuita para tu empresa o actividad profesional aquí:\nhttps://prestigia.tssapps.com\n\n` +
                         `¿Cuentas con un negocio, consultorio, empresa o servicio profesional independiente? Con gusto te compartimos una auditoría de reputación digital sin costo.`
                       );
                       const waLink = cleanPhone ? `https://wa.me/${cleanPhone.replace('+', '')}?text=${waProspectingMsg}` : null;
@@ -6877,7 +6861,7 @@ export default function MasterAdminPage() {
                         `Hola ${selectedDataLakeRecord.customerName}, te saluda el equipo directivo de Prestigia.\n\n` +
                         `¡Muchas gracias por haber interactuado a través de nuestra plataforma en ${selectedDataLakeRecord.businessName} (${selectedDataLakeRecord.branchName})!\n\n` +
                         `Notamos tu participación y nos encantaría mostrarte cómo Prestigia impulsa a todo tipo de empresas, negocios, comercios y profesionales independientes a blindar su reputación en Google Maps, multiplicar sus reseñas de 5 estrellas y fidelizar a sus clientes y pacientes.\n\n` +
-                        `🚀 Conoce nuestra tecnología y solicita una demostración gratuita para tu empresa o actividad profesional aquí:\nhttps://prestigia.app\n\n` +
+                        `🚀 Conoce nuestra tecnología y solicita una demostración gratuita para tu empresa o actividad profesional aquí:\nhttps://prestigia.tssapps.com\n\n` +
                         `¿Cuentas con un negocio, consultorio, empresa o servicio profesional independiente? Con gusto te compartimos una auditoría de reputación digital sin costo.`
                       );
                       const waLink = cleanPhone ? `https://wa.me/${cleanPhone.replace('+', '')}?text=${waProspectingMsg}` : null;
@@ -8026,7 +8010,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                         cleanPhoneDigits = '57' + cleanPhoneDigits;
                       }
                       const waText = encodeURIComponent(
-                        `Hola ${lead.fullName}, te habla Brayan de la dirección de Prestigia. Recibí tu solicitud para ${lead.businessName}. Vi que te interesa "${lead.primaryGoal || 'escalar tus ventas y blindar reputación'}" y prefieres coordinar en horario ${lead.preferredTime || 'laboral'}. ¿Cuándo te viene bien una llamada de 10 min para revisar tus números?`
+                        `Hola ${lead.fullName}, te habla Luis Loaiza de la dirección de Prestigia. Recibí tu solicitud para ${lead.businessName}. Vi que te interesa "${lead.primaryGoal || 'escalar tus ventas y blindar reputación'}" y prefieres coordinar en horario ${lead.preferredTime || 'laboral'}. ¿Cuándo te viene bien una llamada de 10 min para revisar tus números?`
                       );
                       const waUrl = `https://wa.me/${cleanPhoneDigits}?text=${waText}`;
 
@@ -8638,7 +8622,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                           plan: currentBiz.plan || 'pro',
                           businessId: currentBiz.id,
                           password: currentBiz.password || 'admin',
-                          portalUrl: 'https://prestigia.app/portal',
+                          portalUrl: 'https://prestigia.tssapps.com/portal',
                         });
                       } else if (mailerTemplate === 'reactivation_winback') {
                         previewHtml = buildReactivationWinbackHtml({
@@ -8646,7 +8630,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                           ownerName: currentBiz.ownerName || 'Director de Marca',
                           discountPercent: mailerDiscountPercent,
                           offerDetails: mailerCustomBody || '30 días de Add-ons VIP (Live Wallboard & Sentiment 360) sin costo adicional.',
-                          portalUrl: 'https://prestigia.app/portal',
+                          portalUrl: 'https://prestigia.tssapps.com/portal',
                         });
                       } else if (mailerTemplate === 'monthly_report') {
                         previewHtml = buildMonthlyReportHtml({
@@ -8656,7 +8640,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                           ratingGain: 1.1,
                           reviewsCount: 142,
                           containedNegativeCount: 28,
-                          portalUrl: 'https://prestigia.app/portal',
+                          portalUrl: 'https://prestigia.tssapps.com/portal',
                         });
                       } else if (mailerTemplate === 'billing_renewal') {
                         previewHtml = buildBillingRenewalHtml({
@@ -8665,13 +8649,13 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                           plan: currentBiz.plan || 'pro',
                           amountCOP: currentBiz.plan === 'elite' ? 650000 : currentBiz.plan === 'empresarial' ? 1200000 : 380000,
                           dueDate: 'Fin de mes en curso',
-                          paymentUrl: 'https://prestigia.app/portal/facturacion',
+                          paymentUrl: 'https://prestigia.tssapps.com/portal/facturacion',
                         });
                       } else {
                         previewHtml = buildAnnouncementHtml({
                           title: mailerSubject || 'Comunicado Oficial de Prestigia',
                           message: mailerCustomBody || 'Estimado cliente, te compartimos una actualización importante sobre el servicio de Prestigia.',
-                          actionUrl: 'https://prestigia.app/portal',
+                          actionUrl: 'https://prestigia.tssapps.com/portal',
                           actionText: 'CONOCER MÁS EN MI PORTAL ↗',
                         });
                       }
@@ -9255,7 +9239,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                       className="w-full bg-[#141A26] border border-slate-700 text-amber-400 font-mono rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-400 text-xs"
                     />
                     <p className="text-[10px] text-slate-400 mt-1">
-                      Enlace público QR: <span className="font-mono text-slate-300">prestigia.app/r/{onboardForm.id || 'slug'}</span>
+                      Enlace público QR: <span className="font-mono text-slate-300">prestigia.tssapps.com/r/{onboardForm.id || 'slug'}</span>
                     </p>
                   </div>
                 </div>
@@ -9692,7 +9676,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                         ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 font-bold'
                         : 'bg-amber-500/10 text-amber-400 border-amber-500/30'
                     }`}>
-                      {isVaultUnlocked ? 'DESBLOQUEADA' : 'ZERO-TRUST BLOQUEADO'}
+                      {isVaultUnlocked ? 'DESBLOQUEADA' : 'BÓVEDA BLOQUEADA'}
                     </span>
                   </h3>
                   <p className="text-xs text-slate-400">
@@ -10137,7 +10121,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                           className="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors disabled:opacity-50"
                         >
                           <Radio className="w-3.5 h-3.5 text-amber-400" />
-                          <span>{testNotificationLoading ? 'Probando Despacho en Vivo...' : 'Probar Envío a mi Correo / Celular'}</span>
+                          <span>{testNotificationLoading ? 'Probando Despacho en Vivo...' : 'Probar Envío a mi Correo'}</span>
                         </button>
                         <span className="text-[10px] text-slate-400">
                           Prueba la entrega a {securityForm.newEmergencyEmail}
@@ -10761,7 +10745,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                         <div className="pt-1 border-t border-slate-800/60 flex items-center justify-between">
                           <p className="text-slate-300 text-xs truncate">
                             <span className="text-slate-400">Email: </span>
-                            <span className="font-medium text-white">{viewPlaceModalBusiness.ownerEmail || `${viewPlaceModalBusiness.id}@prestigia.app`}</span>
+                            <span className="font-medium text-white">{viewPlaceModalBusiness.ownerEmail || `${viewPlaceModalBusiness.id}@prestigia.tssapps.com`}</span>
                           </p>
                           <span className="text-emerald-400 text-[11px] font-bold flex items-center gap-1 shrink-0">
                             <CheckCircle2 className="w-3.5 h-3.5" />
@@ -10883,7 +10867,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                     required
                     value={ownerEditForm.password}
                     onChange={(e) => setOwnerEditForm({ ...ownerEditForm, password: e.target.value })}
-                    placeholder="Clave para prestigia.app/portal"
+                    placeholder="Clave para prestigia.tssapps.com/portal"
                     className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2.5 text-xs text-purple-300 font-mono placeholder-slate-500 outline-none transition"
                   />
                 </div>
