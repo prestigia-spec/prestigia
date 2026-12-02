@@ -424,6 +424,7 @@ function mapSupabaseBranch(br: any, fallbackCfg?: any): Branch {
 function mapSupabaseBusiness(bData: any, branchesData: any[]): Business {
   const brandingObj = bData.branding && typeof bData.branding === 'object' ? bData.branding : {};
   const branchConfigs = brandingObj.__branchConfigs && typeof brandingObj.__branchConfigs === 'object' ? brandingObj.__branchConfigs : {};
+  const billingCfg = brandingObj.__billingConfig && typeof brandingObj.__billingConfig === 'object' ? brandingObj.__billingConfig : {};
   return {
     id: bData.id,
     name: bData.name,
@@ -440,6 +441,12 @@ function mapSupabaseBusiness(bData: any, branchesData: any[]): Business {
     country: bData.country || 'Colombia',
     createdAt: bData.created_at || new Date().toISOString(),
     password: bData.password,
+    agreedMonthlyFeeCOP: billingCfg.agreedMonthlyFeeCOP !== undefined ? billingCfg.agreedMonthlyFeeCOP : undefined,
+    agreedMonthlyFeeUSD: billingCfg.agreedMonthlyFeeUSD !== undefined ? billingCfg.agreedMonthlyFeeUSD : undefined,
+    billingCycle: billingCfg.billingCycle || undefined,
+    billingDay: billingCfg.billingDay || undefined,
+    contractSignerName: billingCfg.contractSignerName || undefined,
+    contractSignerPhone: billingCfg.contractSignerPhone || undefined,
     branding: brandingObj,
     baseline: bData.baseline || {},
     masterAddOns: bData.master_add_ons || {},
@@ -628,6 +635,15 @@ export async function saveBusiness(business: Business): Promise<void> {
         ...existingCloudBranding,
         ...(business.branding || {}),
         __branchConfigs: branchConfigs,
+        __billingConfig: {
+          ...(existingCloudBranding.__billingConfig || {}),
+          ...(business.agreedMonthlyFeeCOP !== undefined ? { agreedMonthlyFeeCOP: business.agreedMonthlyFeeCOP } : {}),
+          ...(business.agreedMonthlyFeeUSD !== undefined ? { agreedMonthlyFeeUSD: business.agreedMonthlyFeeUSD } : {}),
+          ...(business.billingCycle !== undefined ? { billingCycle: business.billingCycle } : {}),
+          ...(business.billingDay !== undefined ? { billingDay: business.billingDay } : {}),
+          ...(business.contractSignerName !== undefined ? { contractSignerName: business.contractSignerName } : {}),
+          ...(business.contractSignerPhone !== undefined ? { contractSignerPhone: business.contractSignerPhone } : {}),
+        },
       };
 
       const { data: bizRows, error: bizErr } = await supabase
