@@ -8748,12 +8748,13 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                           portalUrl: 'https://prestigia.tssapps.com/portal',
                         });
                       } else if (mailerTemplate === 'billing_renewal') {
+                        const fin = getBusinessFinancials(currentBiz);
                         previewHtml = buildBillingRenewalHtml({
                           businessName: currentBiz.name,
                           ownerName: currentBiz.ownerName || 'Director de Marca',
                           plan: currentBiz.plan || 'pro',
-                          amountCOP: currentBiz.plan === 'elite' ? 650000 : currentBiz.plan === 'empresarial' ? 1200000 : 380000,
-                          dueDate: 'Fin de mes en curso',
+                          amountCOP: fin.totalCOP,
+                          dueDate: currentBiz.billingDay ? `Día ${currentBiz.billingDay} del mes` : 'Fin de mes en curso',
                           paymentUrl: 'https://prestigia.tssapps.com/portal/facturacion',
                         });
                       } else {
