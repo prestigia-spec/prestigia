@@ -8755,7 +8755,9 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                       return (
                         <div
                           className="w-full text-xs"
-                          dangerouslySetInnerHTML={{ __html: previewHtml }}
+                          dangerouslySetInnerHTML={{
+                            __html: previewHtml.replace(/<a\s+/g, '<a target="_blank" rel="noopener noreferrer" '),
+                          }}
                         />
                       );
                     })()}
