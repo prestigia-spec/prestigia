@@ -497,12 +497,18 @@ export function buildMonthlyReportHtml(params: {
               </td>
             </tr>
           </table>
+          <div style="background:linear-gradient(135deg,#13221D,#0E1726);border:1px solid rgba(16,185,129,0.35);border-radius:16px;padding:16px;margin-bottom:22px;">
+            <div style="font-size:11px;font-weight:800;color:#34D399;text-transform:uppercase;letter-spacing:0.06em;">💰 Impacto Financiero & Retención</div>
+            <div style="font-size:13px;color:#E2E8F0;margin-top:6px;line-height:1.5;">
+              Al contener <strong style="color:#FFFFFF;">${containedNegativeCount} inconformidades</strong> en privado antes de llegar a Google Maps, Prestigia protegió clientes recurrentes y evitó fuga de facturación estimada en <strong style="color:#34D399;">$${containedNegativeCount * 50} USD</strong>.
+            </div>
+          </div>
           <div style="text-align:center;margin:24px 0 16px 0;">
             <a href="${portalUrl}" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#07090E;font-weight:800;font-size:13px;text-decoration:none;border-radius:14px;">VER AUDITORÍA EN MI PORTAL ↗</a>
           </div>
         </td></tr>
         <tr><td align="center" style="padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748B;">
-          Prestigia © 2026 • Reporte Ejecutivo Automatizado
+          Luis Loaiza • Dirección General Prestigia © 2026
         </td></tr>
       </table>
     </td></tr>
