@@ -8153,12 +8153,31 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                               <td className="py-3.5 px-4 text-right whitespace-nowrap">
                                 <div className="inline-flex items-center gap-2">
                                   <button
-                                    onClick={() => handleOnboardFromLead(lead)}
-                                    className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-semibold text-[11px] flex items-center gap-1 cursor-pointer"
-                                    title="Crear marca directamente con estos datos"
+                                    type="button"
+                                    disabled={updatingLeadId === lead.id}
+                                    onClick={async () => {
+                                      setUpdatingLeadId(lead.id);
+                                      try {
+                                        const res = await fetch(`/api/leads?id=${encodeURIComponent(lead.id)}`, { method: 'DELETE' });
+                                        const data = await res.json();
+                                        if (data.success) {
+                                          setCommercialLeads((prev) => prev.filter((l) => l.id !== lead.id));
+                                          setNotification({ type: 'success', message: 'Prospecto eliminado.' });
+                                          setTimeout(() => setNotification(null), 2500);
+                                        } else {
+                                          showMasterNotice(data.error || 'Error al eliminar prospecto');
+                                        }
+                                      } catch {
+                                        showMasterNotice('Error de conexión al eliminar prospecto');
+                                      } finally {
+                                        setUpdatingLeadId(null);
+                                      }
+                                    }}
+                                    className="px-2.5 py-1.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 font-semibold text-[11px] flex items-center gap-1 cursor-pointer transition"
+                                    title="Eliminar este prospecto"
                                   >
-                                    <Rocket className="w-3 h-3 text-amber-400" />
-                                    <span>Crear Marca</span>
+                                    <Trash2 className="w-3 h-3 text-rose-400" />
+                                    <span>Eliminar</span>
                                   </button>
                                   <a
                                     href={waUrl}

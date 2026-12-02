@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { saveCommercialLead, getAllCommercialLeads, updateCommercialLeadStatus } from '@/lib/db';
+import { saveCommercialLead, getAllCommercialLeads, updateCommercialLeadStatus, deleteCommercialLead } from '@/lib/db';
 import { getClientIp, sanitizeInput } from '@/lib/security';
 
 export async function POST(request: NextRequest) {
@@ -85,5 +85,22 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ success: true, message: 'Estado del prospecto actualizado' });
   } catch (error) {
     return NextResponse.json({ error: 'Error actualizando estado del prospecto' }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const { searchParams } = new URL(request.url);
+    const id = searchParams.get('id');
+    if (!id) {
+      return NextResponse.json({ error: 'ID requerido' }, { status: 400 });
+    }
+    const ok = await deleteCommercialLead(id);
+    if (!ok) {
+      return NextResponse.json({ error: 'Prospecto no encontrado' }, { status: 404 });
+    }
+    return NextResponse.json({ success: true, message: 'Prospecto eliminado' });
+  } catch {
+    return NextResponse.json({ error: 'Error eliminando prospecto' }, { status: 500 });
   }
 }
