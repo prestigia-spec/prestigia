@@ -3088,7 +3088,7 @@ export default function MasterAdminPage() {
     if (c.includes('chile')) return { code: 'CLP', name: 'Pesos Chilenos', flag: '🇨🇱', rateToUSD: clpRate };
     if (c.includes('mexic') || c.includes('méxic')) return { code: 'MXN', name: 'Pesos Mexicanos', flag: '🇲🇽', rateToUSD: mxnRate };
     if (c.includes('españ') || c.includes('spain') || c.includes('euro')) return { code: 'EUR', name: 'Euros', flag: '🇪🇺', rateToUSD: eurRate };
-    if (c.includes('estados unidos') || c.includes('usa') || c.includes('eeuu') || c.includes('internacional')) return { code: 'USD', name: 'Dólares Americanos', flag: '🇺🇸', rateToUSD: 1 };
+    if (c.includes('estados unidos') || c.includes('usa') || c.includes('eeuu') || c.includes('internacional') || c.includes('venezuela') || c.includes('ecuador') || c.includes('panama') || c.includes('panamá')) return { code: 'USD', name: 'Dólares Americanos', flag: '🇺🇸', rateToUSD: 1 };
     return { code: 'COP', name: 'Pesos Colombianos', flag: '🇨🇴', rateToUSD: copRate };
   };
 
@@ -5808,7 +5808,7 @@ export default function MasterAdminPage() {
                   ) : (
                     <>
                       <strong className="text-amber-300 font-mono text-base font-extrabold block">
-                        {historicalMetrics.privateComplaintsIntercepted}x Mesas
+                        {historicalMetrics.privateComplaintsIntercepted}x Clientes
                       </strong>
                       <span className="text-[9px] text-slate-400 font-semibold block">
                         Cuentas recuperadas
@@ -5915,7 +5915,7 @@ export default function MasterAdminPage() {
                   </div>
                 </div>
                 <div className="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400">
-                  <span>{historicalMetrics.privateComplaintsIntercepted} mesas × {formatMoneyCOP(historicalMetrics.baseline.averageTicketCOP)}</span>
+                  <span>{historicalMetrics.privateComplaintsIntercepted} clientes × {formatMoneyCOP(historicalMetrics.baseline.averageTicketCOP)}</span>
                   <span className="text-slate-400 font-mono">{formatMoneyUSD(historicalMetrics.preservedRevenueUSD)}</span>
                 </div>
               </div>
@@ -6117,7 +6117,7 @@ export default function MasterAdminPage() {
                           {formatMoneyCOP(historicalMetrics.preservedRevenueCOP)}
                         </td>
                         <td className="py-3 px-4 text-emerald-300 font-semibold font-mono">
-                          Monto exacto: {historicalMetrics.privateComplaintsIntercepted} mesas × {formatMoneyCOP(historicalMetrics.baseline.averageTicketCOP)} ({formatMoneyUSD(historicalMetrics.preservedRevenueUSD)})
+                          Monto exacto: {historicalMetrics.privateComplaintsIntercepted} clientes × {formatMoneyCOP(historicalMetrics.baseline.averageTicketCOP)} ({formatMoneyUSD(historicalMetrics.preservedRevenueUSD)})
                         </td>
                       </tr>
 
@@ -6133,7 +6133,7 @@ export default function MasterAdminPage() {
                         <td className="py-3 px-4 font-mono font-bold text-amber-300 text-sm">
                           {historicalMetrics.roiMultiplier !== null
                             ? `${historicalMetrics.roiMultiplier}x Retorno Directo`
-                            : `${historicalMetrics.privateComplaintsIntercepted}x Mesas Salvadas`}
+                            : `${historicalMetrics.privateComplaintsIntercepted}x Clientes Salvados`}
                         </td>
                         <td className="py-3 px-4 text-amber-300 font-semibold font-mono">
                           {historicalMetrics.roiMultiplier !== null
@@ -7797,6 +7797,11 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                             });
                             const data = await res.json();
                             if (data.success) {
+                              if (data.business) {
+                                setBusinesses((prev) =>
+                                  prev.map((b) => (b.id === data.business.id ? { ...b, ...data.business } : b))
+                                );
+                              }
                               setNotification({
                                 type: 'success',
                                 message: `¡Tarifa contratada de '${mrrEditingBiz.name}' actualizada con éxito!`,
@@ -10767,6 +10772,12 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                                   <span className="text-slate-400">• Alertas WhatsApp:</span>
                                   <span className="font-mono text-amber-300 font-bold bg-[#141A26] px-1.5 py-0.5 rounded border border-slate-700">{branch.managerPhone}</span>
                                 </p>
+                                {(branch as any).googleConnectedEmail && (
+                                  <p className="text-[11px] font-semibold text-emerald-400 flex items-center gap-1.5 pt-0.5">
+                                    <span>✓ Google OAuth conectado:</span>
+                                    <span className="font-mono text-emerald-300">{(branch as any).googleConnectedEmail}</span>
+                                  </p>
+                                )}
                               </div>
 
                               <div className="flex items-center gap-2 shrink-0 w-full md:w-auto">
@@ -10791,9 +10802,9 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                       {/* Card 1: Datos de la Empresa & Fiscales */}
                       <div className="p-4 sm:p-5 rounded-2xl bg-[#141A26] border border-slate-800 space-y-2.5">
                         <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                          <p className="text-amber-400 text-xs uppercase font-extrabold tracking-wider flex items-center gap-1.5 min-w-0">
+                          <p className="text-amber-400 text-[11px] uppercase font-extrabold tracking-wide flex items-center gap-1.5">
                             <span>🏛️</span>
-                            <span className="truncate">Datos de la Empresa & Fiscales</span>
+                            <span>Datos de la Empresa</span>
                           </p>
                           <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap shrink-0">
                             Persona Jurídica
@@ -10805,7 +10816,11 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                         </div>
                         <div>
                           <p className="text-[10px] uppercase text-slate-400 font-bold">Razón Social Registrada</p>
-                          <p className="font-bold text-slate-200 text-xs sm:text-sm">{viewPlaceModalBusiness.legalName || viewPlaceModalBusiness.name}</p>
+                          <p className="font-bold text-slate-200 text-xs sm:text-sm">
+                            {(viewPlaceModalBusiness.legalName || '').trim().length > 2
+                              ? viewPlaceModalBusiness.legalName
+                              : viewPlaceModalBusiness.name}
+                          </p>
                         </div>
                         <div className="flex items-center justify-between gap-2 pt-1 border-t border-slate-800/60">
                           <div>
@@ -10824,9 +10839,9 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                       {/* Card 2: Representación Legal & Contrato */}
                       <div className="p-4 sm:p-5 rounded-2xl bg-[#141A26] border border-slate-800 space-y-2.5">
                         <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                          <p className="text-blue-400 text-xs uppercase font-extrabold tracking-wider flex items-center gap-1.5 min-w-0">
+                          <p className="text-blue-400 text-[11px] uppercase font-extrabold tracking-wide flex items-center gap-1.5">
                             <span>✍️</span>
-                            <span className="truncate">Representante Legal & Contrato</span>
+                            <span>Representante Legal</span>
                           </p>
                           <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30 whitespace-nowrap shrink-0">
                             Firmante Oficial
@@ -10850,8 +10865,8 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                             </p>
                           </div>
                         </div>
-                        <div className="pt-1 border-t border-slate-800/60 flex items-center justify-between">
-                          <p className="text-slate-300 text-xs truncate">
+                        <div className="pt-1 border-t border-slate-800/60 flex flex-wrap items-center justify-between gap-2">
+                          <p className="text-slate-300 text-xs break-all">
                             <span className="text-slate-400">Email: </span>
                             <span className="font-medium text-white">{viewPlaceModalBusiness.ownerEmail || `${viewPlaceModalBusiness.id}@prestigia.tssapps.com`}</span>
                           </p>
