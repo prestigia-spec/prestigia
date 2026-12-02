@@ -3124,33 +3124,31 @@ export default function MasterAdminPage() {
     const curr = getBusinessCurrency(biz.country);
     const liveCopRate = exchangeRates?.rates?.COP || 3148;
     
-    // Custom negotiated fee has top priority
+    // Custom negotiated fee has top priority (USD single source of truth)
     const branchesFeeCOP = (biz.branches || []).reduce((acc: number, b: any) => acc + (b.agreedMonthlyFeeCOP || 0), 0);
     const branchesFeeUSD = (biz.branches || []).reduce((acc: number, b: any) => acc + (b.agreedMonthlyFeeUSD || 0), 0);
-    const agreedCOP = (biz.agreedMonthlyFeeCOP && biz.agreedMonthlyFeeCOP > 0) ? biz.agreedMonthlyFeeCOP : branchesFeeCOP;
-    const agreedUSD = (biz.agreedMonthlyFeeUSD && biz.agreedMonthlyFeeUSD > 0) ? biz.agreedMonthlyFeeUSD : branchesFeeUSD;
-    const isCustomAgreed = agreedCOP > 0 || agreedUSD > 0;
+    const rawAgreedCOP = (biz.agreedMonthlyFeeCOP !== undefined && biz.agreedMonthlyFeeCOP !== 0) ? biz.agreedMonthlyFeeCOP : branchesFeeCOP;
+    let agreedUSD = (biz.agreedMonthlyFeeUSD && biz.agreedMonthlyFeeUSD > 0) ? biz.agreedMonthlyFeeUSD : branchesFeeUSD;
+    // Sanitize legacy swapped COP-in-USD values (> $25,000 USD)
+    if (agreedUSD > 25000 && liveCopRate > 0) {
+      agreedUSD = Math.round(agreedUSD / liveCopRate);
+    }
+    const isCourtesyZero = rawAgreedCOP === -1;
+    const agreedCOP = isCourtesyZero ? 0 : rawAgreedCOP;
+    const isCustomAgreed = isCourtesyZero || agreedCOP > 0 || agreedUSD > 0;
 
     let baseUSD = 0;
     let baseCOP = 0;
     let baseLocal = 0;
 
-    if (isCustomAgreed) {
-      if (curr.code === 'USD') {
-        baseUSD = agreedUSD > 0 ? agreedUSD : (liveCopRate > 0 ? Math.round(agreedCOP / liveCopRate) : agreedCOP);
-        baseCOP = Math.round(baseUSD * liveCopRate);
-        baseLocal = baseUSD;
-      } else if (curr.code === 'COP') {
-        // Para marcas en Colombia, el monto en pesos COP se convierte a USD con la TRM en vivo
-        baseCOP = agreedCOP > 0 ? agreedCOP : Math.round(agreedUSD * curr.rateToUSD);
-        baseUSD = curr.rateToUSD > 0 ? Math.round(baseCOP / curr.rateToUSD) : Math.round(baseCOP / liveCopRate);
-        baseLocal = baseCOP;
-      } else {
-        // Otras monedas (CLP, MXN, EUR, etc.)
-        baseLocal = agreedCOP > 0 ? agreedCOP : (curr.rateToUSD > 0 ? Math.round(agreedUSD * curr.rateToUSD) : 0);
-        baseUSD = curr.rateToUSD > 0 ? Math.round(baseLocal / curr.rateToUSD) : (agreedUSD || 0);
-        baseCOP = Math.round(baseUSD * liveCopRate);
-      }
+    if (isCourtesyZero) {
+      baseUSD = 0;
+      baseCOP = 0;
+      baseLocal = 0;
+    } else if (isCustomAgreed) {
+      baseUSD = agreedUSD > 0 ? agreedUSD : (liveCopRate > 0 ? Math.round(agreedCOP / liveCopRate) : 0);
+      baseCOP = Math.round(baseUSD * liveCopRate);
+      baseLocal = curr.code === 'USD' ? baseUSD : curr.code === 'COP' ? baseCOP : Math.round(baseUSD * curr.rateToUSD);
     } else {
       const std = PRESTIGIA_PLAN_PRICING[biz.plan] || PRESTIGIA_PLAN_PRICING.pro;
       baseCOP = std.cop;
@@ -7658,92 +7656,64 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
 
                     <div className="space-y-3.5 text-xs">
                       <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-200 text-[11px] leading-relaxed">
-                        💡 <strong>Flexibilidad Total:</strong> Puedes fijar la tarifa en <strong>Dólares Americanos (USD)</strong> para clientes internacionales, o en la <strong>Moneda Local</strong> del país del cliente. El sistema sincronizará la conversión automáticamente.
+                        💡 <strong>Tarifa Única en Dólares (USD):</strong> Fija el valor mensual en USD (o <strong>0</strong> para Cortesía). El sistema calcula automáticamente el equivalente en moneda local con la TRM en vivo para tus cobros.
                       </div>
 
-                      {/* Banner TRM en vivo para este país */}
-                      {(() => {
-                        const targetCurr = getBusinessCurrency(mrrEditingBiz.country);
-                        return (
-                          <div className="p-2.5 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-between text-[11px]">
-                            <span className="text-slate-300 flex items-center gap-1.5">
-                              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                              TRM Oficial Hoy: <strong className="text-white">1 USD = ${targetCurr.rateToUSD.toLocaleString()} ${targetCurr.code}</strong>
-                            </span>
+                      {/* Tarifa única en USD */}
+                      <div>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="text-slate-300 font-semibold">
+                            Tarifa Mensual Pactada (USD)
+                          </label>
+                          <div className="flex items-center gap-1.5">
                             <button
                               type="button"
-                              onClick={() => setMrrCustomRateOverride(!mrrCustomRateOverride)}
-                              className="text-[10px] text-amber-300 hover:underline font-semibold"
+                              onClick={() => {
+                                setMrrFeeInputUSD('0');
+                                setMrrFeeInputLocal('0');
+                              }}
+                              className="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-amber-300 text-[10px] font-bold border border-slate-700 cursor-pointer"
                             >
-                              {mrrCustomRateOverride ? '⚡ Usar TRM Automática' : '✍️ Editar Independiente'}
+                              Cortesía ($0)
                             </button>
                           </div>
-                        );
-                      })()}
-
-                      {/* Tarifa en USD */}
-                      <div>
-                        <label className="text-slate-300 font-semibold block mb-1">
-                          Tarifa Mensual en USD ($ Dólares Americanos)
-                        </label>
+                        </div>
                         <div className="relative">
                           <span className="absolute left-3 top-1/2 -translate-y-1/2 text-emerald-400 font-bold font-mono">
                             $
                           </span>
                           <input
                             type="number"
+                            min={0}
                             value={mrrFeeInputUSD}
                             onChange={(e) => {
                               const val = e.target.value;
                               setMrrFeeInputUSD(val);
-                              if (val && !mrrCustomRateOverride) {
-                                const num = Number(val);
-                                const rate = getBusinessCurrency(mrrEditingBiz.country).rateToUSD;
-                                setMrrFeeInputLocal(String(Math.round(num * rate)));
-                              }
+                              const num = Number(val) || 0;
+                              const rate = getBusinessCurrency(mrrEditingBiz.country).rateToUSD;
+                              setMrrFeeInputLocal(String(Math.round(num * rate)));
                             }}
-                            placeholder="Ej: 360"
-                            className="w-full bg-[#141A26] border border-slate-700 rounded-xl pl-8 pr-14 py-2 font-mono text-white text-xs outline-none focus:border-amber-400"
+                            placeholder="Ej: 290 (o 0 para cortesía)"
+                            className="w-full bg-[#141A26] border border-slate-700 rounded-xl pl-8 pr-16 py-2.5 font-mono text-white text-sm font-bold outline-none focus:border-amber-400"
                           />
                           <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] font-mono">
                             USD / mes
                           </span>
                         </div>
-                      </div>
-
-                      {/* Tarifa en Moneda Local */}
-                      <div>
-                        <label className="text-slate-300 font-semibold block mb-1">
-                          Tarifa en Moneda Local ({getBusinessCurrency(mrrEditingBiz.country).code})
-                        </label>
-                        <div className="relative">
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 font-bold font-mono">
-                            $
-                          </span>
-                          <input
-                            type="number"
-                            value={mrrFeeInputLocal}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              setMrrFeeInputLocal(val);
-                              if (val && !mrrCustomRateOverride) {
-                                const num = Number(val);
-                                const rate = getBusinessCurrency(mrrEditingBiz.country).rateToUSD;
-                                setMrrFeeInputUSD(String(Math.round(num / rate)));
-                              }
-                            }}
-                            placeholder="Ej: 900000"
-                            className="w-full bg-[#141A26] border border-slate-700 rounded-xl pl-8 pr-14 py-2 font-mono text-white text-xs outline-none focus:border-amber-400"
-                          />
-                          <span className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] font-mono">
-                            {getBusinessCurrency(mrrEditingBiz.country).code} / mes
-                          </span>
-                        </div>
-                        {mrrCustomRateOverride && (
-                          <p className="text-[10px] text-amber-400 mt-1">
-                            Modo Independiente activo: Puedes fijar ambos valores libremente sin conversión automática.
-                          </p>
-                        )}
+                        {(() => {
+                          const targetCurr = getBusinessCurrency(mrrEditingBiz.country);
+                          const copRate = exchangeRates?.rates?.COP || 3148;
+                          const usdNum = Number(mrrFeeInputUSD) || 0;
+                          const equivCOP = Math.round(usdNum * copRate);
+                          return (
+                            <p className="text-[11px] text-slate-400 mt-1.5 font-mono">
+                              Equivalente hoy: <strong className="text-emerald-400">${equivCOP.toLocaleString('es-CO')} COP</strong>
+                              {targetCurr.code !== 'USD' && targetCurr.code !== 'COP' && (
+                                <> • <strong className="text-slate-200">{Math.round(usdNum * targetCurr.rateToUSD).toLocaleString()} {targetCurr.code}</strong></>
+                              )}
+                            </p>
+                          );
+                        })()}
                       </div>
 
                       {/* Fila: Ciclo Comercial & Día de Corte */}
@@ -7799,10 +7769,9 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                         onClick={async () => {
                           setMrrSavingFee(true);
                           try {
-                            const bizCurr = getBusinessCurrency(mrrEditingBiz.country);
-                            const usdVal = Number(mrrFeeInputUSD) || 0;
+                            const usdVal = Math.max(0, Number(mrrFeeInputUSD) || 0);
                             const copRate = exchangeRates?.rates?.COP || 3148;
-                            const copVal = bizCurr.code === 'COP' ? (Number(mrrFeeInputLocal) || 0) : Math.round(usdVal * copRate);
+                            const copVal = usdVal === 0 ? -1 : Math.round(usdVal * copRate);
                             const res = await fetch('/api/master', {
                               method: 'POST',
                               headers: { 'Content-Type': 'application/json' },
