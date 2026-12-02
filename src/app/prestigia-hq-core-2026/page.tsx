@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
+import { exportToStyledExcel } from '@/lib/excel-export';
 import {
   ShieldCheck,
   ShieldAlert,
@@ -1315,38 +1316,38 @@ export default function MasterAdminPage() {
     }
   };
 
-  // Export Commercial Leads to CSV
+  // Export Commercial Leads to Excel (.xlsx)
   const handleExportLeadsCSV = () => {
     if (!commercialLeads || commercialLeads.length === 0) return;
-    const headers = ['ID', 'Fecha', 'Negocio', 'Contacto', 'WhatsApp', 'Email', 'Ciudad', 'Pais', 'Categoria', 'Sedes', 'Horario_Llamada', 'Meta_Principal', 'Estado', 'IP', 'Dispositivo', 'Notas'];
-    const rows = commercialLeads.map((l) => [
-      l.id,
-      new Date(l.createdAt).toISOString(),
-      '"' + (l.businessName || '').replace(/"/g, '""') + '"',
-      '"' + (l.fullName || '').replace(/"/g, '""') + '"',
-      '"' + (l.phone || '').replace(/"/g, '""') + '"',
-      '"' + (l.email || '').replace(/"/g, '""') + '"',
-      '"' + (l.city || '').replace(/"/g, '""') + '"',
-      '"' + (l.country || '').replace(/"/g, '""') + '"',
-      '"' + (l.category || '').replace(/"/g, '""') + '"',
-      l.branchCount || 1,
-      '"' + (l.preferredTime || '').replace(/"/g, '""') + '"',
-      '"' + (l.primaryGoal || '').replace(/"/g, '""') + '"',
-      l.status,
-      l.ip || '',
-      '"' + (l.device || '').replace(/"/g, '""') + '"',
-      '"' + (l.notes || '').replace(/"/g, '""') + '"',
-    ]);
-    const csvContent = '\uFEFF' + [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `prestigia_leads_${new Date().toISOString().slice(0, 10)}.csv`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
+    exportToStyledExcel({
+      fileName: `Prestigia_Prospectos_${new Date().toISOString().slice(0, 10)}.xlsx`,
+      sheetName: 'Prospectos',
+      title: 'PRESTIGIA — REPORTE DE PROSPECTOS COMERCIALES',
+      columns: [
+        { header: 'Fecha', key: 'fecha' },
+        { header: 'Negocio / Tipo', key: 'negocio' },
+        { header: 'Contacto', key: 'contacto' },
+        { header: 'WhatsApp', key: 'whatsapp' },
+        { header: 'Email', key: 'email' },
+        { header: 'Ciudad', key: 'ciudad' },
+        { header: 'País', key: 'pais' },
+        { header: 'Categoría', key: 'categoria' },
+        { header: 'Estado', key: 'estado' },
+        { header: 'Dispositivo', key: 'dispositivo' },
+      ],
+      rows: commercialLeads.map((l) => ({
+        fecha: new Date(l.createdAt).toLocaleString('es-CO'),
+        negocio: l.businessName || '',
+        contacto: l.fullName || '',
+        whatsapp: l.phone || '',
+        email: l.email || '',
+        ciudad: l.city || '',
+        pais: l.country || '',
+        categoria: l.category || '',
+        estado: l.status || '',
+        dispositivo: l.device || '',
+      })),
+    });
   };
 
   // Pre-fill Onboard Modal from Commercial Lead
@@ -6250,14 +6251,14 @@ export default function MasterAdminPage() {
                     Base de Datos Global de Clientes Finales (Habeas Data)
                   </div>
                   <h2 className="text-xl font-bold text-white mt-1">
-                    Big Data Lake Prestigia: <span className="text-purple-300">{unifiedDataLakeRecords.length} Contactos Reales Clasificados</span>
+                    Base de Datos Global Prestigia: <span className="text-purple-300">{unifiedDataLakeRecords.length} Contactos Reales Clasificados</span>
                   </h2>
                   <p className="text-xs text-slate-400 mt-0.5">
                     Consolidado de clientes, pacientes y usuarios de todo tipo de empresas, comercios y profesionales independientes con teléfono, nombre y autorización de Habeas Data.
                   </p>
                   <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-purple-900/30 border border-purple-500/30 text-[11px] text-purple-200">
                     <Shield className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                    <span><strong className="text-white">Blindaje Soberano de Datos:</strong> Aunque una marca o sede sea dada de baja o eliminada del sistema, los registros de usuarios finales <strong>JAMÁS se borran</strong>; permanecen de por vida en este Big Data Lake como el activo más importante de Prestigia.</span>
+                    <span><strong className="text-white">Blindaje Soberano de Datos:</strong> Aunque una marca o sede sea dada de baja o eliminada del sistema, los registros de usuarios finales <strong>JAMÁS se borran</strong>; permanecen de por vida en esta Base de Datos como el activo más importante de Prestigia.</span>
                   </div>
                 </div>
 
@@ -6265,22 +6266,46 @@ export default function MasterAdminPage() {
                   <button
                     type="button"
                     onClick={() => {
-                      const csvHeader = 'Nombre_Cliente,Telefono_WhatsApp,Pais,Ciudad,Localidad_Zona,Negocio_Registrado,Sede,Nicho_Industria,Calificacion,Segmento,Origen_Registro,Consentimiento_HabeasData,Fecha\n';
-                      const csvRows = filteredDataLake.map((p) => {
-                        const segment = p.rating >= 4 ? 'Promotor (4-5 Estrellas)' : 'Detractor Interceptado (1-3 Estrellas)';
-                        return `"${p.customerName}","${p.customerPhone}","${p.country}","${p.city}","${p.locality}","${p.businessName}","${p.branchName}","${p.nicheCategory}","${p.rating}★","${segment}","${p.source}","Autorizado 100% Habeas Data (${p.country} - ${p.city})","${p.registeredAt}"`;
-                      }).join('\n');
-                      const blob = new Blob([csvHeader + csvRows], { type: 'text/csv;charset=utf-8;' });
-                      const url = URL.createObjectURL(blob);
-                      const a = document.createElement('a');
-                      a.href = url;
-                      a.download = `Prestigia_BigDataLake_${dataFilterCountry}_${dataFilterCity}_${Date.now()}.csv`;
-                      a.click();
+                      exportToStyledExcel({
+                        fileName: `Prestigia_Base_Datos_${dataFilterCountry}_${dataFilterCity}_${new Date().toISOString().slice(0, 10)}.xlsx`,
+                        sheetName: 'Base de Datos',
+                        title: 'PRESTIGIA — BASE DE DATOS GLOBAL (HABEAS DATA)',
+                        columns: [
+                          { header: 'Nombre Cliente', key: 'nombre' },
+                          { header: 'Teléfono WhatsApp', key: 'telefono' },
+                          { header: 'País', key: 'pais' },
+                          { header: 'Ciudad', key: 'ciudad' },
+                          { header: 'Localidad / Zona', key: 'localidad' },
+                          { header: 'Negocio Registrado', key: 'negocio' },
+                          { header: 'Sede', key: 'sede' },
+                          { header: 'Nicho / Industria', key: 'nicho' },
+                          { header: 'Calificación', key: 'calificacion' },
+                          { header: 'Segmento', key: 'segmento' },
+                          { header: 'Origen Registro', key: 'origen' },
+                          { header: 'Consentimiento', key: 'consentimiento' },
+                          { header: 'Fecha', key: 'fecha' },
+                        ],
+                        rows: filteredDataLake.map((p) => ({
+                          nombre: p.customerName,
+                          telefono: p.customerPhone,
+                          pais: p.country,
+                          ciudad: p.city,
+                          localidad: p.locality,
+                          negocio: p.businessName,
+                          sede: p.branchName,
+                          nicho: p.nicheCategory,
+                          calificacion: `${p.rating} estrellas`,
+                          segmento: p.rating >= 4 ? 'Promotor (4-5 Estrellas)' : 'Detractor Interceptado (1-3 Estrellas)',
+                          origen: p.source,
+                          consentimiento: `Autorizado 100% Habeas Data (${p.country} - ${p.city})`,
+                          fecha: p.registeredAt ? new Date(p.registeredAt).toLocaleString('es-CO') : '',
+                        })),
+                      });
                     }}
                     className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center gap-2 cursor-pointer shadow-lg shadow-purple-600/20 transition-all"
                   >
                     <Download className="w-4 h-4" />
-                    Exportar a Excel / CSV ({filteredDataLake.length})
+                    Exportar Excel (.xlsx) ({filteredDataLake.length})
                   </button>
                 </div>
               </div>
@@ -6944,24 +6969,53 @@ export default function MasterAdminPage() {
             return true;
           });
 
-          // CSV Export Handler
+          // Excel Export Handler
           const handleExportMrrCsv = () => {
-            const header = 'Marca,Titular,Telefono_WhatsApp,Pais,Moneda_Local,Plan_Contratado,Sedes_Activas,Dia_Corte_Mensual,Ciclo_Cobro,Tipo_Tarifa,Total_Mensual_USD,Total_Mensual_Local,Total_Equivalente_COP,ARR_Proyectado_Anual_USD,Estado_Cuenta\n';
-            const rows = displayedBusinesses.map((b) => {
-              const fin = getBusinessFinancials(b);
-              const statusStr = (b.status === 'suspended' || (b as any).isArchived) ? 'Suspendido' : 'Al Dia';
-              const tariffStr = fin.isCustomAgreed ? 'Pactada Comercial' : 'Plan Estandar';
-              const phoneStr = b.ownerPhone || b.contractSignerPhone || (b.branches?.[0]?.managerPhone) || '';
-              const cutDay = b.billingDay || 5;
-              const cycleStr = b.billingCycle || 'monthly';
-              return `"${b.name}","${b.ownerName || ''}","${phoneStr}","${b.country || 'Colombia'}","${fin.currency.code}","${b.plan}","${b.branches?.length || 1}","${cutDay}","${cycleStr}","${tariffStr}","${fin.totalUSD}","${fin.totalLocal}","${fin.totalCOP}","${fin.arrUSD}","${statusStr}"`;
-            }).join('\n');
-            const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `Prestigia_MRR_Facturacion_${Date.now()}.csv`;
-            a.click();
+            exportToStyledExcel({
+              fileName: `Prestigia_Facturacion_${new Date().toISOString().slice(0, 10)}.xlsx`,
+              sheetName: 'Facturación',
+              title: 'PRESTIGIA — REPORTE DE FACTURACIÓN E INGRESOS',
+              columns: [
+                { header: 'Marca', key: 'marca' },
+                { header: 'Titular', key: 'titular' },
+                { header: 'Teléfono WhatsApp', key: 'telefono' },
+                { header: 'País', key: 'pais' },
+                { header: 'Moneda', key: 'moneda' },
+                { header: 'Plan', key: 'plan' },
+                { header: 'Sedes', key: 'sedes' },
+                { header: 'Día Corte', key: 'corte' },
+                { header: 'Ciclo', key: 'ciclo' },
+                { header: 'Tipo Tarifa', key: 'tarifa' },
+                { header: 'Mensual USD', key: 'mensualUsd' },
+                { header: 'Mensual Local', key: 'mensualLocal' },
+                { header: 'Equivalente COP', key: 'cop' },
+                { header: 'Anual USD', key: 'anualUsd' },
+                { header: 'Estado', key: 'estado' },
+              ],
+              rows: displayedBusinesses.map((b) => {
+                const fin = getBusinessFinancials(b);
+                const statusStr = (b.status === 'suspended' || (b as any).isArchived) ? 'Suspendido' : 'Al Día';
+                const tariffStr = fin.isCustomAgreed ? 'Tarifa Pactada' : 'Plan Estándar';
+                const phoneStr = b.ownerPhone || b.contractSignerPhone || (b.branches?.[0]?.managerPhone) || '';
+                return {
+                  marca: b.name,
+                  titular: b.ownerName || '',
+                  telefono: phoneStr,
+                  pais: b.country || 'Colombia',
+                  moneda: fin.currency.code,
+                  plan: b.plan,
+                  sedes: b.branches?.length || 1,
+                  corte: b.billingDay || 5,
+                  ciclo: b.billingCycle === 'annual' ? 'Anual' : 'Mensual',
+                  tarifa: tariffStr,
+                  mensualUsd: fin.totalUSD,
+                  mensualLocal: fin.totalLocal,
+                  cop: fin.totalCOP,
+                  anualUsd: fin.arrUSD,
+                  estado: statusStr,
+                };
+              }),
+            });
           };
 
           // WhatsApp Invoice / Payment Reminder Handler
