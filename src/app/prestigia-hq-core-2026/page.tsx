@@ -8142,12 +8142,16 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                               </div>
                               <div className="flex items-center gap-1.5">
                                 <Store className="w-3.5 h-3.5 text-slate-500" />
-                                <span>{lead.branchCount} sede(s)</span>
+                                <span>
+                                  {Number(lead.branchCount) > 100
+                                    ? `$${Number(lead.branchCount).toLocaleString('es-CO')} (Orden de Pago)`
+                                    : `${lead.branchCount} sede(s)`}
+                                </span>
                               </div>
                               <div className="flex items-center gap-1.5">
                                 <Phone className="w-3.5 h-3.5 text-slate-500" />
                                 <span className="font-mono text-slate-300">
-                                  {privacyMode ? '••••••••••' : lead.phone}
+                                  {lead.phone}
                                 </span>
                               </div>
                               <div className="flex items-center gap-1.5">
@@ -8156,11 +8160,32 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                               </div>
                             </div>
 
-                            {lead.notes && (
-                              <p className="text-xs text-slate-400 italic mt-2.5 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
-                                &ldquo;{lead.notes}&rdquo;
-                              </p>
-                            )}
+                            {lead.notes && (() => {
+                              const trimmed = lead.notes.trim();
+                              if (trimmed.startsWith('{')) {
+                                try {
+                                  const parsed = JSON.parse(trimmed);
+                                  const parts: string[] = [];
+                                  if (parsed.planName) parts.push(`Plan: ${parsed.planName}`);
+                                  if (parsed.amount) parts.push(`Monto: $${Number(parsed.amount).toLocaleString('es-CO')} ${parsed.currency || ''}`.trim());
+                                  if (parsed.status) parts.push(`Estado: ${parsed.status === 'pending' ? 'Pendiente' : parsed.status}`);
+                                  if (parsed.source === 'masterclass_registration') parts.push('Registro Masterclass');
+                                  if (parsed.referredBy) parts.push(`Referido por: ${parsed.referredBy}`);
+                                  if (parts.length > 0) {
+                                    return (
+                                      <p className="text-xs text-slate-300 mt-2.5 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                        {parts.join(' • ')}
+                                      </p>
+                                    );
+                                  }
+                                } catch {}
+                              }
+                              return (
+                                <p className="text-xs text-slate-400 italic mt-2.5 bg-slate-900/60 p-2.5 rounded-lg border border-slate-800">
+                                  &ldquo;{lead.notes}&rdquo;
+                                </p>
+                              );
+                            })()}
                           </div>
 
                           {/* Quick WhatsApp Action Button */}
