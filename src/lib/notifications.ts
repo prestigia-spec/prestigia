@@ -47,7 +47,7 @@ export async function sendTransactionalEmail(
   const fromEmail =
     rawFrom && !rawFrom.includes('onboarding@resend.dev') && !rawFrom.includes('prestigia.app')
       ? rawFrom
-      : 'Prestigia <notificaciones@tssapps.com>';
+      : 'Prestigia <notificaciones-prestigia@tssapps.com>';
 
   // 1. Try Resend API (First priority)
   if (resendKey && resendKey.startsWith('re_')) {
