@@ -884,8 +884,13 @@ export default function MasterAdminPage() {
   const [directoryViewMode, setDirectoryViewMode] = useState<'list' | 'cards'>('list');
   const [copiedText, setCopiedText] = useState<string | null>(null);
   const [notification, setNotification] = useState<{ type: 'success' | 'error'; message: string } | null>(null);
-  const [masterNotice, setMasterNotice] = useState<string | null>(null);
-  const showMasterNotice = (msg: string) => setMasterNotice(msg);
+  const [masterNotice, setMasterNotice] = useState<{
+    message: string;
+    waUrl?: string;
+    copyText?: string;
+  } | null>(null);
+  const showMasterNotice = (msg: string, opts?: { waUrl?: string; copyText?: string }) =>
+    setMasterNotice({ message: msg, waUrl: opts?.waUrl, copyText: opts?.copyText });
 
   // Corporate VIP Communications & Mailer State (Tab 8)
   const [emailDispatches, setEmailDispatches] = useState<EmailDispatchRecord[]>([]);
@@ -5472,7 +5477,16 @@ export default function MasterAdminPage() {
                             onClick={() => {
                               const authUrl = `${window.location.origin}/api/auth/google/login?businessId=${encodeURIComponent(currentBusiness.id)}&branchId=${encodeURIComponent(branch.id)}&returnUrl=/portal`;
                               navigator.clipboard.writeText(authUrl);
-                              showMasterNotice(`🔗 Enlace de autorización Google copiado para enviar por WhatsApp al dueño de ${branch.name}:\n\n${authUrl}`);
+                              const rawPhone = (currentBusiness.ownerPhone || branch.managerPhone || '').replace(/[^0-9]/g, '');
+                              const phone = rawPhone.length === 10 && rawPhone.startsWith('3') ? `57${rawPhone}` : rawPhone;
+                              const waMsg = encodeURIComponent(
+                                `Hola ${currentBusiness.ownerName || 'estimado(a) cliente'}, te habla Luis Loaiza de Prestigia.\n\nPor favor abre este enlace desde tu celular para autorizar y conectar la ficha de Google Maps de *${branch.name}*:\n\n${authUrl}`
+                              );
+                              const waUrl = phone ? `https://api.whatsapp.com/send?phone=${phone}&text=${waMsg}` : `https://api.whatsapp.com/send?text=${waMsg}`;
+                              showMasterNotice(
+                                `Enlace de autorización Google listo y copiado para ${branch.name}:\n\n${authUrl}`,
+                                { waUrl, copyText: authUrl }
+                              );
                             }}
                             className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
                             title="Copiar enlace OAuth para que el dueño autorice desde su celular"
@@ -12288,9 +12302,30 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
               </div>
             </div>
             <p className="text-xs sm:text-sm text-slate-200 whitespace-pre-line break-all leading-relaxed">
-              {masterNotice}
+              {masterNotice.message}
             </p>
-            <div className="flex justify-end pt-2">
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-2">
+              {masterNotice.copyText && (
+                <button
+                  type="button"
+                  onClick={() => navigator.clipboard.writeText(masterNotice.copyText || '')}
+                  className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs cursor-pointer transition flex items-center gap-1.5"
+                >
+                  <Copy className="w-3.5 h-3.5" />
+                  <span>Copiar Link</span>
+                </button>
+              )}
+              {masterNotice.waUrl && (
+                <a
+                  href={masterNotice.waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs cursor-pointer transition flex items-center gap-1.5"
+                >
+                  <MessageCircle className="w-3.5 h-3.5" />
+                  <span>Enviar al WhatsApp del Dueño</span>
+                </a>
+              )}
               <button
                 type="button"
                 onClick={() => setMasterNotice(null)}
