@@ -2091,6 +2091,20 @@ export async function deleteCommercialLeadsByFriend(friendCode: string): Promise
 }
 
 export async function getAllEmailDispatches(): Promise<EmailDispatchRecord[]> {
+  try {
+    const supabase = getSupabase();
+    if (supabase) {
+      const { data } = await supabase
+        .from('master_security_settings')
+        .select('resend_api_key')
+        .eq('id', 'email_dispatches')
+        .maybeSingle();
+      if (data?.resend_api_key) {
+        const parsed = JSON.parse(data.resend_api_key);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    }
+  } catch {}
   const db = ensureDbFile();
   return db.emailDispatches || [];
 }
@@ -2098,17 +2112,24 @@ export async function getAllEmailDispatches(): Promise<EmailDispatchRecord[]> {
 export async function saveEmailDispatch(
   record: Omit<EmailDispatchRecord, 'id' | 'sentAt'>
 ): Promise<EmailDispatchRecord> {
-  const db = ensureDbFile();
-  if (!db.emailDispatches) db.emailDispatches = [];
+  const existing = await getAllEmailDispatches();
   const newRecord: EmailDispatchRecord = {
     ...record,
     id: `disp-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
     sentAt: new Date().toISOString(),
   };
-  db.emailDispatches.unshift(newRecord);
-  if (db.emailDispatches.length > 200) {
-    db.emailDispatches = db.emailDispatches.slice(0, 200);
-  }
+  const updated = [newRecord, ...existing].slice(0, 200);
+  try {
+    const supabase = getSupabase();
+    if (supabase) {
+      await supabase.from('master_security_settings').upsert({
+        id: 'email_dispatches',
+        resend_api_key: JSON.stringify(updated),
+      });
+    }
+  } catch {}
+  const db = ensureDbFile();
+  db.emailDispatches = updated;
   writeDbFile(db);
   return newRecord;
 }
