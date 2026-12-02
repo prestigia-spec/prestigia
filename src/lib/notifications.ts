@@ -418,59 +418,91 @@ export function buildMonthlyReportHtml(params: {
   businessName: string;
   ownerName: string;
   period?: string;
+  initialRating?: number;
   currentRating?: number;
   ratingGain?: number;
+  initialReviews?: number;
   reviewsCount?: number;
+  gainedReviews?: number;
   containedNegativeCount?: number;
+  contactsCount?: number;
   portalUrl?: string;
 }): string {
-  const { businessName, ownerName, period = 'Mes en Curso', currentRating = 4.8, ratingGain = 1.1, reviewsCount = 142, containedNegativeCount = 28, portalUrl = 'https://prestigia.app/portal' } = params;
+  const {
+    businessName,
+    ownerName,
+    period = 'Mes en Curso',
+    initialRating = 0,
+    currentRating = 0,
+    ratingGain = 0,
+    initialReviews = 0,
+    reviewsCount = 0,
+    gainedReviews = 0,
+    containedNegativeCount = 0,
+    contactsCount = 0,
+    portalUrl = 'https://prestigia.tssapps.com/portal',
+  } = params;
+  const gainStr = ratingGain >= 0 ? `+${ratingGain.toFixed(1)}★` : `${ratingGain.toFixed(1)}★`;
   return `<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="UTF-8"><title>Reporte Ejecutivo Prestigia</title></head>
 <body style="margin:0;padding:0;background-color:#07090E;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#E2E8F0;">
-  <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#07090E;padding:40px 15px;">
+  <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="background-color:#07090E;padding:32px 12px;">
     <tr><td align="center">
-      <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width:580px;background-color:#0E131F;border:1px solid rgba(245,158,11,0.4);border-radius:24px;padding:36px 30px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.8);">
-        <tr><td align="center" style="padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.08);">
-          <div style="font-size:22px;font-weight:900;letter-spacing:0.18em;color:#F59E0B;text-transform:uppercase;">★ REPORTE EJECUTIVO MENSUAL ★</div>
-          <div style="font-size:11px;color:#94A3B8;margin-top:4px;letter-spacing:0.06em;text-transform:uppercase;">Prestigia Big Data Analytics • ${period}</div>
+      <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="max-width:580px;background-color:#0E131F;border:1px solid rgba(245,158,11,0.4);border-radius:24px;padding:32px 24px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.8);">
+        <tr><td align="center" style="padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,0.08);">
+          <div style="font-size:20px;font-weight:900;letter-spacing:0.14em;color:#F59E0B;text-transform:uppercase;">★ REPORTE EJECUTIVO MENSUAL ★</div>
+          <div style="font-size:11px;color:#94A3B8;margin-top:6px;letter-spacing:0.06em;text-transform:uppercase;">Prestigia • Balance Inicio vs. Hoy • ${period}</div>
         </td></tr>
-        <tr><td style="padding-top:28px;padding-bottom:16px;">
-          <h1 style="font-size:20px;font-weight:700;color:#FFFFFF;margin:0 0 8px 0;">Balance de Impacto: ${businessName}</h1>
-          <p style="font-size:13px;color:#CBD5E1;line-height:1.6;margin:0 0 24px 0;">
-            Estimado(a) ${ownerName}, aquí está el resumen de cómo el algoritmo de Prestigia protegió y potenció la facturación de tu negocio este mes:
+        <tr><td style="padding-top:24px;padding-bottom:14px;">
+          <h1 style="font-size:19px;font-weight:700;color:#FFFFFF;margin:0 0 8px 0;">Resultados Reales: ${businessName}</h1>
+          <p style="font-size:13px;color:#CBD5E1;line-height:1.6;margin:0 0 20px 0;">
+            Hola ${ownerName}, así protegió y potenció Prestigia la reputación y el crecimiento de tu negocio comparando cómo inició frente a hoy:
           </p>
-          <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom:24px;">
+          <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom:16px;">
             <tr>
-              <td width="50%" style="padding-right:8px;">
-                <div style="background-color:#141A26;border:1px solid rgba(245,158,11,0.3);border-radius:16px;padding:16px;text-align:center;">
-                  <div style="font-size:10px;text-transform:uppercase;color:#94A3B8;font-weight:700;">Calificación en Google Maps</div>
-                  <div style="font-size:28px;font-weight:900;color:#F59E0B;margin:6px 0;">${currentRating} ★</div>
-                  <div style="font-size:10px;color:#10B981;font-weight:700;">+${ratingGain}★ vs Día 1</div>
+              <td width="50%" style="padding-right:6px;vertical-align:top;">
+                <div style="background-color:#141A26;border:1px solid rgba(245,158,11,0.3);border-radius:16px;padding:14px;text-align:center;">
+                  <div style="font-size:10px;text-transform:uppercase;color:#94A3B8;font-weight:700;">Calificación Google Maps</div>
+                  <div style="font-size:12px;color:#94A3B8;margin-top:6px;">Inicio: <strong style="color:#E2E8F0;">${initialRating}★</strong></div>
+                  <div style="font-size:24px;font-weight:900;color:#F59E0B;margin:4px 0;">Hoy: ${currentRating}★</div>
+                  <div style="font-size:10px;color:#10B981;font-weight:700;">${gainStr} de mejora</div>
                 </div>
               </td>
-              <td width="50%" style="padding-left:8px;">
-                <div style="background-color:#141A26;border:1px solid rgba(16,185,129,0.3);border-radius:16px;padding:16px;text-align:center;">
-                  <div style="font-size:10px;text-transform:uppercase;color:#94A3B8;font-weight:700;">Quejas Contenidas en Sala</div>
-                  <div style="font-size:28px;font-weight:900;color:#10B981;margin:6px 0;">${containedNegativeCount}</div>
-                  <div style="font-size:10px;color:#CBD5E1;">Evitadas en Google Maps</div>
+              <td width="50%" style="padding-left:6px;vertical-align:top;">
+                <div style="background-color:#141A26;border:1px solid rgba(59,130,246,0.3);border-radius:16px;padding:14px;text-align:center;">
+                  <div style="font-size:10px;text-transform:uppercase;color:#94A3B8;font-weight:700;">Reseñas en Google Maps</div>
+                  <div style="font-size:12px;color:#94A3B8;margin-top:6px;">Inicio: <strong style="color:#E2E8F0;">${initialReviews}</strong></div>
+                  <div style="font-size:24px;font-weight:900;color:#60A5FA;margin:4px 0;">Hoy: ${reviewsCount}</div>
+                  <div style="font-size:10px;color:#10B981;font-weight:700;">+${gainedReviews} impulsadas</div>
                 </div>
               </td>
             </tr>
           </table>
-          <div style="background-color:#141A26;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:18px;margin-bottom:24px;">
-            <div style="font-size:11px;font-weight:700;color:#FCD34D;margin-bottom:6px;">📈 Crecimiento de Base de Datos (Habeas Data):</div>
-            <div style="font-size:12px;color:#CBD5E1;line-height:1.5;">
-              Acumulas <strong style="color:#FFFFFF;">${reviewsCount} clientes registrados</strong> en tu Big Data Lake listos para campañas de retorno y eventos especiales.
-            </div>
-          </div>
-          <div style="text-align:center;margin:28px 0 20px 0;">
-            <a href="${portalUrl}" style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#07090E;font-weight:800;font-size:13px;text-decoration:none;border-radius:14px;box-shadow:0 10px 25px -5px rgba(245,158,11,0.4);">VER AUDITORÍA DETALLADA EN MI PORTAL ↗</a>
+          <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom:20px;">
+            <tr>
+              <td width="50%" style="padding-right:6px;vertical-align:top;">
+                <div style="background-color:#141A26;border:1px solid rgba(16,185,129,0.3);border-radius:16px;padding:14px;text-align:center;">
+                  <div style="font-size:10px;text-transform:uppercase;color:#94A3B8;font-weight:700;">Escudo de Quejas</div>
+                  <div style="font-size:24px;font-weight:900;color:#10B981;margin:6px 0;">${containedNegativeCount}</div>
+                  <div style="font-size:10px;color:#CBD5E1;">Evitadas en Google Maps</div>
+                </div>
+              </td>
+              <td width="50%" style="padding-left:6px;vertical-align:top;">
+                <div style="background-color:#141A26;border:1px solid rgba(168,85,247,0.3);border-radius:16px;padding:14px;text-align:center;">
+                  <div style="font-size:10px;text-transform:uppercase;color:#94A3B8;font-weight:700;">Base de Datos</div>
+                  <div style="font-size:24px;font-weight:900;color:#C084FC;margin:6px 0;">${contactsCount}</div>
+                  <div style="font-size:10px;color:#CBD5E1;">Clientes con Habeas Data</div>
+                </div>
+              </td>
+            </tr>
+          </table>
+          <div style="text-align:center;margin:24px 0 16px 0;">
+            <a href="${portalUrl}" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#F59E0B,#D97706);color:#07090E;font-weight:800;font-size:13px;text-decoration:none;border-radius:14px;">VER AUDITORÍA EN MI PORTAL ↗</a>
           </div>
         </td></tr>
-        <tr><td align="center" style="padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748B;">
-          Prestigia Big Data Lake © 2026 • Reporte Automatizado de Dirección
+        <tr><td align="center" style="padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#64748B;">
+          Prestigia © 2026 • Reporte Ejecutivo Automatizado
         </td></tr>
       </table>
     </td></tr>

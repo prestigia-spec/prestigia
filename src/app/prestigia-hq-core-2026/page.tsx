@@ -8725,13 +8725,26 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                           portalUrl: 'https://prestigia.tssapps.com/portal',
                         });
                       } else if (mailerTemplate === 'monthly_report') {
+                        const initialRating = Number((currentBiz as any).baselineRating ?? (currentBiz as any).googleRating ?? 5);
+                        const currentRating = Number((currentBiz as any).googleRating ?? initialRating);
+                        const initialReviews = Number((currentBiz as any).baselineReviewsCount ?? (currentBiz as any).googleReviewsCount ?? 0);
+                        const reviewsCount = Number((currentBiz as any).googleReviewsCount ?? initialReviews);
+                        const bizFeedbacks = feedbacks.filter((f) => f.businessId === currentBiz.id);
+                        const containedNegativeCount = bizFeedbacks.filter((f) => Number(f.rating) <= 3).length;
+                        const contactsCount =
+                          bizFeedbacks.length +
+                          campaignParticipants.filter((p) => p.businessId === currentBiz.id).length;
                         previewHtml = buildMonthlyReportHtml({
                           businessName: currentBiz.name,
                           ownerName: currentBiz.ownerName || 'Director de Marca',
-                          currentRating: 4.8,
-                          ratingGain: 1.1,
-                          reviewsCount: 142,
-                          containedNegativeCount: 28,
+                          initialRating,
+                          currentRating,
+                          ratingGain: Number((currentRating - initialRating).toFixed(1)),
+                          initialReviews,
+                          reviewsCount,
+                          gainedReviews: Math.max(0, reviewsCount - initialReviews),
+                          containedNegativeCount,
+                          contactsCount,
                           portalUrl: 'https://prestigia.tssapps.com/portal',
                         });
                       } else if (mailerTemplate === 'billing_renewal') {
