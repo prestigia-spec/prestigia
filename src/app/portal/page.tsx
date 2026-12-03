@@ -10730,18 +10730,20 @@ export default function PortalPage() {
                   <span>{isSyncingGoogleReviews ? (lang === 'en' ? 'Syncing...' : 'Sincronizando...') : (lang === 'en' ? 'Sync Reviews' : 'Sincronizar Reseñas')}</span>
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => setShowManualGoogleBox((prev) => !prev)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm ${
-                    theme === 'light'
-                      ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
-                      : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
-                  }`}
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{lang === 'en' ? '+ Paste Review for AI' : '+ Pegar Reseña para IA'}</span>
-                </button>
+                {sortedGoogleReviews.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setShowManualGoogleBox((prev) => !prev)}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm ${
+                      theme === 'light'
+                        ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
+                        : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
+                    }`}
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>{lang === 'en' ? '+ Paste Review for AI' : '+ Pegar Reseña para IA'}</span>
+                  </button>
+                )}
 
                 {session?.branches[0]?.googleReviewUrl && (
                   <a
