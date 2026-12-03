@@ -1402,6 +1402,14 @@ export default function PortalPage() {
   const [upsellModalOpen, setUpsellModalOpen] = useState(false);
   const [upsellTier, setUpsellTier] = useState<'pro' | 'elite'>('pro');
 
+  // Flip to true once Google Business Profile API 1-click quota is approved
+  const isGoogle1ClickApproved = false;
+  const [showManualGoogleBox, setShowManualGoogleBox] = useState(false);
+  const [manualGoogleAuthor, setManualGoogleAuthor] = useState('');
+  const [manualGoogleRating, setManualGoogleRating] = useState<number>(5);
+  const [manualGoogleText, setManualGoogleText] = useState('');
+  const [savingManualGoogleReview, setSavingManualGoogleReview] = useState(false);
+
   // Independent Plan: Monthly Calendar PDF Download Tracking (1/mo per calendar month)
   const [lastPdfDownloadMonth, setLastPdfDownloadMonth] = useState<string>(() => {
     if (typeof window !== 'undefined') {
@@ -10722,6 +10730,19 @@ export default function PortalPage() {
                   <span>{isSyncingGoogleReviews ? (lang === 'en' ? 'Syncing...' : 'Sincronizando...') : (lang === 'en' ? 'Sync Reviews' : 'Sincronizar Reseñas')}</span>
                 </button>
 
+                <button
+                  type="button"
+                  onClick={() => setShowManualGoogleBox((prev) => !prev)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm ${
+                    theme === 'light'
+                      ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
+                      : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
+                  }`}
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>{lang === 'en' ? '+ Paste Review for AI' : '+ Pegar Reseña para IA'}</span>
+                </button>
+
                 {session?.branches[0]?.googleReviewUrl && (
                   <a
                     href={
@@ -10962,6 +10983,150 @@ export default function PortalPage() {
                       ✕ {lang === 'en' ? 'Clear' : 'Limpiar'}
                     </button>
                   )}
+                </div>
+              </div>
+            )}
+
+            {/* Manual Google Review Paste Box for 3-Tone AI Reply */}
+            {(showManualGoogleBox || sortedGoogleReviews.length === 0) && (
+              <div className={`p-4 sm:p-5 rounded-2xl border space-y-3 ${
+                theme === 'light'
+                  ? 'bg-emerald-50/70 border-emerald-200'
+                  : 'bg-[#0D1424] border-emerald-500/30'
+              }`}>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 className={`text-xs sm:text-sm font-black flex items-center gap-2 ${
+                      theme === 'light' ? 'text-slate-900' : 'text-white'
+                    }`}>
+                      <Sparkles className="w-4 h-4 text-emerald-400" />
+                      <span>
+                        {lang === 'en'
+                          ? 'Paste a Google Maps Review to Generate 3 AI Replies'
+                          : 'Pega una Reseña de Google Maps para Generar 3 Respuestas IA'}
+                      </span>
+                    </h4>
+                    <p className="text-[11px] text-slate-400 mt-0.5">
+                      {lang === 'en'
+                        ? 'While Google completes security review for automatic sync, paste any review here to save it and generate 3 strategic AI replies ready to copy.'
+                        : 'Mientras Google completa la revisión de seguridad para sincronización automática, pega aquí cualquier reseña para guardarla y generar 3 respuestas IA listas para copiar.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  <div className="sm:col-span-5">
+                    <label className="block text-[11px] font-bold text-slate-400 mb-1">
+                      {lang === 'en' ? 'Customer Name (optional)' : 'Nombre del Cliente (opcional)'}
+                    </label>
+                    <input
+                      type="text"
+                      value={manualGoogleAuthor}
+                      onChange={(e) => setManualGoogleAuthor(e.target.value)}
+                      placeholder={lang === 'en' ? 'e.g. Maria Lopez' : 'Ej: María López'}
+                      className={`w-full px-3 py-2 rounded-xl border text-xs outline-none ${
+                        theme === 'light'
+                          ? 'bg-white border-slate-300 text-slate-900'
+                          : 'bg-[#12192B] border-slate-700 text-white'
+                      }`}
+                    />
+                  </div>
+                  <div className="sm:col-span-7">
+                    <label className="block text-[11px] font-bold text-slate-400 mb-1">
+                      {lang === 'en' ? 'Stars Received on Google' : 'Estrellas Recibidas en Google'}
+                    </label>
+                    <div className="flex items-center gap-1.5">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setManualGoogleRating(star)}
+                          className={`px-3 py-1.5 rounded-xl border text-xs font-black transition cursor-pointer ${
+                            manualGoogleRating === star
+                              ? 'bg-amber-500 text-slate-950 border-amber-400 shadow'
+                              : theme === 'light'
+                                ? 'bg-white border-slate-300 text-slate-600'
+                                : 'bg-[#12192B] border-slate-700 text-slate-300'
+                          }`}
+                        >
+                          {star}★
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-400 mb-1">
+                    {lang === 'en' ? 'Google Review Text *' : 'Texto de la Reseña en Google Maps *'}
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={manualGoogleText}
+                    onChange={(e) => setManualGoogleText(e.target.value)}
+                    placeholder={
+                      lang === 'en'
+                        ? 'Paste the customer review comment here...'
+                        : 'Pega aquí el comentario que dejó el cliente en Google Maps...'
+                    }
+                    className={`w-full px-3 py-2 rounded-xl border text-xs outline-none ${
+                      theme === 'light'
+                        ? 'bg-white border-slate-300 text-slate-900'
+                        : 'bg-[#12192B] border-slate-700 text-white'
+                    }`}
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                  <button
+                    type="button"
+                    disabled={savingManualGoogleReview || !manualGoogleText.trim()}
+                    onClick={async () => {
+                      if (!session?.business?.id || !manualGoogleText.trim()) return;
+                      setSavingManualGoogleReview(true);
+                      try {
+                        const targetBranch =
+                          selectedBranchId !== 'all' ? selectedBranchId : (session.branches[0]?.id || 'main');
+                        const res = await fetch('/api/portal/google-reviews', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            businessId: session.business.id,
+                            branchId: targetBranch,
+                            authorName: manualGoogleAuthor.trim() || (lang === 'en' ? 'Google Maps Customer' : 'Cliente Google Maps'),
+                            rating: manualGoogleRating,
+                            text: manualGoogleText.trim(),
+                          }),
+                        });
+                        const data = await res.json();
+                        if (res.ok && data.review) {
+                          setGoogleReviews((prev) => [data.review, ...prev]);
+                          setManualGoogleAuthor('');
+                          setManualGoogleText('');
+                          setManualGoogleRating(5);
+                          setShowManualGoogleBox(false);
+                          if (effectivePlan !== 'basic' && effectivePlan !== 'independiente') {
+                            handleGenerateAiReply(data.review);
+                          } else {
+                            setGoogleSyncFeedback(
+                              lang === 'en'
+                                ? '✅ Review saved to your radar.'
+                                : '✅ Reseña guardada en tu radar.'
+                            );
+                          }
+                        }
+                      } catch {}
+                      setSavingManualGoogleReview(false);
+                    }}
+                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 disabled:opacity-50 text-slate-950 font-black text-xs transition cursor-pointer flex items-center gap-1.5 shadow-md"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>
+                      {savingManualGoogleReview
+                        ? (lang === 'en' ? 'Saving...' : 'Guardando...')
+                        : (lang === 'en' ? 'Save & Generate 3 AI Replies' : 'Guardar y Generar 3 Respuestas IA')}
+                    </span>
+                  </button>
                 </div>
               </div>
             )}
@@ -11365,11 +11530,26 @@ export default function PortalPage() {
                               {/* Direct 1-Click Publishing to Google Business Profile */}
                               <button
                                 type="button"
-                                onClick={() => handlePublishDirectToGoogle(rev.id, manualReplyText, rev.branchId)}
-                                disabled={publishingGoogleReplyId === rev.id || submittingManualReply || !manualReplyText.trim()}
-                                className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 text-white text-xs font-black shadow-md shadow-emerald-600/30 transition flex items-center gap-1.5 cursor-pointer active:scale-95"
+                                onClick={() => {
+                                  if (!isGoogle1ClickApproved) return;
+                                  handlePublishDirectToGoogle(rev.id, manualReplyText, rev.branchId);
+                                }}
+                                disabled={!isGoogle1ClickApproved || publishingGoogleReplyId === rev.id || submittingManualReply || !manualReplyText.trim()}
+                                title={
+                                  !isGoogle1ClickApproved
+                                    ? (lang === 'en'
+                                        ? 'Locked until Google security review completes'
+                                        : 'Bloqueado hasta completar revisión de seguridad de Google')
+                                    : undefined
+                                }
+                                className="px-4 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-black shadow-md shadow-emerald-600/30 transition flex items-center gap-1.5 cursor-pointer active:scale-95"
                               >
-                                {publishingGoogleReplyId === rev.id ? (
+                                {!isGoogle1ClickApproved ? (
+                                  <>
+                                    <Lock className="w-3.5 h-3.5" />
+                                    <span>{lang === 'en' ? '1-Click (Google Review Pending)' : '1-Clic (En revisión Google)'}</span>
+                                  </>
+                                ) : publishingGoogleReplyId === rev.id ? (
                                   <>
                                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                                     <span>{lang === 'en' ? 'Publishing...' : 'Publicando...'}</span>
@@ -16508,12 +16688,26 @@ export default function PortalPage() {
                                       {/* 1-Click Direct Publish to Google Maps */}
                                       <button
                                         type="button"
-                                        onClick={() => handlePublishDirectToGoogle(selectedReviewForAi.id, opt.text, selectedReviewForAi.branchId)}
-                                        disabled={publishingGoogleReplyId === selectedReviewForAi.id}
-                                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:via-teal-500 hover:to-indigo-500 disabled:opacity-50 text-white text-xs font-black flex items-center justify-center gap-1.5 transition active:scale-95 shadow-md shadow-emerald-600/25 cursor-pointer"
-                                        title={lang === 'en' ? 'Publish directly to Google Maps listing via official API' : 'Publicar directamente en la ficha de Google Maps de esta sede'}
+                                        onClick={() => {
+                                          if (!isGoogle1ClickApproved) return;
+                                          handlePublishDirectToGoogle(selectedReviewForAi.id, opt.text, selectedReviewForAi.branchId);
+                                        }}
+                                        disabled={!isGoogle1ClickApproved || publishingGoogleReplyId === selectedReviewForAi.id}
+                                        className="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 hover:from-emerald-500 hover:via-teal-500 hover:to-indigo-500 disabled:opacity-45 disabled:cursor-not-allowed text-white text-xs font-black flex items-center justify-center gap-1.5 transition active:scale-95 shadow-md shadow-emerald-600/25 cursor-pointer"
+                                        title={
+                                          !isGoogle1ClickApproved
+                                            ? (lang === 'en'
+                                                ? 'Locked until Google security review completes — use Copy & Open Maps below'
+                                                : 'Bloqueado hasta completar revisión de seguridad Google — usa Copiar y Abrir en Maps abajo')
+                                            : (lang === 'en' ? 'Publish directly to Google Maps listing via official API' : 'Publicar directamente en la ficha de Google Maps de esta sede')
+                                        }
                                       >
-                                        {publishingGoogleReplyId === selectedReviewForAi.id ? (
+                                        {!isGoogle1ClickApproved ? (
+                                          <>
+                                            <Lock className="w-3.5 h-3.5" />
+                                            <span>{lang === 'en' ? '1-Click Publish (Google Review Pending)' : 'Publicar 1-Clic (En revisión Google)'}</span>
+                                          </>
+                                        ) : publishingGoogleReplyId === selectedReviewForAi.id ? (
                                           <>
                                             <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                                             <span>{lang === 'en' ? 'Publishing to Maps...' : 'Publicando en Google Maps...'}</span>

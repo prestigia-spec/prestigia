@@ -156,7 +156,7 @@ export async function POST(request: Request) {
                 totalFound: mappedPlaces.length,
                 averageRating: pData?.result?.rating || null,
                 totalReviewCount: pData?.result?.user_ratings_total || mappedPlaces.length,
-                message: `✅ Sincronizadas ${syncedCount} reseñas recientes de Google Maps (en espera de cuota GBP oficial para historial completo y respuesta en 1 clic).`,
+                message: `✅ Sincronizadas ${syncedCount} reseñas recientes de Google Maps (respuesta directa en 1 clic disponible al completar la revisión de seguridad Google).`,
               });
             }
           } catch {}
@@ -166,7 +166,7 @@ export async function POST(request: Request) {
           {
             success: false,
             error: isQuotaWait
-              ? '⏳ Cuenta Google vinculada. En espera de aprobación de cuota API de Google Business (#9-0758000042120) para sincronizar reseñas en vivo.'
+              ? '🛡️ Cuenta Google vinculada. Por seguridad y validación oficial de Google, la sincronización en vivo y respuesta en 1 clic se habilitan al pasar la revisión de seguridad. Mientras tanto, pega cualquier reseña de Google abajo para generar sus 3 respuestas con IA.'
               : rawErr || 'No se encontraron cuentas de Google Business Profile en este Gmail.',
           },
           { status: isQuotaWait ? 429 : 404 }
