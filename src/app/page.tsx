@@ -2208,10 +2208,10 @@ export default function HomePage() {
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400">
-                  {isEn ? '1 Location / Office / Store' : '1 Sede / Consultorio / Local'}
+                  {isEn ? 'Independent Professionals' : 'Profesionales Independientes'}
                 </span>
                 <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 font-bold border border-slate-700">
-                  {isEn ? 'Single Physical Venue' : 'Punto Físico Único'}
+                  {isEn ? 'Personal Google Profile' : 'Ficha Google Personal'}
                 </span>
               </div>
 
