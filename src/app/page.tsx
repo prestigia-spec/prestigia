@@ -2288,7 +2288,8 @@ export default function HomePage() {
                   {t.plans.plan1Desc}
                 </p>
                 <div className="mt-3 p-2 rounded-xl bg-slate-900 border border-slate-800 text-[10px] text-emerald-400 font-bold">
-                  🎁 <strong>Setup & Smart QR:</strong> {isEn ? '100% INCLUDED in Founders Plan' : '100% BONIFICADO en Plan Fundadores'}
+                  🎁 <strong>{isEn ? 'Setup, Smart QR & Guided Training:' : 'Instalación, Smart QR y Capacitación:'}</strong>{' '}
+                  {isEn ? 'FREE in Founders Plan' : 'GRATIS en Plan Fundadores'}
                 </div>
               </div>
 
@@ -2376,7 +2377,8 @@ export default function HomePage() {
                   {t.plans.plan2Desc}
                 </p>
                 <div className="mt-3 p-2 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-[10px] text-emerald-300 font-bold">
-                  🎁 <strong>Setup & Smart QR:</strong> {isEn ? '100% INCLUDED in Founders Plan' : '100% BONIFICADO en Plan Fundadores'}
+                  🎁 <strong>{isEn ? 'Setup, Smart QR & Guided Training:' : 'Instalación, Smart QR y Capacitación:'}</strong>{' '}
+                  {isEn ? 'FREE in Founders Plan' : 'GRATIS en Plan Fundadores'}
                 </div>
               </div>
 
@@ -2472,7 +2474,8 @@ export default function HomePage() {
                   {t.plans.plan3Desc}
                 </p>
                 <div className="mt-3 p-2 rounded-xl bg-purple-950/40 border border-purple-500/40 text-[10px] text-purple-300 font-bold">
-                  🎁 <strong>Setup & Smart QR:</strong> {isEn ? '100% INCLUDED in Founders Plan' : '100% BONIFICADO en Plan Fundadores'}
+                  🎁 <strong>{isEn ? 'Setup, Smart QR & Guided Training:' : 'Instalación, Smart QR y Capacitación:'}</strong>{' '}
+                  {isEn ? 'FREE in Founders Plan' : 'GRATIS en Plan Fundadores'}
                 </div>
               </div>
 
@@ -2567,7 +2570,8 @@ export default function HomePage() {
                   {t.plans.plan4Desc}
                 </p>
                 <div className="mt-3 p-2 rounded-xl bg-cyan-950/50 border border-cyan-500/40 text-[10px] text-cyan-300 font-bold">
-                  🎁 <strong>Onboarding & Setup:</strong> {isEn ? '100% INCLUDED in Founders Plan' : '100% BONIFICADO en Plan Fundadores'}
+                  🎁 <strong>{isEn ? 'Setup, Smart QR & Team Training:' : 'Instalación, Smart QR y Capacitación:'}</strong>{' '}
+                  {isEn ? 'FREE in Founders Plan' : 'GRATIS en Plan Fundadores'}
                 </div>
               </div>
 
