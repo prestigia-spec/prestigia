@@ -2240,14 +2240,14 @@ export default function HomePage() {
                   {t.plans.plan1Desc}
                 </p>
                 <div className="mt-3 p-2 rounded-xl bg-slate-900 border border-slate-800 text-[10px] text-emerald-400 font-bold">
-                  🎁 <strong>Setup & Smart QR:</strong> {isEn ? '100% INCLUDED in pilot phase' : '100% BONIFICADO en fase de prueba'}
+                  🎁 <strong>Setup & Smart QR:</strong> {isEn ? '100% INCLUDED in Founders Plan' : '100% BONIFICADO en Plan Fundadores'}
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-[11px] text-slate-300 space-y-1">
                 <div className="font-bold text-white flex items-center gap-1.5">
                   <Lock className="w-3 h-3 text-slate-400" />
-                  <span>{isEn ? 'Displays: 1 Owner Central Command Screen' : 'Pantallas: 1 Pantalla Central del Dueño'}</span>
+                  <span>{isEn ? 'Access: 1 Personal Command Panel' : 'Acceso: 1 Panel Central Personal'}</span>
                 </div>
               </div>
 
@@ -2258,7 +2258,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
-                  <span>{isEn ? 'Google Maps basic real-time radar' : 'Radar de Google Maps básico en tiempo real'}</span>
+                  <span>{isEn ? 'Google Maps real-time radar' : 'Radar de Google Maps en tiempo real'}</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
@@ -2270,7 +2270,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-2 text-slate-500">
                   <Lock className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
-                  <span>{isEn ? 'Without Google AI Assistant (available in Pro)' : 'Sin Asistente IA Google (disponible en Alto Rendimiento)'}</span>
+                  <span>{isEn ? 'Without Google AI Assistant (available in Pro Plan)' : 'Sin Asistente IA Google (disponible en Plan Pro)'}</span>
                 </li>
               </ul>
             </div>
@@ -2328,37 +2328,37 @@ export default function HomePage() {
                   {t.plans.plan2Desc}
                 </p>
                 <div className="mt-3 p-2 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-[10px] text-emerald-300 font-bold">
-                  🎁 <strong>Setup & Smart QR:</strong> {isEn ? '100% INCLUDED in pilot phase' : '100% BONIFICADO en fase de prueba'}
+                  🎁 <strong>Setup & Smart QR:</strong> {isEn ? '100% INCLUDED in Founders Plan' : '100% BONIFICADO en Plan Fundadores'}
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-[11px] text-slate-200 space-y-1">
                 <div className="font-bold text-indigo-300 flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-indigo-400" />
-                  <span>{isEn ? 'Displays: 1 Owner + 2 Floor/Checkout Displays with 2FA' : 'Pantallas: 1 Dueño + 2 Pantallas en Local/Caja con 2FA'}</span>
+                  <span>{isEn ? 'Access: 1 Owner + Floor / Checkout Shift Access' : 'Accesos: 1 Dueño + Accesos en Local / Caja'}</span>
                 </div>
               </div>
 
               <ul className="space-y-2.5 text-xs text-slate-200 border-t border-slate-800 pt-4">
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Everything in Basic Plan' : 'Todo lo del Plan Punto Único'}</strong></span>
+                  <span><strong>{isEn ? 'Everything in Independent Plan' : 'Todo lo del Plan Independiente'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Unlimited Google AI Assistant' : 'Asistente IA Google Ilimitado'}</strong> ({isEn ? '3 strategic tones' : '3 tonos de respuesta'})</span>
+                  <span><strong>{isEn ? 'Google AI Assistant' : 'Asistente IA Google'}</strong> ({isEn ? '3 strategic tones' : '3 tonos de respuesta'})</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Audible & Visual In-Room Alerts' : 'Alertas en Vivo Sonoras & Push'}</strong></span>
+                  <span><strong>{isEn ? 'Audible & Visual Live Alerts' : 'Alertas en Vivo Sonoras & Push'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Official Monthly Giveaway Module' : 'Sorteo del Mes Oficial'}</strong></span>
+                  <span><strong>{isEn ? 'Official Monthly VIP Giveaway Module' : 'Sorteo del Mes Oficial con Habeas Data'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Customer CSV Export with Legal Consent' : 'Exportación CSV de Clientes con Consentimiento Legal'}</strong></span>
+                  <span><strong>{isEn ? 'Excel (.xlsx) / CSV Customer Export' : 'Exportación Excel (.xlsx) / CSV de Clientes'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
@@ -2366,7 +2366,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span>{isEn ? 'Priority VIP executive support' : 'Soporte ejecutivo comercial prioritario'}</span>
+                  <span>{isEn ? 'Priority commercial support' : 'Soporte comercial prioritario'}</span>
                 </li>
               </ul>
             </div>
@@ -2424,25 +2424,25 @@ export default function HomePage() {
                   {t.plans.plan3Desc}
                 </p>
                 <div className="mt-3 p-2 rounded-xl bg-purple-950/40 border border-purple-500/40 text-[10px] text-purple-300 font-bold">
-                  🎁 <strong>Setup & Smart QR:</strong> {isEn ? '100% INCLUDED' : '100% BONIFICADO'}
+                  🎁 <strong>Setup & Smart QR:</strong> {isEn ? '100% INCLUDED in Founders Plan' : '100% BONIFICADO en Plan Fundadores'}
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-purple-950/30 border border-purple-500/30 text-[11px] text-slate-200 space-y-1">
                 <div className="font-bold text-purple-300 flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5 text-purple-400" />
-                  <span>{isEn ? 'Multi-Branch: Up to 3 venues with independent shift managers' : 'Multisede: Hasta 3 sedes con administradores independientes'}</span>
+                  <span>{isEn ? 'Multi-Branch: 2 to 3 venues with independent shift managers' : 'Multisede: 2 a 3 sedes con administradores independientes'}</span>
                 </div>
               </div>
 
               <ul className="space-y-2.5 text-xs text-slate-300 border-t border-slate-800 pt-4">
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Everything in Pro Plan included' : 'Todo lo de Alto Rendimiento incluido'}</strong></span>
+                  <span><strong>{isEn ? 'Everything in Pro Plan included' : 'Todo lo del Plan Pro incluido'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Live TV Wallboard mode for floor & kitchen' : 'Modo TV Live Wallboard para salón y cocina'}</strong></span>
+                  <span><strong>{isEn ? 'Live monitor view for floor & team' : 'Vista Monitor en Vivo para salón y equipo'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
@@ -2458,7 +2458,7 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
-                  <span>{isEn ? 'Dedicated Growth Engineer & VIP Onboarding' : 'Asesor ejecutivo dedicado & Onboarding VIP'}</span>
+                  <span>{isEn ? 'VIP Onboarding & priority guidance' : 'Onboarding VIP y acompañamiento prioritario'}</span>
                 </li>
               </ul>
             </div>
@@ -2519,14 +2519,14 @@ export default function HomePage() {
                   {t.plans.plan4Desc}
                 </p>
                 <div className="mt-3 p-2 rounded-xl bg-cyan-950/50 border border-cyan-500/40 text-[10px] text-cyan-300 font-bold">
-                  🎁 <strong>Onboarding & Setup:</strong> {isEn ? '100% INCLUDED with Dedicated Engineer' : '100% BONIFICADO con Ingeniero Dedicado'}
+                  🎁 <strong>Onboarding & Setup:</strong> {isEn ? '100% INCLUDED in Founders Plan' : '100% BONIFICADO en Plan Fundadores'}
                 </div>
               </div>
 
               <div className="p-3 rounded-xl bg-cyan-950/30 border border-cyan-500/30 text-[11px] text-slate-200 space-y-1">
                 <div className="font-bold text-cyan-300 flex items-center gap-1.5">
                   <Building2 className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>{isEn ? 'Holdings: Unlimited branches & multi-tenant hierarchy' : 'Holding: Sedes ilimitadas y jerarquía multisede'}</span>
+                  <span>{isEn ? 'Holding: 5+ branches & corporate hierarchy (negotiable 10+)' : 'Holding: 5+ sedes con jerarquía corporativa (negociable 10+)'}</span>
                 </div>
               </div>
 
@@ -2537,23 +2537,23 @@ export default function HomePage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Unlimited physical branches & locations' : 'Sedes físicas y locales ilimitados'}</strong></span>
+                  <span><strong>{isEn ? 'Centralized control for 5+ branches (custom volume 10+)' : 'Control centralizado para 5 o más sedes (a medida 10+)'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'REST API & Webhook data stream integration' : 'Integración vía API REST & Webhooks'}</strong></span>
+                  <span><strong>{isEn ? 'Consolidated executive Excel (.xlsx) reports' : 'Reportes ejecutivos consolidados en Excel (.xlsx)'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Custom POS / ERP data sync connection' : 'Sincronización con POS / ERP o CRM de la marca'}</strong></span>
+                  <span><strong>{isEn ? 'Macro performance comparison across all venues' : 'Comparativa Macro de rendimiento entre sucursales'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                  <span><strong>{isEn ? 'Dedicated Account Manager & 24/7 SLA' : 'Account Manager dedicado & SLA 99.98%'}</strong></span>
+                  <span><strong>{isEn ? 'Guided virtual onboarding & training per team' : 'Onboarding y capacitación virtual guiada por equipo'}</strong></span>
                 </li>
                 <li className="flex items-start gap-2">
                   <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                  <span>{isEn ? 'Bespoke staff training & in-situ rollout' : 'Capacitación in-situ al equipo operativo'}</span>
+                  <span>{isEn ? 'Direct priority support via WhatsApp & video call' : 'Soporte prioritario directo por WhatsApp y videollamada'}</span>
                 </li>
               </ul>
             </div>
