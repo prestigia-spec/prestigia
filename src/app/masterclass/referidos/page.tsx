@@ -109,6 +109,7 @@ export default function MasterclassReferidosPage() {
           lead.fullName.toLowerCase().includes(q) ||
           lead.phone.toLowerCase().includes(q) ||
           (lead.city && lead.city.toLowerCase().includes(q)) ||
+          (lead.country && lead.country.toLowerCase().includes(q)) ||
           lead.referredBy.toLowerCase().includes(q) ||
           (lead.role && lead.role.toLowerCase().includes(q));
         if (!match) return false;
@@ -266,7 +267,7 @@ export default function MasterclassReferidosPage() {
                     <td class="td-row ${bg}">${dt}</td>
                     <td class="td-row ${bg}" style="font-weight: bold; color: #0F172A;">${lead.fullName || ''}</td>
                     <td class="td-phone ${bg}" style="mso-number-format:'\\@'; font-weight: bold;">${lead.phone || ''}</td>
-                    <td class="td-row ${bg}">${lead.city || 'Bogotá'}, ${lead.country || 'Colombia'}</td>
+                    <td class="td-row ${bg}">${lead.city || 'Bogotá'}${lead.country && lead.country !== 'Otro País' && !(lead.city || '').includes(lead.country) ? `, ${lead.country}` : ''}</td>
                     <td class="td-row ${bg}">${lead.role || 'Independiente'}</td>
                     <td class="td-row td-ref ${bg}">${refCode}</td>
                     <td class="td-row ${bg}" style="text-align: center;">
@@ -772,7 +773,7 @@ export default function MasterclassReferidosPage() {
                             </td>
 
                             <td className="py-3 px-4 text-slate-300 whitespace-nowrap">
-                              📍 {lead.city || 'Bogotá'}, {lead.country || 'Colombia'}
+                              📍 {lead.city || 'Bogotá'}{lead.country && lead.country !== 'Otro País' && !(lead.city || '').includes(lead.country) ? `, ${lead.country}` : ''}
                             </td>
 
                             <td className="py-3 px-4 text-slate-400 whitespace-nowrap">

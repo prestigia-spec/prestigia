@@ -357,13 +357,14 @@ function MasterclassContent() {
       const resolvedCity =
         country === 'Otro País' || city === '__other__'
           ? customCity.trim() || country
-          : `${city}, ${country}`;
+          : city;
       const payload = {
         fullName: fullName.trim(),
         phone: fullPhone,
         email: email.trim() || undefined,
         role,
         city: resolvedCity,
+        country,
         angle: selectedAngle,
         referralCode: referralCode.trim() || rawRef || 'directo',
         utmSource: searchParams.get('utm_source') || 'direct',
