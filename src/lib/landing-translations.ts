@@ -4,7 +4,7 @@ export const LANDING_TRANSLATIONS = {
   es: {
     topBar: {
       liveStatus: 'SISTEMA OPERANDO EN VIVO',
-      coverage: '28 Sedes Blindadas • LATAM, USA & Europa • Filtro Google Maps Activo',
+      coverage: 'Plan Fundadores Activo • LATAM, USA & Europa • Escudo Google Maps',
       rating: '4.93 Calificación',
       support: 'Soporte VIP',
     },
@@ -33,7 +33,7 @@ export const LANDING_TRANSLATIONS = {
       ctaWhatsapp: 'Hablar por WhatsApp Directo',
       auditorPrompt: '¿Quieres conocer las fugas y calificación de tu negocio hoy?',
       auditorLink: 'Auditar mi Google Maps Gratis en Vivo ↗',
-      socialProof: 'Respaldado por más de 28 sedes comerciales activas en LATAM, USA y Europa.',
+      socialProof: 'Cupos Fundadores abiertos · Diseñado para restaurantes, clínicas, hoteles y comercios en LATAM, USA y Europa.',
     },
     phoneSim: {
       watermark: 'PRESTIGIA SMART QR',
@@ -187,9 +187,9 @@ export const LANDING_TRANSLATIONS = {
       ],
     },
     cases: {
-      tag: 'Casos de Éxito Internacionales',
-      title: 'Marcas que transformaron su reputación en facturación',
-      subtitle: 'Resultados certificados en más de 28 sedes activas en Latinoamérica, Estados Unidos y Europa:',
+      tag: 'Impacto por Industria',
+      title: 'Marcas que transforman su reputación en facturación',
+      subtitle: 'Escenarios proyectados por industria en Latinoamérica, Estados Unidos y Europa:',
     },
     footer: {
       brandDesc: 'La Suite B2B de Crecimiento Comercial y Blindaje Reputacional 360° más avanzada del mercado.',
@@ -202,7 +202,7 @@ export const LANDING_TRANSLATIONS = {
   en: {
     topBar: {
       liveStatus: 'SYSTEM OPERATING LIVE',
-      coverage: '28 Protected Locations • LATAM, USA & Europe • Active Google Maps Filter',
+      coverage: 'Founders Launch Active • LATAM, USA & Europe • Google Maps Shield',
       rating: '4.93 Star Rating',
       support: 'VIP Support',
     },
@@ -231,7 +231,7 @@ export const LANDING_TRANSLATIONS = {
       ctaWhatsapp: 'Chat on Direct WhatsApp',
       auditorPrompt: 'Want to discover your business rating and customer leaks today?',
       auditorLink: 'Audit my Google Maps Free Live ↗',
-      socialProof: 'Backed by more than 28 active locations in LATAM, USA, and Europe.',
+      socialProof: 'Founders spots open · Built for restaurants, clinics, hotels, and retail across LATAM, USA, and Europe.',
     },
     phoneSim: {
       watermark: 'PRESTIGIA SMART QR',
@@ -385,9 +385,9 @@ export const LANDING_TRANSLATIONS = {
       ],
     },
     cases: {
-      tag: 'International Success Cases',
-      title: 'Brands that turned their reputation into record revenue',
-      subtitle: 'Certified results across 28+ active locations in LATAM, USA, and Europe:',
+      tag: 'Industry Impact',
+      title: 'Brands that turn their reputation into record revenue',
+      subtitle: 'Projected industry benchmarks across LATAM, USA, and Europe:',
     },
     footer: {
       brandDesc: 'The most advanced 360° B2B Commercial Growth and Reputation Shielding Suite in the market.',
