@@ -10659,30 +10659,6 @@ export default function PortalPage() {
                     ? (lang === 'en' ? 'All Locations' : 'Todas las Sedes')
                     : formatBranchName(session.branches.find(b => b.id === selectedBranchId)?.name || (lang === 'en' ? 'Location' : 'Sede'), lang)}
                 </span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!session?.business?.id) return;
-                    const targetBranch =
-                      selectedBranchId !== 'all' ? selectedBranchId : (session.branches[0]?.id || '');
-                    const authUrl = `/api/auth/google/login?businessId=${encodeURIComponent(
-                      session.business.id
-                    )}&branchId=${encodeURIComponent(targetBranch)}&returnUrl=/portal&popup=1`;
-                    const popupWin = window.open(authUrl, 'prestigia_google_oauth', 'width=540,height=700');
-                    if (!popupWin) {
-                      window.location.href = authUrl.replace('&popup=1', '');
-                    }
-                  }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm ${
-                    theme === 'light'
-                      ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
-                      : 'bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border-emerald-500/30'
-                  }`}
-                  title={lang === 'en' ? 'Connect Google Business Profile via OAuth' : 'Conectar cuenta oficial de Google Business (OAuth)'}
-                >
-                  <Globe className="w-3.5 h-3.5" />
-                  <span>{lang === 'en' ? 'Connect Google' : 'Conectar Google'}</span>
-                </button>
 
                 <button
                   type="button"
