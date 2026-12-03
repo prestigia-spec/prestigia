@@ -553,6 +553,14 @@ export default function HomePage() {
   const [roiMonthlyClients, setRoiMonthlyClients] = useState<number>(950);
   const [roiAverageTicket, setRoiAverageTicket] = useState<number>(35);
 
+  // Interactive Google Star Rating Calculator State
+  const [starCurrentRating, setStarCurrentRating] = useState<number>(3.9);
+  const [starTotalReviews, setStarTotalReviews] = useState<number>(45);
+  const [starTargetRating, setStarTargetRating] = useState<number>(4.6);
+
+  // Plans Billing Cycle State
+  const [planBillingCycle, setPlanBillingCycle] = useState<'monthly' | 'quarterly' | 'semiannual' | 'annual'>('monthly');
+
   // Before vs After Comparison Switch
   const [comparisonMode, setComparisonMode] = useState<'with' | 'without'>('with');
 
@@ -1532,6 +1540,165 @@ export default function HomePage() {
             </a>
           </div>
         </div>
+
+        {/* Interactive Google Star Rating Calculator ("¿Cuántas 5★ necesito?") */}
+        {(() => {
+          const safeCurrent = Math.min(4.9, Math.max(1.0, starCurrentRating));
+          const safeTotal = Math.max(1, starTotalReviews);
+          const safeTarget = Math.min(4.9, Math.max(1.1, starTargetRating));
+          const neededFiveStars =
+            safeTarget <= safeCurrent
+              ? 0
+              : Math.max(1, Math.ceil((safeTarget * safeTotal - safeCurrent * safeTotal) / (5 - safeTarget)));
+          const oneStarCost = Math.max(1, Math.ceil((safeTarget - 1) / (5 - safeTarget)));
+
+          return (
+            <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-[#0D1424] border border-slate-800 shadow-2xl">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-800/80">
+                <div>
+                  <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/20">
+                    {isEn ? '⭐ GOOGLE MAPS STAR SIMULATOR' : '⭐ SIMULADOR DE ESTRELLAS GOOGLE MAPS'}
+                  </span>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-2">
+                    {isEn
+                      ? 'How Many 5★ Reviews Do You Need to Reach Your Target?'
+                      : '¿Cuántas Reseñas 5★ Necesitas para Subir tu Promedio en Google?'}
+                  </h3>
+                  <p className="text-xs text-slate-400 mt-1">
+                    {isEn
+                      ? 'Calculate the exact number of consecutive 5-star reviews required—and why blocking a single 1★ complaint saves weeks of work.'
+                      : 'Calcula exactamente cuántas reseñas 5★ seguidas te exige el algoritmo de Google y cuánto te cuesta no frenar una sola queja de 1★.'}
+                  </p>
+                </div>
+                <Link
+                  href="/auditor"
+                  className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-cyan-300 transition"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  {isEn ? 'Audit My Google Profile ↗' : 'Auditar Mi Ficha en Vivo ↗'}
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-6 items-center">
+                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+                    <label className="block text-[11px] font-bold text-slate-300">
+                      {isEn ? 'Current Rating' : 'Calificación Actual'}
+                    </label>
+                    <div className="flex items-center justify-between">
+                      <span className="text-2xl font-black text-amber-400 font-mono">{safeCurrent.toFixed(1)}★</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={1.5}
+                      max={4.8}
+                      step={0.1}
+                      value={safeCurrent}
+                      onChange={(e) => {
+                        const val = Number(e.target.value);
+                        setStarCurrentRating(val);
+                        if (starTargetRating <= val) {
+                          setStarTargetRating(Math.min(4.9, Number((val + 0.2).toFixed(1))));
+                        }
+                      }}
+                      className="w-full accent-amber-500 cursor-pointer"
+                    />
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+                    <label className="block text-[11px] font-bold text-slate-300">
+                      {isEn ? 'Current Total Reviews' : 'Reseñas Totales Hoy'}
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={10000}
+                      value={starTotalReviews}
+                      onChange={(e) => setStarTotalReviews(Math.max(1, Number(e.target.value) || 1))}
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-lg font-black text-white font-mono focus:outline-none focus:border-cyan-500"
+                    />
+                    <p className="text-[10px] text-slate-500">
+                      {isEn ? 'Total reviews on Google Maps' : 'Total visible en Google Maps'}
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-2">
+                    <label className="block text-[11px] font-bold text-slate-300">
+                      {isEn ? 'Target Rating' : 'Meta de Estrellas'}
+                    </label>
+                    <div className="flex items-center justify-between">
+                      <span className="text-2xl font-black text-emerald-400 font-mono">{safeTarget.toFixed(1)}★</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={2.0}
+                      max={4.9}
+                      step={0.1}
+                      value={safeTarget}
+                      onChange={(e) => setStarTargetRating(Number(e.target.value))}
+                      className="w-full accent-emerald-500 cursor-pointer"
+                    />
+                  </div>
+                </div>
+
+                <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-500/30 text-center">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                      {isEn ? 'Consecutive 5★ Needed' : 'Reseñas 5★ Necesarias'}
+                    </p>
+                    <p className="text-4xl font-black text-white font-mono mt-1">
+                      {neededFiveStars}
+                    </p>
+                    <p className="text-[11px] text-slate-300 mt-1">
+                      {neededFiveStars === 0
+                        ? isEn
+                          ? 'Target already reached!'
+                          : '¡Ya superaste esa meta!'
+                        : isEn
+                          ? `To climb from ${safeCurrent.toFixed(1)}★ to ${safeTarget.toFixed(1)}★`
+                          : `Para subir de ${safeCurrent.toFixed(1)}★ a ${safeTarget.toFixed(1)}★`}
+                    </p>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-gradient-to-br from-rose-950/50 to-slate-900 border border-rose-500/30 text-center">
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-rose-300">
+                      {isEn ? 'Cost of 1 Single 1★ Review' : 'Impacto de 1 Queja de 1★'}
+                    </p>
+                    <p className="text-4xl font-black text-rose-400 font-mono mt-1">
+                      {oneStarCost} <span className="text-base text-amber-400">5★</span>
+                    </p>
+                    <p className="text-[11px] text-slate-300 mt-1">
+                      {isEn
+                        ? `5★ needed just to offset one 1★ at ${safeTarget.toFixed(1)}★`
+                        : `Reseñas 5★ extra solo para empatar una 1★`}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-5 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+                <p className="text-[11px] text-slate-400">
+                  🛡️ {isEn
+                    ? 'Prestigia’s Smart QR intercepts 1–3★ complaints privately via WhatsApp before they hit Google.'
+                    : 'El Smart QR de Prestigia intercepta quejas de 1 a 3★ en privado por WhatsApp antes de que dañen tu promedio.'}
+                </p>
+                <a
+                  href="#agendar"
+                  onClick={() => {
+                    setLeadForm((prev) => ({
+                      ...prev,
+                      notes: `[Simulador Estrellas: Actual ${safeCurrent.toFixed(1)}★ (${safeTotal} reseñas) -> Meta ${safeTarget.toFixed(1)}★ = ${neededFiveStars} reseñas 5★ necesarias]`,
+                    }));
+                    trackAction('click_star_calculator');
+                  }}
+                  className="shrink-0 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition cursor-pointer"
+                >
+                  {isEn ? `Get My ${neededFiveStars} Reviews Faster ↗` : `Conseguir Mis ${neededFiveStars} Reseñas Más Rápido ↗`}
+                </a>
+              </div>
+            </div>
+          );
+        })()}
       </section>
 
       {/* ============================================================== */}
@@ -1726,6 +1893,61 @@ export default function HomePage() {
             </div>
           </div>
         )}
+
+        {/* US Enterprise Platforms vs Prestigia Comparison */}
+        <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-[#0D1424] border border-slate-800 shadow-2xl">
+          <div className="text-center max-w-2xl mx-auto mb-6">
+            <span className="text-[10px] font-black uppercase tracking-widest text-cyan-400 bg-cyan-500/10 px-3 py-1 rounded-full border border-cyan-500/20">
+              {isEn ? 'GLOBAL BENCHMARK' : 'COMPARATIVA INTERNACIONAL'}
+            </span>
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white mt-2">
+              {isEn
+                ? 'Enterprise US Tech at a Fair Local Price'
+                : 'Tecnología de EE.UU. Sin Pagar $300–$599 USD al Mes'}
+            </h3>
+            <p className="text-xs text-slate-400 mt-1">
+              {isEn
+                ? 'See how Prestigia compares against legacy US reputation suites like Birdeye or Podium.'
+                : 'Compara lo que cobran plataformas norteamericanas como Birdeye o Podium frente a Prestigia.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="p-5 rounded-2xl bg-slate-900/70 border border-slate-800 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-black uppercase tracking-wider text-slate-400">
+                  {isEn ? 'US Legacy Suites (Birdeye / Podium)' : 'Plataformas EE.UU. (Birdeye / Podium)'}
+                </span>
+                <span className="text-xs font-mono font-black text-rose-400">
+                  $299 – $599 USD/mes
+                </span>
+              </div>
+              <ul className="space-y-2 text-xs text-slate-400">
+                <li>• {isEn ? 'Mandatory 12-month annual contracts' : 'Contratos anuales forzosos de 12 meses'}</li>
+                <li>• {isEn ? 'Built for SMS in English, no native WhatsApp Shield' : 'Pensadas para SMS en inglés, sin Escudo WhatsApp nativo'}</li>
+                <li>• {isEn ? 'Extra fees for AI replies and multi-branch perks' : 'Cobros extra por respuestas con IA y módulos adicionales'}</li>
+                <li>• {isEn ? 'No instant VIP giveaways for table/venue conversion' : 'Sin sorteos VIP instantáneos para mesas y mostrador'}</li>
+              </ul>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-gradient-to-br from-emerald-950/40 via-[#0F1A2E] to-slate-900 border border-emerald-500/40 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-black uppercase tracking-wider text-emerald-400">
+                  {isEn ? 'Prestigia Reputation OS' : 'Prestigia Reputation OS'}
+                </span>
+                <span className="text-xs font-mono font-black text-emerald-300">
+                  {isEn ? 'From $35 / $59 USD/mo' : 'Desde $35 / $59 USD/mes'}
+                </span>
+              </div>
+              <ul className="space-y-2 text-xs text-slate-200">
+                <li>✓ {isEn ? 'Flexible monthly or discounted 3/6/12-month cycles' : 'Planes flexibles mensuales o con descuento a 3, 6 y 12 meses'}</li>
+                <li>✓ {isEn ? 'Native WhatsApp Shield + Smart QR in Spanish & English' : 'Escudo WhatsApp nativo + Smart QR 100% en español e inglés'}</li>
+                <li>✓ {isEn ? 'AI replies, Staff Podium, TV Wallboard & VIP Giveaways included' : 'IA, Podio de personal, TV Wallboard y Sorteos VIP incluidos'}</li>
+                <li>✓ {isEn ? 'Direct 1-click Google reply enabled from Day 61 / API verification' : 'Respuesta en 1 clic directa en Google desde el día 61'}</li>
+              </ul>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* ============================================================== */}
@@ -1933,6 +2155,61 @@ export default function HomePage() {
           </p>
         </div>
 
+        {/* Billing Cycle Selector & 60-Day Google Verification Transparency Banner */}
+        <div className="max-w-4xl mx-auto mb-10 space-y-4">
+          <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-[#0D1424] border border-slate-800 shadow-lg">
+            {(
+              [
+                {
+                  id: 'monthly',
+                  es: 'Mensual (60 Días Lanzamiento)',
+                  en: 'Monthly (60-Day Launch)',
+                },
+                {
+                  id: 'quarterly',
+                  es: '3 Meses • Congela Tarifa',
+                  en: '3 Months • Rate Lock',
+                },
+                {
+                  id: 'semiannual',
+                  es: '6 Meses • -15% OFF',
+                  en: '6 Months • -15% OFF',
+                },
+                {
+                  id: 'annual',
+                  es: 'Anual • -25% OFF',
+                  en: 'Annual • -25% OFF',
+                },
+              ] as const
+            ).map((cycle) => (
+              <button
+                key={cycle.id}
+                type="button"
+                onClick={() => setPlanBillingCycle(cycle.id)}
+                className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                  planBillingCycle === cycle.id
+                    ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
+                    : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
+                }`}
+              >
+                {isEn ? cycle.en : cycle.es}
+              </button>
+            ))}
+          </div>
+
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-cyan-950/30 border border-cyan-500/30 text-center text-[11px] sm:text-xs text-cyan-200 leading-relaxed">
+            {isEn ? (
+              <>
+                ⏳ <strong>Google Cloud 60-Day Window:</strong> Enjoy special launch rates during your listing&apos;s 60-day Google verification period (Smart QR Shield + AI replies ready to copy). From <strong>Day 61</strong>, direct <strong>1-click Google Maps reply</strong> unlocks automatically. Lock your launch rate with 3 months, or save 15% (6m) / 25% (12m)!
+              </>
+            ) : (
+              <>
+                ⏳ <strong>Ventana Oficial Google de 60 Días:</strong> Aprovecha la tarifa especial de lanzamiento durante los primeros 60 días de maduración de tu ficha en Google (Escudo Smart QR + respuestas IA listas para copiar). Desde el <strong>Día 61</strong> se activa la <strong>respuesta en 1 clic directo</strong>. ¡Congela el precio pagando 3 meses, o ahorra 15% (6 meses) y 25% (Anual) con 1 clic incluido desde el día 61!
+              </>
+            )}
+          </div>
+        </div>
+
         {/* 4 Main Bespoke Architecture Cards (Zero Public Prices) */}
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 max-w-[1700px] mx-auto items-stretch">
           
@@ -1950,7 +2227,31 @@ export default function HomePage() {
 
               <div>
                 <h3 className="text-2xl font-black text-white">{t.plans.plan1Name}</h3>
-                <span className="text-xs text-emerald-400 font-bold block mt-0.5">{isEn ? 'Tailored Proposal' : 'Propuesta a la Medida'}</span>
+                <div className="mt-2">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-3xl font-black text-emerald-400 font-mono">
+                      ${planBillingCycle === 'semiannual' ? 30 : planBillingCycle === 'annual' ? 26 : 35}
+                    </span>
+                    <span className="text-xs font-bold text-slate-300">USD / {isEn ? 'mo' : 'mes'}</span>
+                  </div>
+                  <p className="text-[11px] text-emerald-300/90 font-semibold mt-0.5">
+                    {planBillingCycle === 'monthly'
+                      ? isEn
+                        ? 'First 60 days · then $49/mo with 1-click reply'
+                        : 'Primeros 60 días · luego $49/mes con 1 clic'
+                      : planBillingCycle === 'quarterly'
+                        ? isEn
+                          ? '$105 USD / 3 mos · Rate locked + 1-click Day 61'
+                          : '$105 USD cada 3 meses · Tarifa congelada + 1 clic día 61'
+                        : planBillingCycle === 'semiannual'
+                          ? isEn
+                            ? '$179 USD / 6 mos (15% OFF) + 1-click Day 61'
+                            : '$179 USD / 6 meses (15% OFF) + 1 clic día 61'
+                          : isEn
+                            ? '$315 USD / yr (25% OFF) + 1-click Day 61'
+                            : '$315 USD / año (25% OFF) + 1 clic día 61'}
+                  </p>
+                </div>
                 <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">
                   {t.plans.plan1Desc}
                 </p>
@@ -2020,7 +2321,31 @@ export default function HomePage() {
 
               <div>
                 <h3 className="text-2xl font-black text-white">{t.plans.plan2Name}</h3>
-                <span className="text-xs text-amber-400 font-bold block mt-0.5">{isEn ? 'Tailored Architecture' : 'Estructura a la Medida'}</span>
+                <div className="mt-2">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-3xl font-black text-amber-400 font-mono">
+                      ${planBillingCycle === 'semiannual' ? 50 : planBillingCycle === 'annual' ? 44 : 59}
+                    </span>
+                    <span className="text-xs font-bold text-slate-300">USD / {isEn ? 'mo' : 'mes'}</span>
+                  </div>
+                  <p className="text-[11px] text-amber-300/90 font-semibold mt-0.5">
+                    {planBillingCycle === 'monthly'
+                      ? isEn
+                        ? 'First 60 days · then $99/mo with 1-click reply'
+                        : 'Primeros 60 días · luego $99/mes con 1 clic'
+                      : planBillingCycle === 'quarterly'
+                        ? isEn
+                          ? '$177 USD / 3 mos · Rate locked + 1-click Day 61'
+                          : '$177 USD cada 3 meses · Tarifa congelada + 1 clic día 61'
+                        : planBillingCycle === 'semiannual'
+                          ? isEn
+                            ? '$301 USD / 6 mos (15% OFF) + 1-click Day 61'
+                            : '$301 USD / 6 meses (15% OFF) + 1 clic día 61'
+                          : isEn
+                            ? '$531 USD / yr (25% OFF) + 1-click Day 61'
+                            : '$531 USD / año (25% OFF) + 1 clic día 61'}
+                  </p>
+                </div>
                 <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">
                   {t.plans.plan2Desc}
                 </p>
@@ -2098,7 +2423,33 @@ export default function HomePage() {
 
               <div>
                 <h3 className="text-2xl font-black text-white">{t.plans.plan3Name}</h3>
-                <span className="text-xs text-purple-400 font-bold block mt-0.5">{isEn ? 'Multi-Location Architecture' : 'Arquitectura Multi-Local a la Medida'}</span>
+                <div className="mt-2">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-3xl font-black text-purple-400 font-mono">
+                      ${planBillingCycle === 'semiannual' ? 101 : planBillingCycle === 'annual' ? 89 : 119}
+                    </span>
+                    <span className="text-xs font-bold text-slate-300">
+                      USD / {isEn ? 'mo per venue' : 'mes por sede'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-purple-300/90 font-semibold mt-0.5">
+                    {planBillingCycle === 'monthly'
+                      ? isEn
+                        ? 'First 60 days · then $159/mo per venue'
+                        : 'Primeros 60 días · luego $159/mes por sede'
+                      : planBillingCycle === 'quarterly'
+                        ? isEn
+                          ? '3-month lock · Rate frozen + 1-click Day 61'
+                          : 'Pago trimestral · Tarifa congelada + 1 clic día 61'
+                        : planBillingCycle === 'semiannual'
+                          ? isEn
+                            ? '6-month plan (15% OFF) + 1-click Day 61'
+                            : 'Pago semestral (15% OFF) + 1 clic día 61'
+                          : isEn
+                            ? 'Annual plan (25% OFF) + 1-click Day 61'
+                            : 'Pago anual (25% OFF) + 1 clic día 61'}
+                  </p>
+                </div>
                 <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">
                   {t.plans.plan3Desc}
                 </p>
@@ -2172,7 +2523,36 @@ export default function HomePage() {
 
               <div>
                 <h3 className="text-2xl font-black text-white">{t.plans.plan4Name}</h3>
-                <span className="text-xs text-cyan-400 font-bold block mt-0.5">{isEn ? 'Enterprise SLA & Infrastructure' : 'Infraestructura & SLA Corporativo'}</span>
+                <div className="mt-2">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-xs font-bold text-cyan-300 uppercase">
+                      {isEn ? 'From' : 'Desde'}
+                    </span>
+                    <span className="text-3xl font-black text-cyan-400 font-mono">
+                      ${planBillingCycle === 'semiannual' ? 85 : planBillingCycle === 'annual' ? 75 : 100}
+                    </span>
+                    <span className="text-xs font-bold text-slate-300">
+                      USD / {isEn ? 'mo per venue' : 'mes por sede'}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-cyan-300/90 font-semibold mt-0.5">
+                    {planBillingCycle === 'monthly'
+                      ? isEn
+                        ? '5+ venues (volume negotiable) · then from $219/venue'
+                        : 'Desde 5 sedes (negociable) · luego desde $219/sede'
+                      : planBillingCycle === 'quarterly'
+                        ? isEn
+                          ? '5+ venues · 3-mo rate lock + 1-click Day 61'
+                          : '5+ sedes · Tarifa congelada 3 meses + 1 clic día 61'
+                        : planBillingCycle === 'semiannual'
+                          ? isEn
+                            ? '5+ venues · 6-mo plan (15% OFF) + 1-click Day 61'
+                            : '5+ sedes · Semestral (15% OFF) + 1 clic día 61'
+                          : isEn
+                            ? '5+ venues · Annual plan (25% OFF) + 1-click Day 61'
+                            : '5+ sedes · Anual (25% OFF) + 1 clic día 61'}
+                  </p>
+                </div>
                 <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">
                   {t.plans.plan4Desc}
                 </p>
