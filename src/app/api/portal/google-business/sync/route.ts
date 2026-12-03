@@ -94,6 +94,43 @@ export async function POST(request: Request) {
 
         if (isQuotaWait && placesKey && branch?.googlePlaceId) {
           try {
+            // 1. Try Places API (New) first
+            const newRes = await fetch(
+              `https://places.googleapis.com/v1/places/${encodeURIComponent(
+                branch.googlePlaceId
+              )}?languageCode=es`,
+              {
+                headers: {
+                  'X-Goog-Api-Key': placesKey,
+                  'X-Goog-FieldMask': 'reviews,rating,userRatingCount',
+                },
+              }
+            );
+            const newData = await newRes.json();
+            const newReviews = Array.isArray(newData?.reviews) ? newData.reviews : [];
+            if (newReviews.length > 0) {
+              const mappedNew: GoogleReview[] = newReviews.map((r: any, idx: number) => ({
+                id: `places-${branch.id}-${r.publishTime || idx}`,
+                businessId: business.id,
+                branchId: branch.id || 'main',
+                authorName: r.authorAttribution?.displayName || 'Cliente de Google',
+                rating: Number(r.rating) || 5,
+                comment: r.text?.text || r.originalText?.text || '',
+                createdAt: r.publishTime || new Date().toISOString(),
+                status: 'unanswered',
+              }));
+              const syncedCount = await upsertGoogleReviews(mappedNew);
+              return NextResponse.json({
+                success: true,
+                syncedCount,
+                totalFound: mappedNew.length,
+                averageRating: newData?.rating || null,
+                totalReviewCount: newData?.userRatingCount || mappedNew.length,
+                message: `✅ Sincronizadas ${syncedCount} reseñas recientes de Google Maps (en espera de cuota GBP oficial para historial completo y respuesta en 1 clic).`,
+              });
+            }
+
+            // 2. Fallback to Legacy Places Details if enabled
             const pRes = await fetch(
               `https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(
                 branch.googlePlaceId
