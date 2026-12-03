@@ -102,6 +102,23 @@ const LIVE_TICKER_ITEMS = [
   },
 ];
 
+// Country -> Cities cascading list for Strategic Booking Form
+const COUNTRY_CITIES_MAP: Record<string, string[]> = {
+  Colombia: ['Bogotá', 'Medellín', 'Cali', 'Barranquilla', 'Cartagena', 'Bucaramanga', 'Pereira', 'Santa Marta', 'Manizales', 'Cúcuta'],
+  'Estados Unidos': ['Miami', 'Orlando', 'New York', 'Los Angeles', 'Houston', 'Dallas', 'Chicago', 'Austin', 'San Diego', 'Atlanta'],
+  México: ['Ciudad de México (CDMX)', 'Guadalajara', 'Monterrey', 'Cancún', 'Puebla', 'Querétaro', 'Mérida', 'Tijuana', 'Playa del Carmen'],
+  España: ['Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Málaga', 'Bilbao', 'Zaragoza', 'Palma de Mallorca'],
+  Chile: ['Santiago', 'Viña del Mar', 'Valparaíso', 'Concepción', 'Antofagasta', 'La Serena'],
+  Perú: ['Lima', 'Arequipa', 'Cusco', 'Trujillo', 'Piura', 'Chiclayo'],
+  Panamá: ['Ciudad de Panamá', 'David', 'Colón', 'Boquete', 'Coronado'],
+  Ecuador: ['Quito', 'Guayaquil', 'Cuenca', 'Manta', 'Ambato'],
+  Argentina: ['Buenos Aires', 'Córdoba', 'Rosario', 'Mendoza', 'Mar del Plata', 'Bariloche'],
+  'Costa Rica': ['San José', 'Heredia', 'Alajuela', 'Cartago', 'Tamarindo', 'Jacó'],
+  'República Dominicana': ['Santo Domingo', 'Punta Cana', 'Santiago de los Caballeros', 'Puerto Plata'],
+  Venezuela: ['Caracas', 'Valencia', 'Maracaibo', 'Barquisimeto', 'Mérida', 'Lechería'],
+  'Otro País': [],
+};
+
 // Interactive Niche Showcase Data
 const SHOWCASE_NICHES = [
   {
@@ -525,7 +542,9 @@ export default function HomePage() {
     businessName: '',
     category: PRESTIGIA_NICHES[0].label,
     phone: '',
+    country: 'Colombia',
     city: 'Bogotá',
+    customCity: '',
     branchCount: '1',
     preferredTime: 'Mañana (9:00 AM - 12:00 PM)',
     primaryGoal: 'Aumentar clientes y reseñas 5★ en Google Maps',
@@ -704,11 +723,17 @@ export default function HomePage() {
     setSubmittingLead(true);
 
     try {
+      const resolvedCity =
+        leadForm.country === 'Otro País' || leadForm.city === '__other__'
+          ? leadForm.customCity.trim() || leadForm.country
+          : `${leadForm.city}, ${leadForm.country}`;
+
       const res = await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...leadForm,
+          city: resolvedCity,
           notes: `[Horario preferido: ${leadForm.preferredTime}] • [Meta: ${leadForm.primaryGoal}] ${leadForm.notes ? `• ${leadForm.notes}` : ''}`,
         }),
       });
@@ -2738,6 +2763,79 @@ export default function HomePage() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {/* País */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    {isEn ? 'Country *' : 'País *'}
+                  </label>
+                  <select
+                    value={leadForm.country}
+                    onChange={(e) => {
+                      const nextCountry = e.target.value;
+                      const cities = COUNTRY_CITIES_MAP[nextCountry] || [];
+                      setLeadForm({
+                        ...leadForm,
+                        country: nextCountry,
+                        city: cities.length > 0 ? cities[0] : '__other__',
+                        customCity: '',
+                      });
+                    }}
+                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
+                  >
+                    {Object.keys(COUNTRY_CITIES_MAP).map((countryName) => (
+                      <option key={countryName} value={countryName}>
+                        {countryName}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                {/* Ciudad dependiente del País */}
+                <div>
+                  <label className="block text-xs font-semibold text-slate-300 mb-1">
+                    {isEn ? 'City *' : 'Ciudad *'}
+                  </label>
+                  {(COUNTRY_CITIES_MAP[leadForm.country] || []).length > 0 ? (
+                    <div className="space-y-2">
+                      <select
+                        value={leadForm.city}
+                        onChange={(e) => setLeadForm({ ...leadForm, city: e.target.value })}
+                        className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
+                      >
+                        {(COUNTRY_CITIES_MAP[leadForm.country] || []).map((cityName) => (
+                          <option key={cityName} value={cityName}>
+                            {cityName}
+                          </option>
+                        ))}
+                        <option value="__other__">
+                          {isEn ? 'Other city (type manually)...' : 'Otra ciudad (escribir)...'}
+                        </option>
+                      </select>
+                      {leadForm.city === '__other__' && (
+                        <input
+                          type="text"
+                          required
+                          value={leadForm.customCity}
+                          onChange={(e) => setLeadForm({ ...leadForm, customCity: e.target.value })}
+                          placeholder={isEn ? 'Type your city...' : 'Escribe tu ciudad...'}
+                          className="w-full bg-[#141A26] border border-amber-500/50 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-2.5 outline-none transition"
+                        />
+                      )}
+                    </div>
+                  ) : (
+                    <input
+                      type="text"
+                      required
+                      value={leadForm.customCity}
+                      onChange={(e) => setLeadForm({ ...leadForm, customCity: e.target.value })}
+                      placeholder={isEn ? 'Country & City...' : 'Escribe tu país y ciudad...'}
+                      className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none transition"
+                    />
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Nicho Comercial */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">
@@ -2753,57 +2851,44 @@ export default function HomePage() {
                         {n.icon} {n.label}
                       </option>
                     ))}
+                    <option value="Profesional Independiente">
+                      💼 {isEn ? 'Independent Professional' : 'Profesional Independiente (Médico, Abogado, Técnico...)'}
+                    </option>
                   </select>
-                </div>
-
-                {/* Ciudad */}
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    {isEn ? 'City / Location *' : 'Ciudad / Ubicación *'}
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={leadForm.city}
-                    onChange={(e) => setLeadForm({ ...leadForm, city: e.target.value })}
-                    placeholder={isEn ? 'e.g. Miami, Madrid, Bogotá...' : 'Ej: Bogotá, Medellín, Cali, CDMX...'}
-                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none transition"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {/* WhatsApp */}
-                <div>
-                  <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    {t.booking.phoneLabel}
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    value={leadForm.phone}
-                    onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
-                    placeholder="+1 305 123 4567"
-                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none font-mono transition"
-                  />
                 </div>
 
                 {/* Número de Sedes */}
                 <div>
                   <label className="block text-xs font-semibold text-slate-300 mb-1">
-                    {isEn ? 'How many physical venues do you operate?' : '¿Cuántas Sedes Físicas Tienes?'}
+                    {isEn ? 'Plan / How many venues do you operate?' : 'Plan / ¿Cuántas Sedes Físicas Tienes?'}
                   </label>
                   <select
                     value={leadForm.branchCount}
                     onChange={(e) => setLeadForm({ ...leadForm, branchCount: e.target.value })}
                     className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
                   >
-                    <option value="1">{isEn ? '1 Venue (Single Location)' : '1 Sede (Punto Único)'}</option>
-                    <option value="2-3">{isEn ? '2 to 3 Venues' : '2 a 3 Sedes'}</option>
-                    <option value="4-10">{isEn ? '4 to 10 Venues (Chain)' : '4 a 10 Sedes (Cadena)'}</option>
-                    <option value="10+">{isEn ? '10+ Venues (Holding / Enterprise)' : 'Más de 10 Sedes (Holding)'}</option>
+                    <option value="Independiente">{isEn ? 'Independent Professional ($35/mo)' : 'Profesional Independiente ($35/mes)'}</option>
+                    <option value="1">{isEn ? '1 Venue — Pro Plan ($59/mo)' : '1 Sede — Plan Pro ($59/mes)'}</option>
+                    <option value="2-3">{isEn ? '2 to 3 Venues — Elite ($119/venue)' : '2 a 3 Sedes — Élite ($119/sede)'}</option>
+                    <option value="5-9">{isEn ? '5 to 9 Venues — Enterprise (from $100/venue)' : '5 a 9 Sedes — Empresarial (desde $100/sede)'}</option>
+                    <option value="10+">{isEn ? '10+ Venues — Enterprise Negotiable' : '10+ Sedes — Empresarial Negociable'}</option>
                   </select>
                 </div>
+              </div>
+
+              {/* WhatsApp */}
+              <div>
+                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                  {t.booking.phoneLabel}
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={leadForm.phone}
+                  onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
+                  placeholder="+57 300 123 4567 / +1 305 123 4567"
+                  className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none font-mono transition"
+                />
               </div>
 
               {/* Fila Especial: Horario de Llamada & Meta Principal */}
