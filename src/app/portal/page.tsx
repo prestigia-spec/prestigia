@@ -10745,26 +10745,40 @@ export default function PortalPage() {
                   </button>
                 )}
 
-                {session?.branches[0]?.googleReviewUrl && (
-                  <a
-                    href={
-                      (selectedBranchId !== 'all'
-                        ? session.branches.find(b => b.id === selectedBranchId)?.googleReviewUrl
-                        : session.branches[0]?.googleReviewUrl) || '#'
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm ${
-                      theme === 'light'
-                        ? 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-indigo-200'
-                        : 'bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border-indigo-500/30'
-                    }`}
-                    title={lang === 'en' ? 'Open official Google Maps listing in new tab' : 'Abrir ficha oficial de Google Maps en pestaña nueva'}
-                  >
-                    <span>{lang === 'en' ? 'View Google Profile' : 'Ver Ficha en Google Maps'}</span>
-                    <ExternalLink className="w-3.5 h-3.5 text-indigo-400" />
-                  </a>
-                )}
+                {(() => {
+                  const targetBranchObj =
+                    selectedBranchId !== 'all'
+                      ? session?.branches.find((b) => b.id === selectedBranchId) || session?.branches[0]
+                      : session?.branches[0];
+                  if (!targetBranchObj) return null;
+                  let placeId = targetBranchObj.googlePlaceId || '';
+                  if (!placeId && targetBranchObj.googleReviewUrl) {
+                    const m = targetBranchObj.googleReviewUrl.match(/placeid=([^&]+)/i);
+                    if (m?.[1]) placeId = decodeURIComponent(m[1]);
+                  }
+                  const queryName = encodeURIComponent(
+                    `${session?.business?.name || ''} ${targetBranchObj.name || ''}`.trim() || 'Google Maps'
+                  );
+                  const viewProfileUrl = placeId
+                    ? `https://www.google.com/maps/search/?api=1&query=${queryName}&query_place_id=${encodeURIComponent(placeId)}`
+                    : `https://www.google.com/maps/search/?api=1&query=${queryName}`;
+                  return (
+                    <a
+                      href={viewProfileUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 cursor-pointer active:scale-95 shadow-sm ${
+                        theme === 'light'
+                          ? 'bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-indigo-200'
+                          : 'bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border-indigo-500/30'
+                      }`}
+                      title={lang === 'en' ? 'Open Google Maps listing to view and copy reviews' : 'Abrir ficha de Google Maps para ver y copiar reseñas'}
+                    >
+                      <span>{lang === 'en' ? 'View Reviews on Google Maps' : 'Ver Reseñas en Google Maps'}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-indigo-400" />
+                    </a>
+                  );
+                })()}
               </div>
             </div>
             {googleSyncFeedback && (
