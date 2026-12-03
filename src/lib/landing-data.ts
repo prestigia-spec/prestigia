@@ -540,6 +540,18 @@ export function getFaqs(lang: LandingLang) {
         q: 'How does multi-location management work for restaurant chains or franchises?',
         a: 'From the Client Portal dock, brand directors toggle between specific locations or access the consolidated Macro view to compare staff performance and overall reputation across all venues.',
       },
+      {
+        q: 'How does the 60-day Founders Plan work and what happens afterward?',
+        a: 'Through December 31, you get our special Founders launch rate for your first 60 days (monthly or 10% OFF paying both months upfront, with zero lock-in contracts). Starting January 1, Presale rates apply, and once 1-Click Reply activates upon passing Google security review, regular pricing (higher) takes effect.',
+      },
+      {
+        q: 'How does 1-Click Google Reply work and why does it require security review?',
+        a: 'From day one, our AI Assistant drafts personalized replies in 3 tones ready to copy (Pro, Elite, and Enterprise plans). For account security and Google validation policies, direct 1-click publishing inside Prestigia unlocks automatically upon passing Google security review.',
+      },
+      {
+        q: 'Does Prestigia work for independent professionals (doctors, lawyers, consultants)?',
+        a: 'Yes! Our Independent Plan ($35 USD/mo Founders rate) is designed specifically for solo professionals. Having a verified Google profile with 5★ reviews multiplies client trust when people search for your services on Google.',
+      },
     ];
   }
   return [
@@ -570,6 +582,18 @@ export function getFaqs(lang: LandingLang) {
     {
       q: '¿Cómo funciona el control multisede para cadenas y franquicias?',
       a: 'Desde el panel central conmutas entre sucursales individuales o activas la vista "Todas las Sedes" para comparar el podio de atención de meseros y la calificación promedio entre tus diferentes locales.',
+    },
+    {
+      q: '¿Cómo funciona el Plan Fundadores de 60 días y qué pasa después?',
+      a: 'Hasta el 31 de diciembre accedes a la tarifa especial de Fundadores por tus primeros 60 días (pago mensual o con 10% de descuento pagando los 2 meses juntos, sin contratos forzosos). Desde el 1 de enero aplica tarifa Preventa (60 días) y, al habilitarse la Respuesta en 1 Clic tras pasar la revisión de seguridad ante Google, aplicará la tarifa regular (mayor).',
+    },
+    {
+      q: '¿Cómo funciona la Respuesta en 1 Clic en Google y por qué requiere revisión de seguridad?',
+      a: 'Desde el día 1 cuentas con el Asistente IA que redacta respuestas en 3 tonos listas para copiar (planes Pro, Élite y Empresarial). Por seguridad y políticas de validación de Google, la publicación directa en 1 clic desde Prestigia se habilita al completar la revisión de seguridad ante Google.',
+    },
+    {
+      q: '¿Prestigia sirve para profesionales independientes (médicos, abogados, técnicos)?',
+      a: 'Sí. Contamos con el Plan Independiente ($35 USD/mes en Fundadores) pensado para profesionales con ficha de Google. Tener reseñas 5★ verificadas multiplica la confianza cuando un cliente busca tus servicios en Google.',
     },
   ];
 }
