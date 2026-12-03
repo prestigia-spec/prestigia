@@ -2538,19 +2538,19 @@ export default function HomePage() {
                   <p className="text-[11px] text-cyan-300/90 font-semibold mt-0.5">
                     {planBillingCycle === 'monthly'
                       ? isEn
-                        ? '5+ venues (volume negotiable) · then from $219/venue'
-                        : 'Desde 5 sedes (negociable) · luego desde $219/sede'
+                        ? '5+ venues (negotiable 10+ venues) · then from $219/venue'
+                        : 'Desde 5 sedes (negociable 10+ sedes) · luego desde $219/sede'
                       : planBillingCycle === 'quarterly'
                         ? isEn
-                          ? '5+ venues · 3-mo rate lock + 1-click Day 61'
-                          : '5+ sedes · Tarifa congelada 3 meses + 1 clic día 61'
+                          ? '5+ venues (negotiable 10+) · 3-mo rate lock + 1-click Day 61'
+                          : '5+ sedes (negociable 10+) · Tarifa congelada 3m + 1 clic día 61'
                         : planBillingCycle === 'semiannual'
                           ? isEn
-                            ? '5+ venues · 6-mo plan (15% OFF) + 1-click Day 61'
-                            : '5+ sedes · Semestral (15% OFF) + 1 clic día 61'
+                            ? '5+ venues (negotiable 10+) · 6-mo (15% OFF) + 1-click Day 61'
+                            : '5+ sedes (negociable 10+) · Semestral (15% OFF) + 1 clic día 61'
                           : isEn
-                            ? '5+ venues · Annual plan (25% OFF) + 1-click Day 61'
-                            : '5+ sedes · Anual (25% OFF) + 1 clic día 61'}
+                            ? '5+ venues (negotiable 10+) · Annual (25% OFF) + 1-click Day 61'
+                            : '5+ sedes (negociable 10+) · Anual (25% OFF) + 1 clic día 61'}
                   </p>
                 </div>
                 <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">
