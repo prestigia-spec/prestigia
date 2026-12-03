@@ -873,6 +873,8 @@ export default function HomePage() {
               <a href="#planes" className="hover:text-amber-400 transition whitespace-nowrap">{t.nav.plans}</a>
               <Link
                 href="/dossier"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="hover:text-amber-300 transition whitespace-nowrap text-amber-400/90 flex items-center gap-1 font-bold"
               >
                 <FileSpreadsheet className="w-3 h-3 text-amber-400" />
@@ -884,6 +886,8 @@ export default function HomePage() {
             <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <Link
                 href="/auditor"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => trackAction('click_auditor_from_navbar')}
                 className="px-3 sm:px-4 py-2 rounded-xl bg-cyan-950/70 hover:bg-cyan-900 text-cyan-300 font-bold text-xs border border-cyan-500/40 transition flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
@@ -894,6 +898,8 @@ export default function HomePage() {
 
               <Link
                 href="/portal"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => trackAction('click_portal_from_navbar')}
                 className="px-3 sm:px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-xs border border-slate-700/80 transition flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
@@ -996,6 +1002,8 @@ export default function HomePage() {
               <span className="text-slate-400">{t.hero.auditorPrompt}</span>
               <Link
                 href="/auditor"
+                target="_blank"
+                rel="noopener noreferrer"
                 onClick={() => trackAction('click_hero_auditor_link')}
                 className="text-cyan-400 hover:text-cyan-300 font-bold flex items-center gap-1 group/audit underline underline-offset-4 decoration-cyan-500/40 cursor-pointer"
               >
@@ -1371,6 +1379,8 @@ export default function HomePage() {
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <Link
                   href="/auditor"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => trackAction('click_auditor_preview_btn')}
                   className="px-8 py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-teal-400 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 font-black text-sm shadow-xl shadow-cyan-500/25 transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer animate-shimmer whitespace-nowrap"
                 >
@@ -1597,6 +1607,8 @@ export default function HomePage() {
                 </div>
                 <Link
                   href="/auditor"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-cyan-300 transition"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
@@ -2153,6 +2165,8 @@ export default function HomePage() {
                 <span>{t.tour.rolesNote}</span>
                 <Link
                   href="/portal"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1"
                 >
                   <span>{t.tour.portalLink}</span>
@@ -2610,6 +2624,8 @@ export default function HomePage() {
           <div className="shrink-0 flex flex-wrap items-center justify-center gap-2.5">
             <Link
               href="/dossier"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500/20 to-amber-600/30 hover:from-amber-500/30 hover:to-amber-600/40 text-amber-300 border border-amber-500/50 text-xs font-bold transition flex items-center gap-2 shadow-lg shadow-amber-500/10 cursor-pointer active:scale-95"
             >
               <FileSpreadsheet className="w-4 h-4 text-amber-400" />
@@ -2973,15 +2989,15 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-xs">
-            <Link href="/portal" className="text-slate-300 hover:text-white transition flex items-center gap-1.5 font-semibold">
+            <Link href="/portal" target="_blank" rel="noopener noreferrer" className="text-slate-300 hover:text-white transition flex items-center gap-1.5 font-semibold">
               <Lock className="w-3.5 h-3.5 text-indigo-400" />
               <span>{t.nav.clientPortal}</span>
             </Link>
-            <Link href="/dossier" className="text-amber-400 hover:text-amber-300 transition flex items-center gap-1.5 font-semibold">
+            <Link href="/dossier" target="_blank" rel="noopener noreferrer" className="text-amber-400 hover:text-amber-300 transition flex items-center gap-1.5 font-semibold">
               <FileSpreadsheet className="w-3.5 h-3.5 text-amber-400" />
               <span>{t.nav.dossier}</span>
             </Link>
-            <Link href="/auditor" className="text-cyan-400 hover:text-cyan-300 transition flex items-center gap-1.5 font-semibold">
+            <Link href="/auditor" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:text-cyan-300 transition flex items-center gap-1.5 font-semibold">
               <Search className="w-3.5 h-3.5 text-cyan-400" />
               <span>{t.nav.auditor}</span>
             </Link>
@@ -2995,17 +3011,19 @@ export default function HomePage() {
               <span>{isEn ? 'Direct WhatsApp Support' : 'Atención Directa WhatsApp'}</span>
             </a>
             <span className="text-slate-700 hidden sm:inline">|</span>
-            <span className="text-slate-500 font-medium">Colombia • México • Chile • United States • Spain</span>
+            <span className="text-slate-500 font-medium">
+              {isEn ? 'All Latin America • USA • Europe' : 'Toda Latinoamérica • USA • Europa'}
+            </span>
           </div>
         </div>
 
         <div className="max-w-[1700px] mx-auto mt-8 pt-6 border-t border-slate-900 text-[10px] text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
           <p>© {new Date().getFullYear()} Prestigia Technologies. {isEn ? 'All rights reserved.' : 'Todos los derechos reservados.'}</p>
           <div className="flex items-center gap-4">
-            <Link href="/privacidad" className="text-slate-400 hover:text-white underline transition">
+            <Link href="/privacidad" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white underline transition">
               {isEn ? 'Privacy Policy' : 'Política de Privacidad'}
             </Link>
-            <Link href="/terminos" className="text-slate-400 hover:text-white underline transition">
+            <Link href="/terminos" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white underline transition">
               {isEn ? 'Terms of Service' : 'Términos de Servicio'}
             </Link>
           </div>
