@@ -559,7 +559,7 @@ export default function HomePage() {
   const [starTargetRating, setStarTargetRating] = useState<number>(4.6);
 
   // Plans Billing Cycle State
-  const [planBillingCycle, setPlanBillingCycle] = useState<'monthly' | 'quarterly' | 'semiannual' | 'annual'>('monthly');
+  const [planBillingCycle, setPlanBillingCycle] = useState<'monthly' | 'twoMonths'>('monthly');
 
   // Before vs After Comparison Switch
   const [comparisonMode, setComparisonMode] = useState<'with' | 'without'>('with');
@@ -1940,10 +1940,10 @@ export default function HomePage() {
                 </span>
               </div>
               <ul className="space-y-2 text-xs text-slate-200">
-                <li>✓ {isEn ? 'Flexible monthly or discounted 3/6/12-month cycles' : 'Planes flexibles mensuales o con descuento a 3, 6 y 12 meses'}</li>
+                <li>✓ {isEn ? 'Flexible 60-day launch plans (10% OFF paying 2 months)' : 'Planes flexibles de 60 días por lanzamiento (10% OFF pagando 2 meses)'}</li>
                 <li>✓ {isEn ? 'Native WhatsApp Shield + Smart QR in Spanish & English' : 'Escudo WhatsApp nativo + Smart QR 100% en español e inglés'}</li>
                 <li>✓ {isEn ? 'AI replies, Staff Podium, TV Wallboard & VIP Giveaways included' : 'IA, Podio de personal, TV Wallboard y Sorteos VIP incluidos'}</li>
-                <li>✓ {isEn ? 'Direct 1-click Google reply enabled from Day 61 / API verification' : 'Respuesta en 1 clic directa en Google desde el día 61'}</li>
+                <li>✓ {isEn ? 'Direct 1-click Google reply included once official API activates' : 'Respuesta en 1 clic directa incluida al activarse la API oficial'}</li>
               </ul>
             </div>
           </div>
@@ -2155,30 +2155,20 @@ export default function HomePage() {
           </p>
         </div>
 
-        {/* Billing Cycle Selector & 60-Day Google Verification Transparency Banner */}
+        {/* Founders 60-Day Billing Selector & Urgency Banner */}
         <div className="max-w-4xl mx-auto mb-10 space-y-4">
-          <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-[#0D1424] border border-slate-800 shadow-lg">
+          <div className="flex flex-wrap items-center justify-center gap-2 p-1.5 rounded-2xl bg-[#0D1424] border border-slate-800 shadow-lg w-fit mx-auto">
             {(
               [
                 {
                   id: 'monthly',
-                  es: 'Mensual (60 Días Lanzamiento)',
-                  en: 'Monthly (60-Day Launch)',
+                  es: 'Mensual • Plan Fundadores (60 Días)',
+                  en: 'Monthly • Founders Plan (60 Days)',
                 },
                 {
-                  id: 'quarterly',
-                  es: '3 Meses • Congela Tarifa',
-                  en: '3 Months • Rate Lock',
-                },
-                {
-                  id: 'semiannual',
-                  es: '6 Meses • -15% OFF',
-                  en: '6 Months • -15% OFF',
-                },
-                {
-                  id: 'annual',
-                  es: 'Anual • -25% OFF',
-                  en: 'Annual • -25% OFF',
+                  id: 'twoMonths',
+                  es: 'Pago 60 Días Juntos (2 Meses) • -10% OFF',
+                  en: 'Pay 60 Days Upfront (2 Mos) • -10% OFF',
                 },
               ] as const
             ).map((cycle) => (
@@ -2186,7 +2176,7 @@ export default function HomePage() {
                 key={cycle.id}
                 type="button"
                 onClick={() => setPlanBillingCycle(cycle.id)}
-                className={`px-4 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+                className={`px-5 py-2.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
                   planBillingCycle === cycle.id
                     ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
                     : 'text-slate-300 hover:text-white hover:bg-slate-800/70'
@@ -2197,14 +2187,14 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-cyan-950/30 border border-cyan-500/30 text-center text-[11px] sm:text-xs text-cyan-200 leading-relaxed">
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30 text-center text-[11px] sm:text-xs text-amber-200 leading-relaxed">
             {isEn ? (
               <>
-                ⏳ <strong>Google Cloud 60-Day Window:</strong> Enjoy special launch rates during your listing&apos;s 60-day Google verification period (Smart QR Shield + AI replies ready to copy). From <strong>Day 61</strong>, direct <strong>1-click Google Maps reply</strong> unlocks automatically. Lock your launch rate with 3 months, or save 15% (6m) / 25% (12m)!
+                🔥 <strong>Founders Offer — Through December 31 Only:</strong> Start with our 60-day launch rate (monthly or <strong>10% OFF</strong> paying both months upfront). Starting <strong>January 1</strong>, Presale rates apply (60-day plan), and once Google&apos;s official <strong>1-Click Reply</strong> activates, regular official pricing (higher) takes effect.
               </>
             ) : (
               <>
-                ⏳ <strong>Ventana Oficial Google de 60 Días:</strong> Aprovecha la tarifa especial de lanzamiento durante los primeros 60 días de maduración de tu ficha en Google (Escudo Smart QR + respuestas IA listas para copiar). Desde el <strong>Día 61</strong> se activa la <strong>respuesta en 1 clic directo</strong>. ¡Congela el precio pagando 3 meses, o ahorra 15% (6 meses) y 25% (Anual) con 1 clic incluido desde el día 61!
+                🔥 <strong>Plan Fundadores — Solo hasta el 31 de Diciembre:</strong> Entra con tarifa especial por tus primeros 60 días (mensual o con <strong>10% OFF</strong> pagando los 2 meses juntos). Desde el <strong>1 de Enero</strong> sube a tarifa Preventa (60 días) y, al activarse la <strong>Respuesta en 1 Clic</strong> oficial, aplicará la tarifa regular (mayor).
               </>
             )}
           </div>
@@ -2230,26 +2220,20 @@ export default function HomePage() {
                 <div className="mt-2">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-3xl font-black text-emerald-400 font-mono">
-                      ${planBillingCycle === 'semiannual' ? 30 : planBillingCycle === 'annual' ? 26 : 35}
+                      ${planBillingCycle === 'twoMonths' ? 63 : 35}
                     </span>
-                    <span className="text-xs font-bold text-slate-300">USD / {isEn ? 'mo' : 'mes'}</span>
+                    <span className="text-xs font-bold text-slate-300">
+                      USD / {planBillingCycle === 'twoMonths' ? (isEn ? '2 mos' : '2 meses') : (isEn ? 'mo' : 'mes')}
+                    </span>
                   </div>
                   <p className="text-[11px] text-emerald-300/90 font-semibold mt-0.5">
-                    {planBillingCycle === 'monthly'
+                    {planBillingCycle === 'twoMonths'
                       ? isEn
-                        ? 'First 60 days · then $49/mo with 1-click reply'
-                        : 'Primeros 60 días · luego $49/mes con 1 clic'
-                      : planBillingCycle === 'quarterly'
-                        ? isEn
-                          ? '$105 USD / 3 mos · Rate locked + 1-click Day 61'
-                          : '$105 USD cada 3 meses · Tarifa congelada + 1 clic día 61'
-                        : planBillingCycle === 'semiannual'
-                          ? isEn
-                            ? '$179 USD / 6 mos (15% OFF) + 1-click Day 61'
-                            : '$179 USD / 6 meses (15% OFF) + 1 clic día 61'
-                          : isEn
-                            ? '$315 USD / yr (25% OFF) + 1-click Day 61'
-                            : '$315 USD / año (25% OFF) + 1 clic día 61'}
+                        ? '10% OFF (eq. $31.50/mo) · 60-day Founders Plan (until Dec 31)'
+                        : '10% OFF (equiv. $31.50/mes) · Plan Fundadores 60 días (hasta 31 Dic)'
+                      : isEn
+                        ? 'Founders 60-day rate (until Dec 31) · Higher regular rate on 1-click launch'
+                        : 'Tarifa Fundadores 60 días (hasta 31 Dic) · Sube en Enero y al activar 1 clic'}
                   </p>
                 </div>
                 <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">
@@ -2324,26 +2308,20 @@ export default function HomePage() {
                 <div className="mt-2">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-3xl font-black text-amber-400 font-mono">
-                      ${planBillingCycle === 'semiannual' ? 50 : planBillingCycle === 'annual' ? 44 : 59}
+                      ${planBillingCycle === 'twoMonths' ? 106 : 59}
                     </span>
-                    <span className="text-xs font-bold text-slate-300">USD / {isEn ? 'mo' : 'mes'}</span>
+                    <span className="text-xs font-bold text-slate-300">
+                      USD / {planBillingCycle === 'twoMonths' ? (isEn ? '2 mos' : '2 meses') : (isEn ? 'mo' : 'mes')}
+                    </span>
                   </div>
                   <p className="text-[11px] text-amber-300/90 font-semibold mt-0.5">
-                    {planBillingCycle === 'monthly'
+                    {planBillingCycle === 'twoMonths'
                       ? isEn
-                        ? 'First 60 days · then $99/mo with 1-click reply'
-                        : 'Primeros 60 días · luego $99/mes con 1 clic'
-                      : planBillingCycle === 'quarterly'
-                        ? isEn
-                          ? '$177 USD / 3 mos · Rate locked + 1-click Day 61'
-                          : '$177 USD cada 3 meses · Tarifa congelada + 1 clic día 61'
-                        : planBillingCycle === 'semiannual'
-                          ? isEn
-                            ? '$301 USD / 6 mos (15% OFF) + 1-click Day 61'
-                            : '$301 USD / 6 meses (15% OFF) + 1 clic día 61'
-                          : isEn
-                            ? '$531 USD / yr (25% OFF) + 1-click Day 61'
-                            : '$531 USD / año (25% OFF) + 1 clic día 61'}
+                        ? '10% OFF (eq. $53/mo) · 60-day Founders Plan (until Dec 31)'
+                        : '10% OFF (equiv. $53/mes) · Plan Fundadores 60 días (hasta 31 Dic)'
+                      : isEn
+                        ? 'Founders 60-day rate (until Dec 31) · Higher regular rate on 1-click launch'
+                        : 'Tarifa Fundadores 60 días (hasta 31 Dic) · Sube en Enero y al activar 1 clic'}
                   </p>
                 </div>
                 <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">
@@ -2426,28 +2404,20 @@ export default function HomePage() {
                 <div className="mt-2">
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-3xl font-black text-purple-400 font-mono">
-                      ${planBillingCycle === 'semiannual' ? 101 : planBillingCycle === 'annual' ? 89 : 119}
+                      ${planBillingCycle === 'twoMonths' ? 214 : 119}
                     </span>
                     <span className="text-xs font-bold text-slate-300">
-                      USD / {isEn ? 'mo per venue' : 'mes por sede'}
+                      USD / {planBillingCycle === 'twoMonths' ? (isEn ? '2 mos per venue' : '2 meses por sede') : (isEn ? 'mo per venue' : 'mes por sede')}
                     </span>
                   </div>
                   <p className="text-[11px] text-purple-300/90 font-semibold mt-0.5">
-                    {planBillingCycle === 'monthly'
+                    {planBillingCycle === 'twoMonths'
                       ? isEn
-                        ? 'First 60 days · then $159/mo per venue'
-                        : 'Primeros 60 días · luego $159/mes por sede'
-                      : planBillingCycle === 'quarterly'
-                        ? isEn
-                          ? '3-month lock · Rate frozen + 1-click Day 61'
-                          : 'Pago trimestral · Tarifa congelada + 1 clic día 61'
-                        : planBillingCycle === 'semiannual'
-                          ? isEn
-                            ? '6-month plan (15% OFF) + 1-click Day 61'
-                            : 'Pago semestral (15% OFF) + 1 clic día 61'
-                          : isEn
-                            ? 'Annual plan (25% OFF) + 1-click Day 61'
-                            : 'Pago anual (25% OFF) + 1 clic día 61'}
+                        ? '10% OFF (eq. $107/mo/venue) · 60-day Founders Plan (until Dec 31)'
+                        : '10% OFF (equiv. $107/mes/sede) · Plan Fundadores 60 días (hasta 31 Dic)'
+                      : isEn
+                        ? 'Founders 60-day rate (until Dec 31) · Higher regular rate on 1-click launch'
+                        : 'Tarifa Fundadores 60 días (hasta 31 Dic) · Sube en Enero y al activar 1 clic'}
                   </p>
                 </div>
                 <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">
@@ -2529,28 +2499,20 @@ export default function HomePage() {
                       {isEn ? 'From' : 'Desde'}
                     </span>
                     <span className="text-3xl font-black text-cyan-400 font-mono">
-                      ${planBillingCycle === 'semiannual' ? 85 : planBillingCycle === 'annual' ? 75 : 100}
+                      ${planBillingCycle === 'twoMonths' ? 180 : 100}
                     </span>
                     <span className="text-xs font-bold text-slate-300">
-                      USD / {isEn ? 'mo per venue' : 'mes por sede'}
+                      USD / {planBillingCycle === 'twoMonths' ? (isEn ? '2 mos per venue' : '2 meses por sede') : (isEn ? 'mo per venue' : 'mes por sede')}
                     </span>
                   </div>
                   <p className="text-[11px] text-cyan-300/90 font-semibold mt-0.5">
-                    {planBillingCycle === 'monthly'
+                    {planBillingCycle === 'twoMonths'
                       ? isEn
-                        ? '5+ venues (negotiable 10+ venues) · then from $219/venue'
-                        : 'Desde 5 sedes (negociable 10+ sedes) · luego desde $219/sede'
-                      : planBillingCycle === 'quarterly'
-                        ? isEn
-                          ? '5+ venues (negotiable 10+) · 3-mo rate lock + 1-click Day 61'
-                          : '5+ sedes (negociable 10+) · Tarifa congelada 3m + 1 clic día 61'
-                        : planBillingCycle === 'semiannual'
-                          ? isEn
-                            ? '5+ venues (negotiable 10+) · 6-mo (15% OFF) + 1-click Day 61'
-                            : '5+ sedes (negociable 10+) · Semestral (15% OFF) + 1 clic día 61'
-                          : isEn
-                            ? '5+ venues (negotiable 10+) · Annual (25% OFF) + 1-click Day 61'
-                            : '5+ sedes (negociable 10+) · Anual (25% OFF) + 1 clic día 61'}
+                        ? '10% OFF (eq. $90/mo/venue) · 5+ venues (negotiable 10+) · Founders 60d'
+                        : '10% OFF (equiv. $90/mes/sede) · Desde 5 sedes (negociable 10+)'
+                      : isEn
+                        ? '5+ venues (negotiable 10+) · Founders 60-day rate (until Dec 31)'
+                        : 'Desde 5 sedes (negociable 10+ sedes) · Tarifa Fundadores 60 días'}
                   </p>
                 </div>
                 <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">
