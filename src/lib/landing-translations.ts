@@ -5,7 +5,7 @@ export const LANDING_TRANSLATIONS = {
     topBar: {
       liveStatus: 'SISTEMA OPERANDO EN VIVO',
       coverage: 'Plan Fundadores Activo • LATAM, USA & Europa • Escudo Google Maps',
-      rating: '4.93 Calificación',
+      rating: 'Meta 4.8+★ Google',
       support: 'Soporte VIP',
     },
     nav: {
@@ -203,7 +203,7 @@ export const LANDING_TRANSLATIONS = {
     topBar: {
       liveStatus: 'SYSTEM OPERATING LIVE',
       coverage: 'Founders Launch Active • LATAM, USA & Europe • Google Maps Shield',
-      rating: '4.93 Star Rating',
+      rating: '4.8+★ Google Goal',
       support: 'VIP Support',
     },
     nav: {

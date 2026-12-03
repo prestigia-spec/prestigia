@@ -812,18 +812,27 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => handleLanguageChange('es')}
-                  className={`px-2 py-0.5 rounded-lg transition cursor-pointer ${lang === 'es' ? 'bg-amber-500 text-slate-950 font-black shadow' : 'text-slate-400 hover:text-white'}`}
+                  className={`px-2 py-0.5 rounded-lg transition cursor-pointer flex items-center gap-1 ${lang === 'es' ? 'bg-amber-500 text-slate-950 font-black shadow' : 'text-slate-400 hover:text-white'}`}
                   title="Cambiar a Español"
                 >
-                  🇪🇸 ES
+                  <svg viewBox="0 0 24 16" className="w-3.5 h-2.5 rounded-[2px] shrink-0" aria-hidden="true">
+                    <rect width="24" height="16" fill="#AA151B" />
+                    <rect y="4" width="24" height="8" fill="#F1BF00" />
+                  </svg>
+                  <span>ES</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => handleLanguageChange('en')}
-                  className={`px-2 py-0.5 rounded-lg transition cursor-pointer ${lang === 'en' ? 'bg-amber-500 text-slate-950 font-black shadow' : 'text-slate-400 hover:text-white'}`}
+                  className={`px-2 py-0.5 rounded-lg transition cursor-pointer flex items-center gap-1 ${lang === 'en' ? 'bg-amber-500 text-slate-950 font-black shadow' : 'text-slate-400 hover:text-white'}`}
                   title="Switch to English"
                 >
-                  🇺🇸 EN
+                  <svg viewBox="0 0 24 16" className="w-3.5 h-2.5 rounded-[2px] shrink-0" aria-hidden="true">
+                    <rect width="24" height="16" fill="#B22234" />
+                    <path d="M0 2.5h24M0 5.5h24M0 8.5h24M0 11.5h24M0 14.5h24" stroke="#FFFFFF" strokeWidth="1.2" />
+                    <rect width="10.5" height="8.5" fill="#3C3B6E" />
+                  </svg>
+                  <span>EN</span>
                 </button>
               </div>
 
