@@ -84,8 +84,8 @@ export default function DossierOficialPage() {
       title: isEn ? 'Google Maps Radar & Real-Time Monitor' : 'Radar Google Maps & Monitoreo en Vivo',
       badge: isEn ? 'Live Synced' : 'Google Maps en Tiempo Real',
       desc: isEn
-        ? 'Live monitoring of public Google Maps reviews. Displays cumulative ratings, pending reviews, and response velocity without leaving the system.'
-        : 'Monitorea en tiempo real todas las opiniones públicas que ingresan a tu ficha de Google Maps. Muestra la calificación acumulada, conteo de reseñas pendientes y velocidad de respuesta.',
+        ? 'Live monitoring of public Google Maps reviews. Displays cumulative ratings, pending reviews, and prepares AI replies (enabling direct 1-click reply upon passing Google security verification).'
+        : 'Monitorea en tiempo real todas las opiniones públicas que ingresan a tu ficha de Google Maps. Muestra la calificación acumulada, reseñas pendientes y respuestas asistidas (con 1 clic directo tras completar la revisión de seguridad ante Google).',
     },
     {
       num: 3,
@@ -289,8 +289,8 @@ export default function DossierOficialPage() {
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
               {isEn
-                ? 'This official dossier presents Prestigia’s proprietary technology architecture. Designed specifically for high-ticket hospitality, culinary chains, healthcare centers, and multi-location retail brands seeking to systematically multiply 5-star Google Maps reviews while containing 100% of negative feedback privately in-house.'
-                : 'Este dossier oficial presenta la arquitectura tecnológica de Prestigia, diseñada para restaurantes, clínicas, hoteles y cadenas de retail que requieren multiplicar sistemáticamente sus reseñas 5 estrellas en Google Maps mientras blindan y resuelven el 100% de quejas internamente en sala sin saturar WhatsApp ni correos personales.'}
+                ? 'This official dossier presents Prestigia’s technology architecture. Designed for restaurants, clinics, hotels, retail brands, multi-location chains, and independent professionals seeking to multiply 5-star Google Maps reviews while containing 100% of negative feedback privately.'
+                : 'Este dossier oficial presenta la arquitectura tecnológica de Prestigia, diseñada para restaurantes, clínicas, hoteles, comercios, cadenas multisede y profesionales independientes que buscan multiplicar sus reseñas 5 estrellas en Google Maps mientras contienen el 100% de quejas internamente en privado sin saturar WhatsApp ni correos personales.'}
             </p>
           </div>
 
@@ -436,89 +436,109 @@ export default function DossierOficialPage() {
           </div>
         </section>
 
-        {/* SECTION 4: BESPOKE COMMERCIAL MODEL */}
+        {/* SECTION 4: FOUNDERS LAUNCH COMMERCIAL MODEL */}
         <section className="space-y-4 print-card p-6 rounded-2xl bg-[#090D17] border border-slate-800">
           <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
             <Award className="w-4 h-4" />
-            <span>{isEn ? '4. Tailored Investment Plans' : '4. Planes Comerciales a la Medida'}</span>
+            <span>{isEn ? '4. Founders Launch Plans (60 Days)' : '4. Planes de Lanzamiento — Fundadores (60 Días)'}</span>
           </div>
           <h3 className="text-lg sm:text-xl font-black text-white">
             {isEn
-              ? 'Consultative & Scalable Pricing Model'
-              : 'Modelo Consultivo y Escalonado con Retorno Garantizado'}
+              ? 'Transparent 60-Day Launch Rates (Valid Through Dec 31)'
+              : 'Tarifas Claras de Lanzamiento por 60 Días (Hasta el 31 de Diciembre)'}
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
             {isEn
-              ? 'Prestigia does not impose rigid generic rates. Every agreement is tailored according to your venue location count, monthly footfall volume, and dedicated staff support requirements.'
-              : 'Prestigia opera bajo un modelo de consultoría estratégica sin tarifas genéricas rígidas. Analizamos el número de sedes físicas, volumen de clientes mensuales y nivel de soporte requerido para estructurar una tarifa que se pague sola desde el primer mes.'}
+              ? 'Lock in our Founders rate for your first 60 days—payable monthly or with 10% OFF paying both months upfront. Starting January 1, Presale rates apply (60 days). For security and Google verification, 1-Click Reply activates upon passing review, when regular official pricing (higher) takes effect.'
+              : 'Entra con tarifa especial de Fundadores por tus primeros 60 días (mensual o con 10% OFF pagando los 2 meses juntos). Desde el 1 de Enero aplica tarifa Preventa (60 días). Por seguridad y validación ante Google, la Respuesta en 1 Clic se habilita al pasar la revisión de seguridad, momento en que aplica la tarifa regular (mayor).'}
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2 text-xs">
             <div className="p-4 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-3">
-              <span className="text-[10px] font-mono uppercase text-slate-400 tracking-wider">
-                {isEn ? 'Tier 1 • 1 Location' : 'Nivel 1 • 1 Sede'}
+              <span className="text-[10px] font-mono uppercase text-emerald-400 tracking-wider">
+                {isEn ? 'Tier 1 • Independent Pros' : 'Nivel 1 • Independientes'}
               </span>
               <h4 className="font-black text-base text-white">
-                {isEn ? 'Basic Plan' : 'Plan Básico'}
+                {isEn ? 'Independent Plan' : 'Plan Independiente'}
               </h4>
+              <div className="text-emerald-400 font-mono font-black text-xl">
+                $35 <span className="text-[11px] font-semibold text-slate-300">USD/{isEn ? 'mo' : 'mes'}</span>
+              </div>
+              <p className="text-[10px] text-emerald-300/90 font-semibold">
+                {isEn ? '2 mos upfront (-10%): $63 USD' : '2 meses juntos (-10%): $63 USD'}
+              </p>
               <p className="text-slate-400 text-[11px]">
-                {isEn ? 'Essential protection for single-location venues.' : 'Blindaje esencial para negocios de 1 sola sede.'}
+                {isEn
+                  ? 'For doctors, lawyers, consultants & technicians building 5★ trust on Google.'
+                  : 'Para médicos, abogados, contadores, técnicos y asesores con ficha Google 5★.'}
               </p>
               <ul className="space-y-1.5 text-slate-300 text-[11px]">
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>{isEn ? 'Smart QR with dissuasive filter' : 'Smart QR con filtro disuasorio'}</span>
+                  <span>{isEn ? 'Smart QR filter 1 to 3★' : 'Smart QR filtro 1 a 3★'}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>{isEn ? 'In-venue Private Containment' : 'Central de Contención Privada en sala'}</span>
+                  <span>{isEn ? 'Private containment in Portal' : 'Contención privada en Portal'}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>{isEn ? 'Google Maps monitoring radar' : 'Radar de monitoreo Google Maps'}</span>
+                  <span>{isEn ? 'Real-time Google Maps radar' : 'Radar Google Maps en vivo'}</span>
                 </li>
               </ul>
             </div>
 
-            <div className="p-4 rounded-2xl bg-indigo-950/20 border-2 border-indigo-500/40 space-y-3 relative">
-              <span className="text-[10px] font-mono uppercase text-indigo-400 tracking-wider">
-                {isEn ? 'Tier 2 • Recommended' : 'Nivel 2 • Más Elegido'}
+            <div className="p-4 rounded-2xl bg-indigo-950/20 border-2 border-amber-500/40 space-y-3 relative">
+              <span className="text-[10px] font-mono uppercase text-amber-400 tracking-wider">
+                {isEn ? 'Tier 2 • Most Popular' : 'Nivel 2 • Más Solicitado'}
               </span>
               <h4 className="font-black text-base text-white">
                 {isEn ? 'Pro Plan' : 'Plan Pro'}
               </h4>
+              <div className="text-amber-400 font-mono font-black text-xl">
+                $59 <span className="text-[11px] font-semibold text-slate-300">USD/{isEn ? 'mo' : 'mes'}</span>
+              </div>
+              <p className="text-[10px] text-amber-300/90 font-semibold">
+                {isEn ? '2 mos upfront (-10%): $106 USD' : '2 meses juntos (-10%): $106 USD'}
+              </p>
               <p className="text-slate-400 text-[11px]">
-                {isEn ? 'AI dispatch, staff podium, and retention.' : 'Inteligencia Artificial, podio de meseros y retención.'}
+                {isEn ? 'AI replies, staff audit, alerts & VIP giveaways.' : 'IA, auditoría de personal, alertas y sorteos VIP.'}
               </p>
               <ul className="space-y-1.5 text-slate-300 text-[11px]">
                 <li className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                  <span>{isEn ? 'All features from Basic Plan' : 'Todo lo incluido en Plan Básico'}</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{isEn ? 'All in Independent Plan' : 'Todo lo del Plan Independiente'}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                  <span>{isEn ? 'AI Assistant in 3 strategic tones' : 'Asistente IA en 3 tonos estratégicos'}</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{isEn ? 'Google AI Assistant (3 tones)' : 'Asistente IA Google (3 tonos)'}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                  <span>{isEn ? 'Staff podium & 360° sentiment audit' : 'Podio de personal y auditoría 360°'}</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{isEn ? 'VIP Giveaways & Excel/CSV Export' : 'Sorteos VIP & Exportación Excel/CSV'}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                  <span>{isEn ? 'VIP customer reactivation campaigns' : 'Módulo de reactivación de clientes 5★'}</span>
+                  <CheckCircle2 className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{isEn ? 'Staff shift performance audit' : 'Auditoría de personal por turno'}</span>
                 </li>
               </ul>
             </div>
 
             <div className="p-4 rounded-2xl bg-purple-950/20 border-2 border-purple-500/40 space-y-3">
               <span className="text-[10px] font-mono uppercase text-purple-400 tracking-wider">
-                {isEn ? 'Tier 3 • Up to 3 Venues' : 'Nivel 3 • Hasta 3 Sedes'}
+                {isEn ? 'Tier 3 • 2–3 Venues' : 'Nivel 3 • 2–3 Sedes'}
               </span>
               <h4 className="font-black text-base text-white">
                 {isEn ? 'Elite Plan' : 'Plan Élite'}
               </h4>
+              <div className="text-purple-400 font-mono font-black text-xl">
+                $119 <span className="text-[11px] font-semibold text-slate-300">USD/{isEn ? 'mo/venue' : 'mes/sede'}</span>
+              </div>
+              <p className="text-[10px] text-purple-300/90 font-semibold">
+                {isEn ? '2 mos upfront (-10%): $214/venue' : '2 meses juntos (-10%): $214/sede'}
+              </p>
               <p className="text-slate-400 text-[11px]">
-                {isEn ? 'Multi-branch brands with TV displays.' : 'Marcas multisede con TV en salón.'}
+                {isEn ? 'Multi-branch control & live monitor view.' : 'Control multisede y vista monitor en vivo.'}
               </p>
               <ul className="space-y-1.5 text-slate-300 text-[11px]">
                 <li className="flex items-center gap-1.5">
@@ -527,11 +547,11 @@ export default function DossierOficialPage() {
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                  <span>{isEn ? 'Central multi-branch switcher (1-3)' : 'Conmutador multisede (1 a 3 sedes)'}</span>
+                  <span>{isEn ? '2–3 venues with shift managers' : '2–3 sedes con admins independientes'}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-purple-400 shrink-0" />
-                  <span>{isEn ? 'Live TV Wallboard mode for screens' : 'Modo TV Wallboard para pantallas'}</span>
+                  <span>{isEn ? 'Live monitor view & podium' : 'Vista Monitor en Vivo y Podio'}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-purple-400 shrink-0" />
@@ -542,13 +562,20 @@ export default function DossierOficialPage() {
 
             <div className="p-4 rounded-2xl bg-cyan-950/20 border-2 border-cyan-500/40 space-y-3">
               <span className="text-[10px] font-mono uppercase text-cyan-400 tracking-wider">
-                {isEn ? 'Tier 4 • Enterprise Unlimited' : 'Nivel 4 • Holding Ilimitado'}
+                {isEn ? 'Tier 4 • 5+ Venues' : 'Nivel 4 • 5+ Sedes'}
               </span>
               <h4 className="font-black text-base text-white">
                 {isEn ? 'Enterprise Plan' : 'Plan Empresarial'}
               </h4>
+              <div className="text-cyan-400 font-mono font-black text-xl">
+                <span className="text-[11px] uppercase mr-1">{isEn ? 'From' : 'Desde'}</span>$100{' '}
+                <span className="text-[11px] font-semibold text-slate-300">USD/{isEn ? 'mo/venue' : 'mes/sede'}</span>
+              </div>
+              <p className="text-[10px] text-cyan-300/90 font-semibold">
+                {isEn ? '2 mos (-10%): From $180/venue · Neg. 10+' : '2 meses (-10%): Desde $180/sede · Negoc. 10+'}
+              </p>
               <p className="text-slate-400 text-[11px]">
-                {isEn ? 'Franchises, nationwide holdings, and API integration.' : 'Franquicias, holdings nacionales y API dedicada.'}
+                {isEn ? 'Chains & groups (5+ venues, negotiable 10+).' : 'Cadenas y grupos (5+ sedes, negociable 10+ sedes).'}
               </p>
               <ul className="space-y-1.5 text-slate-300 text-[11px]">
                 <li className="flex items-center gap-1.5">
@@ -557,15 +584,15 @@ export default function DossierOficialPage() {
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                  <span>{isEn ? 'Unlimited physical branches & venues' : 'Sedes físicas y locales ilimitados'}</span>
+                  <span>{isEn ? 'Macro cross-branch benchmark' : 'Comparativa Macro entre sucursales'}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                  <span>{isEn ? 'REST API & Webhooks data stream' : 'Integración vía API REST & Webhooks'}</span>
+                  <span>{isEn ? 'Consolidated Excel (.xlsx) reports' : 'Reportes consolidados Excel (.xlsx)'}</span>
                 </li>
                 <li className="flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                  <span>{isEn ? 'Dedicated Account Manager & 24/7 SLA' : 'Account Manager dedicado & SLA 99.98%'}</span>
+                  <span>{isEn ? 'Virtual team onboarding & WhatsApp VIP' : 'Onboarding virtual y soporte WhatsApp'}</span>
                 </li>
               </ul>
             </div>
@@ -579,7 +606,7 @@ export default function DossierOficialPage() {
               <TechnologicalSolutionsLogo className="h-8" showText={true} />
             </div>
             <div className="text-left sm:text-right text-[11px] text-slate-400">
-              <span>{isEn ? 'Enterprise Infrastructure & Global SLA' : 'Infraestructura Empresarial & SLA Global 99.98%'}</span>
+              <span>{isEn ? 'Cloud Infrastructure & High Availability' : 'Infraestructura Cloud & Alta Disponibilidad'}</span>
             </div>
           </div>
 
