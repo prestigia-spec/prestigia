@@ -2190,11 +2190,11 @@ export default function HomePage() {
           <div className="p-3.5 sm:p-4 rounded-2xl bg-amber-950/30 border border-amber-500/30 text-center text-[11px] sm:text-xs text-amber-200 leading-relaxed">
             {isEn ? (
               <>
-                🔥 <strong>Founders Offer — Through December 31 Only:</strong> Start with our 60-day launch rate (monthly or <strong>10% OFF</strong> paying both months upfront). Starting <strong>January 1</strong>, Presale rates apply (60-day plan), and once Google&apos;s official <strong>1-Click Reply</strong> activates, regular official pricing (higher) takes effect.
+                🔥 <strong>Founders Offer — Through December 31 Only:</strong> Start with our 60-day launch rate (monthly or <strong>10% OFF</strong> paying both months upfront). Starting <strong>January 1</strong>, Presale rates apply (60-day plan). For security and Google verification, <strong>1-Click Reply</strong> activates upon passing review, when regular official pricing (higher) takes effect.
               </>
             ) : (
               <>
-                🔥 <strong>Plan Fundadores — Solo hasta el 31 de Diciembre:</strong> Entra con tarifa especial por tus primeros 60 días (mensual o con <strong>10% OFF</strong> pagando los 2 meses juntos). Desde el <strong>1 de Enero</strong> sube a tarifa Preventa (60 días) y, al activarse la <strong>Respuesta en 1 Clic</strong> oficial, aplicará la tarifa regular (mayor).
+                🔥 <strong>Plan Fundadores — Solo hasta el 31 de Diciembre:</strong> Entra con tarifa especial por tus primeros 60 días (mensual o con <strong>10% OFF</strong> pagando los 2 meses juntos). Desde el <strong>1 de Enero</strong> aplica tarifa Preventa (60 días). Por seguridad y validación ante Google, la <strong>Respuesta en 1 Clic</strong> se habilita al pasar la revisión de seguridad, momento en que aplica la tarifa regular (mayor).
               </>
             )}
           </div>
@@ -2232,8 +2232,8 @@ export default function HomePage() {
                         ? '10% OFF (eq. $31.50/mo) · 60-day Founders Plan (until Dec 31)'
                         : '10% OFF (equiv. $31.50/mes) · Plan Fundadores 60 días (hasta 31 Dic)'
                       : isEn
-                        ? 'Founders 60-day rate (until Dec 31) · Higher regular rate on 1-click launch'
-                        : 'Tarifa Fundadores 60 días (hasta 31 Dic) · Sube en Enero y al activar 1 clic'}
+                        ? 'Founders 60-day rate (until Dec 31) · Regular rate (higher) thereafter'
+                        : 'Tarifa Fundadores 60 días (hasta 31 Dic) · Luego tarifa regular (mayor)'}
                   </p>
                 </div>
                 <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">
@@ -2320,8 +2320,8 @@ export default function HomePage() {
                         ? '10% OFF (eq. $53/mo) · 60-day Founders Plan (until Dec 31)'
                         : '10% OFF (equiv. $53/mes) · Plan Fundadores 60 días (hasta 31 Dic)'
                       : isEn
-                        ? 'Founders 60-day rate (until Dec 31) · Higher regular rate on 1-click launch'
-                        : 'Tarifa Fundadores 60 días (hasta 31 Dic) · Sube en Enero y al activar 1 clic'}
+                        ? 'Founders 60-day rate (until Dec 31) · Regular rate (higher) thereafter'
+                        : 'Tarifa Fundadores 60 días (hasta 31 Dic) · Luego tarifa regular (mayor)'}
                   </p>
                 </div>
                 <p className="text-[11px] text-slate-300 mt-2 leading-relaxed">
@@ -2416,8 +2416,8 @@ export default function HomePage() {
                         ? '10% OFF (eq. $107/mo/venue) · 60-day Founders Plan (until Dec 31)'
                         : '10% OFF (equiv. $107/mes/sede) · Plan Fundadores 60 días (hasta 31 Dic)'
                       : isEn
-                        ? 'Founders 60-day rate (until Dec 31) · Higher regular rate on 1-click launch'
-                        : 'Tarifa Fundadores 60 días (hasta 31 Dic) · Sube en Enero y al activar 1 clic'}
+                        ? 'Founders 60-day rate (until Dec 31) · Regular rate (higher) thereafter'
+                        : 'Tarifa Fundadores 60 días (hasta 31 Dic) · Luego tarifa regular (mayor)'}
                   </p>
                 </div>
                 <p className="text-[11px] text-slate-400 mt-2 leading-relaxed">
