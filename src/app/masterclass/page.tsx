@@ -265,13 +265,32 @@ function MasterclassContent() {
   const [lang, setLang] = useState<'es' | 'en'>('es');
   const [selectedAngle, setSelectedAngle] = useState<MasterclassAngle>('general');
 
+  // Country -> Cities cascading list for Masterclass Registration
+  const COUNTRY_CITIES_MAP: Record<string, string[]> = {
+    Colombia: ['Bogotá', 'Medellín', 'Cali', 'Barranquilla', 'Cartagena', 'Bucaramanga', 'Pereira', 'Santa Marta', 'Manizales', 'Cúcuta'],
+    'Estados Unidos': ['Miami', 'Orlando', 'New York', 'Los Angeles', 'Houston', 'Dallas', 'Chicago', 'Austin', 'San Diego', 'Atlanta'],
+    México: ['Ciudad de México (CDMX)', 'Guadalajara', 'Monterrey', 'Cancún', 'Puebla', 'Querétaro', 'Mérida', 'Tijuana', 'Playa del Carmen'],
+    España: ['Madrid', 'Barcelona', 'Valencia', 'Sevilla', 'Málaga', 'Bilbao', 'Zaragoza', 'Palma de Mallorca'],
+    Chile: ['Santiago', 'Viña del Mar', 'Valparaíso', 'Concepción', 'Antofagasta', 'La Serena'],
+    Perú: ['Lima', 'Arequipa', 'Cusco', 'Trujillo', 'Piura', 'Chiclayo'],
+    Panamá: ['Ciudad de Panamá', 'David', 'Colón', 'Boquete', 'Coronado'],
+    Ecuador: ['Quito', 'Guayaquil', 'Cuenca', 'Manta', 'Ambato'],
+    Argentina: ['Buenos Aires', 'Córdoba', 'Rosario', 'Mendoza', 'Mar del Plata', 'Bariloche'],
+    'Costa Rica': ['San José', 'Heredia', 'Alajuela', 'Cartago', 'Tamarindo', 'Jacó'],
+    'República Dominicana': ['Santo Domingo', 'Punta Cana', 'Santiago de los Caballeros', 'Puerto Plata'],
+    Venezuela: ['Caracas', 'Valencia', 'Maracaibo', 'Barquisimeto', 'Mérida', 'Lechería'],
+    'Otro País': [],
+  };
+
   // Form State
   const [fullName, setFullName] = useState('');
   const [countryCode, setCountryCode] = useState('+57');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('independent');
-  const [city, setCity] = useState('');
+  const [country, setCountry] = useState('Colombia');
+  const [city, setCity] = useState('Bogotá');
+  const [customCity, setCustomCity] = useState('');
   const [referralCode, setReferralCode] = useState(rawRef || '');
 
   // Submission State
@@ -335,12 +354,16 @@ function MasterclassContent() {
     setIsSubmitting(true);
     try {
       const fullPhone = `${countryCode}${phoneNumber.replace(/[^0-9]/g, '')}`;
+      const resolvedCity =
+        country === 'Otro País' || city === '__other__'
+          ? customCity.trim() || country
+          : `${city}, ${country}`;
       const payload = {
         fullName: fullName.trim(),
         phone: fullPhone,
         email: email.trim() || undefined,
         role,
-        city: city.trim() || 'Bogotá',
+        city: resolvedCity,
         angle: selectedAngle,
         referralCode: referralCode.trim() || rawRef || 'directo',
         utmSource: searchParams.get('utm_source') || 'direct',
@@ -394,20 +417,31 @@ function MasterclassContent() {
               <button
                 type="button"
                 onClick={() => setLang('es')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   lang === 'es' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'
                 }`}
+                title="Cambiar a Español"
               >
-                🇨🇴 ES
+                <svg viewBox="0 0 24 16" className="w-3.5 h-2.5 rounded-[2px] shrink-0" aria-hidden="true">
+                  <rect width="24" height="16" fill="#AA151B" />
+                  <rect y="4" width="24" height="8" fill="#F1BF00" />
+                </svg>
+                <span>ES</span>
               </button>
               <button
                 type="button"
                 onClick={() => setLang('en')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1.5 cursor-pointer ${
                   lang === 'en' ? 'bg-amber-500 text-slate-950 shadow' : 'text-slate-400 hover:text-white'
                 }`}
+                title="Switch to English"
               >
-                🇺🇸 EN
+                <svg viewBox="0 0 24 16" className="w-3.5 h-2.5 rounded-[2px] shrink-0" aria-hidden="true">
+                  <rect width="24" height="16" fill="#B22234" />
+                  <path d="M0 2.5h24M0 5.5h24M0 8.5h24M0 11.5h24M0 14.5h24" stroke="#FFFFFF" strokeWidth="1.2" />
+                  <rect width="10.5" height="8.5" fill="#3C3B6E" />
+                </svg>
+                <span>EN</span>
               </button>
             </div>
           </div>
@@ -670,16 +704,69 @@ function MasterclassContent() {
 
                     <div>
                       <label className="block text-slate-300 font-bold mb-1">
-                        {isEn ? 'City / Country' : 'Ciudad / País'}
+                        {isEn ? 'Country *' : 'País *'}
                       </label>
+                      <select
+                        value={country}
+                        onChange={(e) => {
+                          const nextCountry = e.target.value;
+                          const cities = COUNTRY_CITIES_MAP[nextCountry] || [];
+                          setCountry(nextCountry);
+                          setCity(cities.length > 0 ? cities[0] : '__other__');
+                          setCustomCity('');
+                        }}
+                        className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400 text-xs cursor-pointer"
+                      >
+                        {Object.keys(COUNTRY_CITIES_MAP).map((cName) => (
+                          <option key={cName} value={cName}>
+                            {cName}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-slate-300 font-bold mb-1">
+                      {isEn ? 'City *' : 'Ciudad *'}
+                    </label>
+                    {(COUNTRY_CITIES_MAP[country] || []).length > 0 ? (
+                      <div className="space-y-2">
+                        <select
+                          value={city}
+                          onChange={(e) => setCity(e.target.value)}
+                          className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400 text-xs cursor-pointer"
+                        >
+                          {(COUNTRY_CITIES_MAP[country] || []).map((cityName) => (
+                            <option key={cityName} value={cityName}>
+                              {cityName}
+                            </option>
+                          ))}
+                          <option value="__other__">
+                            {isEn ? 'Other city (type manually)...' : 'Otra ciudad (escribir)...'}
+                          </option>
+                        </select>
+                        {city === '__other__' && (
+                          <input
+                            type="text"
+                            required
+                            value={customCity}
+                            onChange={(e) => setCustomCity(e.target.value)}
+                            placeholder={isEn ? 'Type your city...' : 'Escribe tu ciudad...'}
+                            className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-amber-500/50 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 text-xs"
+                          />
+                        )}
+                      </div>
+                    ) : (
                       <input
                         type="text"
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
-                        placeholder={isEn ? 'e.g. Miami, FL' : 'Ej: Bogotá, Colombia'}
+                        required
+                        value={customCity}
+                        onChange={(e) => setCustomCity(e.target.value)}
+                        placeholder={isEn ? 'Country & City...' : 'Escribe tu país y ciudad...'}
                         className="w-full px-3.5 py-2 rounded-xl bg-slate-950 border border-slate-700 text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-400 text-xs"
                       />
-                    </div>
+                    )}
                   </div>
 
                   {/* Código de Invitado / Referido (Aliado) */}
