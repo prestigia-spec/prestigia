@@ -390,6 +390,121 @@ export function getShowcaseNiches(lang: LandingLang) {
       ],
       qrDemoText: isEn ? 'Rate your stay with us' : 'Califica tu estancia con nosotros',
     },
+    {
+      id: 'independientes',
+      name: isEn ? 'Independent Professionals' : 'Profesionales Independientes',
+      icon: '💼',
+      badge: isEn
+        ? 'Lawyers, Accountants, Doctors, Architects, Consultants & Technicians'
+        : 'Abogados, Contadores, Médicos, Arquitectos, Asesores & Técnicos',
+      headline: isEn
+        ? 'Build instant trust when clients search for your services on Google'
+        : 'Genera confianza inmediata cuando buscan tus servicios en Google',
+      pain: isEn
+        ? 'When people search Google for a lawyer, accountant, doctor, or specialist, they skip profiles without reviews. Without a verified Google listing and 5★ social proof, clients pick someone else.'
+        : 'Cuando alguien busca un abogado, contador, médico o técnico en Google, descarta a quien no tiene ficha ni reseñas. Sin respaldo visible, pierdes clientes frente a otros profesionales.',
+      solution: isEn
+        ? 'Your verified Google profile paired with a personal Smart QR (shared via WhatsApp, card, or office) turns every happy client into a 5★ testimonial—making you the most trusted choice in search.'
+        : 'Tener tu ficha de Google activa y tu Smart QR personal (en tarjeta, WhatsApp o consultorio) convierte cada servicio exitoso en una reseña 5★, haciéndote mucho más confiable al buscarte en Google.',
+      metrics: [
+        { label: isEn ? 'Search Trust Boost' : 'Confianza en Google', val: '+4.2x' },
+        { label: isEn ? 'Direct Inquiries' : 'Consultas Directas', val: '+60%' },
+        { label: isEn ? 'Private Issue Shield' : 'Escudo Privado', val: '100%' },
+      ],
+      qrDemoText: isEn ? 'Rate my professional service' : 'Califica mi servicio profesional',
+    },
+    {
+      id: 'comercio',
+      name: isEn ? 'Retail & Local Stores' : 'Comercio & Retail',
+      icon: '🛍️',
+      badge: isEn
+        ? 'Boutiques, Pharmacies, Hardware, Eyewear & Electronics'
+        : 'Tiendas, Boutiques, Farmacias, Ferreterías & Ópticas',
+      headline: isEn
+        ? 'Turn walk-in buyers into repeat shoppers and dominate neighborhood search'
+        : 'Convierte compradores ocasionales en clientes recurrentes y lidera tu zona',
+      pain: isEn
+        ? 'Shoppers check Google Maps before visiting a store for price, warranty, or stock. A few angry checkout reviews cost hundreds of walk-in sales.'
+        : 'Los compradores revisan Google Maps antes de ir a una tienda. Unas pocas reseñas negativas en caja o postventa frenan cientos de visitas.',
+      solution: isEn
+        ? 'Place Smart QR stands at checkout counters with VIP prize draws: happy buyers leave 5★ in seconds while stock or return complaints stay private.'
+        : 'Coloca tu Smart QR en caja con sorteos VIP: los compradores felices dejan 5★ en segundos y cualquier reclamo por cambio o garantía se resuelve en privado.',
+      metrics: [
+        { label: isEn ? 'Store Footfall' : 'Visitas al Local', val: '+41%' },
+        { label: isEn ? 'Repeat Buyers' : 'Recompra VIP', val: '+35%' },
+        { label: isEn ? 'Complaints Shielded' : 'Quejas Contenidas', val: '99%' },
+      ],
+      qrDemoText: isEn ? 'Rate your shopping experience' : 'Califica tu compra en tienda',
+    },
+    {
+      id: 'fitness',
+      name: isEn ? 'Gyms & Wellness' : 'Gimnasios & Bienestar',
+      icon: '🏋️',
+      badge: isEn
+        ? 'Gyms, CrossFit Boxes, Yoga, Pilates & Personal Trainers'
+        : 'Gimnasios, CrossFit, Yoga, Pilates & Entrenadores',
+      headline: isEn
+        ? 'Pack memberships year-round with unstoppable 5★ community proof'
+        : 'Llena tus membresías todo el año con prueba social 5★ imparable',
+      pain: isEn
+        ? 'Prospects compare nearby gyms on Google Maps before signing up. One complaint about equipment or scheduling drops conversion.'
+        : 'Quien busca entrenar compara gimnasios en Google Maps antes de inscribirse. Una queja por horarios o máquinas frena nuevas membresías.',
+      solution: isEn
+        ? 'Capture member satisfaction at reception or after class, grow your WhatsApp database for promo renewals, and fix service friction privately.'
+        : 'Mide la satisfacción al salir de clase o en recepción, crea tu base de WhatsApp para renovaciones y resuelve cualquier detalle de servicio en privado.',
+      metrics: [
+        { label: isEn ? 'New Memberships' : 'Nuevos Inscritos', val: '+48%' },
+        { label: isEn ? 'Coach Leaderboard' : 'Podio Coaches', val: 'En Vivo' },
+        { label: isEn ? 'Member Retention' : 'Retención Mensual', val: '+29%' },
+      ],
+      qrDemoText: isEn ? 'Rate your training session' : 'Califica tu entrenamiento hoy',
+    },
+    {
+      id: 'veterinaria',
+      name: isEn ? 'Vets & Pet Care' : 'Veterinarias & Mascotas',
+      icon: '🐾',
+      badge: isEn
+        ? 'Vet Clinics, Pet Groomers, Boarding & Pet Shops'
+        : 'Clínicas Veterinarias, Peluquerías Caninas & Pet Shops',
+      headline: isEn
+        ? 'Become the #1 trusted vet and grooming clinic for pet parents'
+        : 'Conviértete en la veterinaria #1 de confianza para dueños de mascotas',
+      pain: isEn
+        ? 'Pet owners only trust top-rated clinics with their pets. A single emotional complaint online hurts bookings for months.'
+        : 'Los dueños de mascotas solo confían en clínicas con reputación impecable. Una sola reseña negativa emocional afecta citas durante meses.',
+      solution: isEn
+        ? 'When handing back a happy pet after grooming or consultation, owners scan the QR to share 5★ photos on Google Maps and join VIP pet perks.'
+        : 'Al entregar la mascota tras consulta o baño, el dueño escanea el QR, sube su experiencia 5★ a Google y queda en tu base VIP para recordatorios.',
+      metrics: [
+        { label: isEn ? 'Trust in Google' : 'Confianza Local', val: '4.9★' },
+        { label: isEn ? 'Monthly Appointments' : 'Citas Mensuales', val: '+55%' },
+        { label: isEn ? 'Private Resolution' : 'Resolución Privada', val: '100%' },
+      ],
+      qrDemoText: isEn ? 'Rate your pet’s care today' : 'Califica la atención a tu mascota',
+    },
+    {
+      id: 'hogar_inmobiliaria',
+      name: isEn ? 'Real Estate & Home Services' : 'Inmobiliarias & Servicios Hogar',
+      icon: '🏠',
+      badge: isEn
+        ? 'Real Estate Agents, Remodeling, Plumbing, Electrical & Cleaning'
+        : 'Inmobiliarias, Remodelación, Plomería, Electricidad & Limpieza',
+      headline: isEn
+        ? 'Win high-value contracts with verified Google reviews after every job'
+        : 'Cierra contratos de alto valor con reseñas verificadas tras cada servicio',
+      pain: isEn
+        ? 'Clients inviting technicians or brokers into their home or property demand verified reputation before calling.'
+        : 'Nadie deja entrar a su casa o confía una propiedad sin revisar antes la reputación del profesional o empresa en Google.',
+      solution: isEn
+        ? 'Technicians and agents send the Smart QR link on WhatsApp right upon job completion—building an unbeatable 5★ track record on Google.'
+        : 'Al terminar la visita o entrega, el asesor o técnico envía el Smart QR por WhatsApp y acumula reseñas 5★ reales que multiplican llamadas.',
+      metrics: [
+        { label: isEn ? 'High-Ticket Leads' : 'Contactos Calificados', val: '+64%' },
+        { label: isEn ? 'Technician Podium' : 'Podio de Técnicos', val: 'Tiempo Real' },
+        { label: isEn ? 'Zero Public Damage' : 'Daño Público', val: '0%' },
+      ],
+      qrDemoText: isEn ? 'Rate the completed service' : 'Califica el servicio realizado',
+    },
   ];
 }
 
