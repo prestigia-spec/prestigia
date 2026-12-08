@@ -685,8 +685,8 @@ export default function RatingCapturePage() {
               )}
             </p>
 
-            {/* Campaign Participation Card on Positive Review (Only if rated positive) */}
-            {hasRatedPositive && (
+            {/* Campaign Participation Card (All Ratings 1★ to 5★) */}
+            {(hasRatedPositive || hasSubmittedComplaint) && (
               <div className="mb-4 p-4 rounded-2xl bg-slate-900/90 border border-amber-500/40 text-left space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
@@ -755,9 +755,13 @@ export default function RatingCapturePage() {
                     </div>
 
                     {(() => {
-                      const cleanBizWa = (business.managerPhone || '').replace(/[^0-9]/g, '');
+                      let cleanBizWa = (business.managerPhone || '').replace(/[^0-9]/g, '');
+                      if (cleanBizWa.length < 7 && business.whatsappVipUrl) {
+                        const waMatch = business.whatsappVipUrl.match(/wa\.me\/(\d+)/i);
+                        if (waMatch?.[1]) cleanBizWa = waMatch[1];
+                      }
                       if (cleanBizWa.length < 7) return null;
-                      const formattedParticipantPhone = toE164Phone(campaignParticipantPhone, campaignCountry.dialCode);
+                      const formattedParticipantPhone = toE164Phone(campaignCountry.dialCode, campaignParticipantPhone);
                       const participantLabel = campaignParticipantName.trim() || (isEn ? 'a customer' : 'un cliente');
                       const isCampaignActive = Boolean(business.campaign?.active);
                       const waText = isCampaignActive
