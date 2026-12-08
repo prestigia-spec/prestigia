@@ -25,6 +25,7 @@ export const COUNTRIES: CountryDialInfo[] = [
   { code: 'PA', name: 'Panamá', nameEn: 'Panama', dialCode: '+507', flag: '🇵🇦', minDigits: 8, maxDigits: 8, example: '6123 4567' },
   { code: 'CR', name: 'Costa Rica', nameEn: 'Costa Rica', dialCode: '+506', flag: '🇨🇷', minDigits: 8, maxDigits: 8, example: '8123 4567' },
   { code: 'DO', name: 'Rep. Dominicana', nameEn: 'Dominican Rep.', dialCode: '+1', flag: '🇩🇴', minDigits: 10, maxDigits: 10, example: '809 123 4567' },
+  { code: 'CU', name: 'Cuba', nameEn: 'Cuba', dialCode: '+53', flag: '🇨🇺', minDigits: 8, maxDigits: 8, example: '5 123 4567' },
   { code: 'BR', name: 'Brasil', nameEn: 'Brazil', dialCode: '+55', flag: '🇧🇷', minDigits: 10, maxDigits: 11, example: '11 91234 5678' },
   { code: 'UY', name: 'Uruguay', nameEn: 'Uruguay', dialCode: '+598', flag: '🇺🇾', minDigits: 8, maxDigits: 9, example: '99 123 456' },
   { code: 'BO', name: 'Bolivia', nameEn: 'Bolivia', dialCode: '+591', flag: '🇧🇴', minDigits: 8, maxDigits: 8, example: '7123 4567' },

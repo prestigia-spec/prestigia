@@ -255,6 +255,7 @@ const COUNTRY_CODES = [
   { code: '+591', flag: '🇧🇴', name: 'Bolivia' },
   { code: '+598', flag: '🇺🇾', name: 'Uruguay' },
   { code: '+58', flag: '🇻🇪', name: 'Venezuela' },
+  { code: '+53', flag: '🇨🇺', name: 'Cuba' },
 ];
 
 function MasterclassContent() {
@@ -279,6 +280,7 @@ function MasterclassContent() {
     'Costa Rica': ['San José', 'Heredia', 'Alajuela', 'Cartago', 'Tamarindo', 'Jacó'],
     'República Dominicana': ['Santo Domingo', 'Punta Cana', 'Santiago de los Caballeros', 'Puerto Plata'],
     Venezuela: ['Caracas', 'Valencia', 'Maracaibo', 'Barquisimeto', 'Mérida', 'Lechería'],
+    Cuba: ['La Habana', 'Santiago de Cuba', 'Matanzas / Varadero', 'Camagüey', 'Holguín', 'Santa Clara', 'Cienfuegos', 'Pinar del Río', 'Trinidad'],
     'Otro País': [],
   };
 

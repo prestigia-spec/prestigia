@@ -116,6 +116,7 @@ const COUNTRY_CITIES_MAP: Record<string, string[]> = {
   'Costa Rica': ['San José', 'Heredia', 'Alajuela', 'Cartago', 'Tamarindo', 'Jacó'],
   'República Dominicana': ['Santo Domingo', 'Punta Cana', 'Santiago de los Caballeros', 'Puerto Plata'],
   Venezuela: ['Caracas', 'Valencia', 'Maracaibo', 'Barquisimeto', 'Mérida', 'Lechería'],
+  Cuba: ['La Habana', 'Santiago de Cuba', 'Matanzas / Varadero', 'Camagüey', 'Holguín', 'Santa Clara', 'Cienfuegos', 'Pinar del Río', 'Trinidad'],
   'Otro País': [],
 };
 
