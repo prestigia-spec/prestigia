@@ -753,6 +753,36 @@ export default function RatingCapturePage() {
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold">
                       <span>{business.campaign?.active ? (isEn ? '🎟️ Confirmed Digital Ticket' : '🎟️ Ticket Digital Confirmado') : (isEn ? '✨ VIP Membership Active' : '✨ Membresía VIP Activa')}</span>
                     </div>
+
+                    {(() => {
+                      const cleanBizWa = (business.managerPhone || '').replace(/[^0-9]/g, '');
+                      if (cleanBizWa.length < 7) return null;
+                      const formattedParticipantPhone = toE164Phone(campaignParticipantPhone, campaignCountry.dialCode);
+                      const participantLabel = campaignParticipantName.trim() || (isEn ? 'a customer' : 'un cliente');
+                      const waText = isEn
+                        ? `Hi ${business.businessName}! I'm ${participantLabel} (${formattedParticipantPhone}). I just rated my visit and want to receive WhatsApp alerts if I win the giveaway or VIP promos. 🎟️`
+                        : `¡Hola ${business.businessName}! Soy ${participantLabel} (${formattedParticipantPhone}). Acabo de calificar mi visita y quiero recibir aviso por WhatsApp si gano el sorteo o promociones VIP. 🎟️`;
+                      const waUrl = `https://wa.me/${cleanBizWa}?text=${encodeURIComponent(waText)}`;
+                      return (
+                        <div className="pt-2 space-y-1.5">
+                          <a
+                            href={waUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => handleDemoChannelClick(e, isEn ? 'Giveaway WhatsApp Opt-in' : 'Confirmación Sorteo WhatsApp')}
+                            className="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow-lg shadow-emerald-500/25 active:scale-95 flex items-center justify-center gap-2"
+                          >
+                            <MessageCircle className="w-4 h-4 shrink-0" />
+                            <span>{isEn ? '📲 Get WhatsApp alerts if I win' : '📲 Recibir aviso por WhatsApp si gano'}</span>
+                          </a>
+                          <p className="text-[10px] text-slate-400">
+                            {isEn
+                              ? 'Tap to open our official WhatsApp chat and secure your prize alerts.'
+                              : 'Toca para abrir el chat oficial del negocio y asegurar tu aviso.'}
+                          </p>
+                        </div>
+                      );
+                    })()}
                   </div>
                 ) : (
                   <form onSubmit={handleRegisterCampaign} className="space-y-2.5">
