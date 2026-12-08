@@ -851,6 +851,13 @@ export default function RatingCapturePage() {
                       </div>
                     )}
 
+                    {hasSubmittedComplaint && campaignParticipantName && (
+                      <div className="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
+                        {isEn
+                          ? '✓ Details pre-filled from your feedback. Just tap below to confirm!'
+                          : '✓ Datos prellenados automáticamente. Solo toca confirmar abajo.'}
+                      </div>
+                    )}
                     <button
                       type="submit"
                       disabled={registeringCampaign}
@@ -1204,8 +1211,19 @@ export default function RatingCapturePage() {
           onClose={() => {
             setShowComplaintModal(false);
           }}
-          onSubmitted={() => {
+          onSubmitted={(info) => {
             setHasSubmittedComplaint(true);
+            if (info) {
+              if (info.customerName && !campaignParticipantName) {
+                setCampaignParticipantName(info.customerName);
+              }
+              if (info.customerPhone && !campaignParticipantPhone) {
+                setCampaignParticipantPhone(info.customerPhone);
+              }
+              if (info.country) {
+                setCampaignCountry(info.country);
+              }
+            }
           }}
           businessId={business.branchId || business.businessId}
           businessName={

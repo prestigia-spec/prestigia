@@ -23,7 +23,7 @@ import {
 interface ComplaintModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmitted?: () => void;
+  onSubmitted?: (info?: { customerName: string; customerPhone: string; country: CountryDialInfo }) => void;
   businessId: string;
   businessName: string;
   rating: number;
@@ -145,7 +145,13 @@ export function ComplaintModal({
       }
 
       setIsSuccess(true);
-      if (onSubmitted) onSubmitted();
+      if (onSubmitted) {
+        onSubmitted({
+          customerName: customerName.trim(),
+          customerPhone: customerPhone.trim(),
+          country: selectedCountry,
+        });
+      }
     } catch (err: any) {
       console.error(err);
       setErrorMessage(err.message || (isEn ? 'An error occurred while sending your report.' : 'Ocurrió un error al enviar tu reporte.'));
