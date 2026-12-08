@@ -355,18 +355,16 @@ function buildGoogleSeoAudit(params: {
     score -= 10;
   }
 
-  // Title Audit
+  // Title Audit (Google prohibits keyword stuffing — exact real-world brand name is compliant)
   const hasLocalGeo = /(bogot|medell|cali|barranqu|cartag|bucaram|pereira|manizal|cundinam|antioqu|poblado|laureles|chapinero|usaquen|chico|cedritos|zona g|zona t|centro|norte|sur)/i.test(
     name + ' ' + address
   );
   const hasCategoryWord = /(restaurante|caf|bar|odontolog|clinic|taller|hotel|spa|peluquer|boutique|tienda|auto|hamburgues|parrilla)/i.test(
     name
   );
-
-  if (!hasLocalGeo && !hasCategoryWord) {
-    score -= 14;
-  } else if (!hasLocalGeo || !hasCategoryWord) {
-    score -= 7;
+  const hasSuspectStuffing = name.includes('|') || name.split('-').length > 3 || name.length > 65;
+  if (hasSuspectStuffing) {
+    score -= 10;
   }
 
   // Description Audit
@@ -419,14 +417,13 @@ function buildGoogleSeoAudit(params: {
     detectedCategories: currentCats,
     missingCategories,
     titleAudit: {
-      score: hasLocalGeo && hasCategoryWord ? 95 : hasCategoryWord || hasLocalGeo ? 70 : 45,
+      score: hasSuspectStuffing ? 65 : 95,
       hasLocalKeyword: hasLocalGeo,
       hasCategoryKeyword: hasCategoryWord,
-      analysis:
-        hasLocalGeo && hasCategoryWord
-          ? 'El título contiene palabras clave de categoría y ubicación geográfica.'
-          : 'El título solo tiene el nombre comercial plano. Pierdes miles de búsquedas sin intención geográfica (ej. "en Medellín" o "en Chapinero").',
-      suggestedTitle: `${name} | ${currentCats[0]} en ${address.split(',')[1]?.trim() || 'tu Ciudad'}`,
+      analysis: hasSuspectStuffing
+        ? 'El título contiene separadores o exceso de palabras clave; conviene usar el nombre comercial exacto para evitar suspensiones.'
+        : 'El título respeta las directrices de Google (nombre comercial exacto sin relleno de palabras clave).',
+      suggestedTitle: name,
     },
     descriptionAudit: {
       status: !hasDescription ? 'missing' : description.length < 200 ? 'short' : 'optimized',

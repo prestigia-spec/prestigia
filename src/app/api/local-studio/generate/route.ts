@@ -142,23 +142,23 @@ ANALYTICAL DIRECTIVES:
    - NEVER repeat the same generic sentence or boilerplate formula!
    - Analyze each product individually and write a UNIQUE, persuasive description (120-180 characters) detailing its specific commercial benefit, techniques or ingredients, and high-intent local search keywords.
    - Example for hair: Extensiones (punto a punto, cabello 100% natural, volumen indetectable), Colorimetría (corrección de color, nutrición capilar, tonos vibrantes), Cortes (visagismo y diseño de imagen personalizado).
-6. PROTOCOLS & MEDIA: 5 specific photo guidelines tailored to this business (e.g. packages, scales, fleet, reception for shipping; dental suites for clinics), 5 preventive FAQs, and a 60-90s video verification guide tailored to ${isSAB ? 'SAB' : 'storefront'}.
+6. PROTOCOLS & MEDIA: 5 specific photo guidelines tailored to this business (${isSAB ? 'tools, service vehicle, work setup, completed jobs, professional portrait — NO street storefront or signage' : 'exterior entrance, interior customer area, flagship products/services, team'}), 5 preventive FAQs, and a 1-2 minute (>30s continuous, uncut) video verification guide tailored strictly to ${isSAB ? 'Service Area / Independent (proof of tools/equipment, branded vehicle or workspace, and booking/invoicing management — do NOT ask for street signage or cash register)' : 'Storefront (street/number, permanent exterior sign, unlocking door with keys, and interior counter/equipment)'}.
 7. WHATSAPP MEDIA REQUEST KIT ("whatsappOnboardingMessage"):
    The exact, ready-to-copy WhatsApp message for the agency to send directly to the owner/manager of "${cleanName}".
    CRITICAL REQUIREMENT: This is an agency onboarding message asking the BUSINESS OWNER to provide their media and materials to build and verify their Google Maps profile.
    MUST strictly include this structure with clear bullet points and emojis:
-   - Greeting to the owner: "${isEn ? `Hello ${cleanName}! 👋 To configure and verify your official Google Maps profile with maximum authority, please send us the following materials:` : `¡Hola ${cleanName}! 👋 Para configurar y verificar la ficha oficial de tu negocio en Google Maps con máxima autoridad, requerimos que nos compartas los siguientes materiales:`}"
+   - Greeting to the owner: "${isEn ? `Hello ${cleanName}! 👋 To configure and verify your official Google Maps profile via business.google.com/create, please send us the following materials:` : `¡Hola ${cleanName}! 👋 Para configurar y verificar la ficha oficial de tu negocio en Google Maps (business.google.com/create), requerimos que nos compartas los siguientes materiales:`}"
    - 📸 *1. FOTOS TÉCNICAS (Con buena iluminación):*
-     4-5 specific photo instructions tailored to "${cleanName}" at ${cleanAddress || cleanCity}.
-   - 🎥 *2. VIDEO CONTINUO DE 60 SEGUNDOS (Verificación oficial de Google sin cortes):*
-     Toma 1: Calle, número exterior y letrero comercial. Toma 2: Abriendo la puerta con llaves. Toma 3: Mostrador de recepción, datáfono/caja y herramientas de trabajo operativas.
+     4-5 specific photo instructions tailored to "${cleanName}" (${isSAB ? 'Independent / Service Area: tools, work setup, vehicle, results' : `at ${cleanAddress || cleanCity}`}).
+   - 🎥 *2. VIDEO CONTINUO DE 1 A 2 MINUTOS (Verificación oficial de Google sin cortes, mínimo >30s):*
+     ${isSAB ? 'Toma 1: Equipo, herramientas o vehículo rotulado de trabajo. Toma 2: Espacio operativo / materiales. Toma 3: Mostrando tu sistema de reservas, facturación o portafolio de servicio.' : 'Toma 1: Calle, número exterior y letrero comercial fijo. Toma 2: Abriendo la puerta con llaves. Toma 3: Mostrador de recepción, área de clientes y equipo operativo.'}
    - 📋 *3. DATOS OPERATIVOS:*
-     Horarios exactos de atención, medios de pago recibidos y correo Gmail para transferir la propiedad de la ficha.
-   - Closing: "${isEn ? 'We will handle all technical architecture, SEO categories, and Google Maps local rankings! 🚀' : '¡Nosotros nos encargamos de toda la arquitectura técnica, palabras clave locales y posicionamiento en Google Maps! 🚀'}"
-8. POSTS & VELOCITY: 4 weekly Google update posts and a review velocity schedule (target: ${targetTop3Reviews} reviews, ${reviewsPerWeek}/week).
+     Horarios exactos de atención, medios de pago recibidos y correo Google (Gmail o Workspace) para transferir la propiedad tras el periodo de seguridad de 7 días de Google.
+   - Closing: "${isEn ? 'We will handle all technical architecture, official categories, and Google Maps local setup! 🚀' : '¡Nosotros nos encargamos de toda la arquitectura técnica, categorías oficiales y posicionamiento en Google Maps! 🚀'}"
+8. POSTS & VELOCITY: 4 weekly Google update posts (using valid GBP CTA buttons like "Más información" / "Llamar" / "Reservar") and a natural review growth plan (never ask explicitly for "5 stars" or unnatural velocity bursts — invite honest customer feedback).
 ${mode === 'audit' ? `9. AUDIT FORENSICS & REPUTATION ENGINE:
-   - Realistic healthScore (45-75) based on its ${existingRating}★ and ${existingReviews} reviews.
-   - 4 critical profile gaps addressing its real operational weak points at ${cleanAddress || cleanCity} (e.g., missing secondary categories, vulnerability from negative reviews: "${cleanNegativeReviews.slice(0, 2).join('; ') || 'unanswered complaints'}", unoptimized photo metadata, or absent local keywords).
+   - Realistic healthScore (45-85) based on its ${existingRating}★ and ${existingReviews} reviews.
+   - 4 critical profile gaps addressing its real operational weak points at ${cleanAddress || cleanCity} (e.g., missing secondary categories, unanswered reviews, incomplete service catalog, or negative review friction: "${cleanNegativeReviews.slice(0, 2).join('; ') || 'unanswered feedback'}"). NEVER claim EXIF metadata or photo geotagging affects Google rankings.
    - Top 3 competitive insights comparing "${cleanName}" with local competitors in ${cleanCity}.
    - 5-step prioritized action roadmap to dominate Google Maps 3-pack.` : ''}
 
@@ -222,7 +222,7 @@ RETURN STRICTLY A COMPACT VALID JSON OBJECT (NO MARKDOWN WRAPPERS):
         for (const modelName of candidateModels) {
           try {
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 10000);
+            const timeoutId = setTimeout(() => controller.abort(), 25000);
             const geminiRes = await fetch(
               `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${geminiKey}`,
               {
@@ -233,7 +233,7 @@ RETURN STRICTLY A COMPACT VALID JSON OBJECT (NO MARKDOWN WRAPPERS):
                   contents: [{ parts: [{ text: prompt }] }],
                   generationConfig: {
                     temperature: 0.15,
-                    maxOutputTokens: 2000,
+                    maxOutputTokens: 3200,
                     responseMimeType: 'application/json',
                   },
                 }),
@@ -256,18 +256,27 @@ RETURN STRICTLY A COMPACT VALID JSON OBJECT (NO MARKDOWN WRAPPERS):
                 }
                 const parsed = JSON.parse(clean);
 
-                // Sanitize / Enforce WhatsApp Media Kit integrity
+                // Sanitize / Enforce WhatsApp Media Kit integrity (and prevent storefront leakage into SAB)
                 const rawMsg = parsed?.whatsappOnboardingMessage || '';
-                const hasMediaTerms = (rawMsg.toLowerCase().includes('foto') || rawMsg.toLowerCase().includes('photo')) &&
-                  (rawMsg.toLowerCase().includes('video') || rawMsg.toLowerCase().includes('grab'));
-                if (!rawMsg || !hasMediaTerms || rawMsg.length < 120) {
+                const lowerMsg = rawMsg.toLowerCase();
+                const hasMediaTerms = (lowerMsg.includes('foto') || lowerMsg.includes('photo')) &&
+                  (lowerMsg.includes('video') || lowerMsg.includes('grab'));
+                const sabHasStorefrontLeak = isSAB && (
+                  lowerMsg.includes('fachada') ||
+                  lowerMsg.includes('datáfono') ||
+                  lowerMsg.includes('abriendo la puerta') ||
+                  lowerMsg.includes('letrero comercial') ||
+                  lowerMsg.includes('opening the front door') ||
+                  lowerMsg.includes('exterior permanent sign')
+                );
+                if (!rawMsg || !hasMediaTerms || rawMsg.length < 120 || sabHasStorefrontLeak) {
                   parsed.whatsappOnboardingMessage = isSAB
                     ? isEn
-                      ? `Hello ${cleanName}! 👋\n\nTo complete your Google Maps profile setup as an Independent / Service Area Professional, please provide the following details:\n\n📸 *1. PHOTOS (Clear lighting):*\n- 3 Photos of your tools, equipment, or service vehicle\n- 2 Photos of your dedicated workspace or materials\n- 1 Photo of you in professional attire\n- Official logo in high resolution\n\n🎥 *2. CONTINUOUS 60s VERIFICATION VIDEO:*\n- Recording your equipment/tools\n- Recording your tax document (RUT/LLC) and business card\n- Recording your workspace or service vehicle\n\n📋 *3. OPERATING DATA:*\n- Specialties list\n- Target service areas\n- Payment methods\n- Official Gmail account where you want profile ownership\n\nWe will configure your Google Business Profile with verified local SEO categories! 🚀`
-                      : `¡Hola ${cleanName}! 👋\n\nPara configurar la ficha oficial de tu actividad como Profesional Independiente / Servicios a Domicilio en Google Maps, requerimos los siguientes datos:\n\n📸 *1. FOTOS (Con buena luz):*\n- 3 Fotos de tus herramientas, equipos o vehículo de trabajo\n- 2 Fotos de tu espacio de trabajo o materiales\n- 1 Foto tuya con vestimenta laboral\n- Logo en buena resolución\n\n🎥 *2. VIDEO CONTINUO DE 60 SEGUNDOS (Exigido por Google):*\n- Grabando tus herramientas o equipo de servicio\n- Grabando tu RUT / registro tributario con dirección\n- Grabando tu espacio de trabajo o vehículo\n\n📋 *3. DATOS OPERATIVOS:*\n- Lista de especialidades\n- Zonas de cobertura\n- Medios de pago aceptados\n- Correo Gmail donde deseas la propiedad de la ficha\n\n¡Nos encargamos de toda la configuración técnica en Google Maps! 🚀`
+                      ? `Hello ${cleanName}! 👋\n\nTo configure and verify your Google Maps profile as an Independent / Service Area Professional (business.google.com/create), please share:\n\n📸 *1. PHOTOS (Clear lighting):*\n- 3 Photos of your tools, equipment, or branded service vehicle\n- 2 Photos of your dedicated workspace or materials\n- 1 Photo of you in professional attire\n- Official logo in high resolution\n\n🎥 *2. CONTINUOUS 1–2 MIN VERIFICATION VIDEO (>30s uncut):*\n- Recording your equipment, tools, or work vehicle\n- Recording your workspace or active service area\n- Recording proof of management (booking calendar, invoicing app, or portfolio)\n\n📋 *3. OPERATING DATA:*\n- Specialties list & target cities/areas\n- Payment methods\n- Google account email (Gmail or Workspace) to transfer ownership after Google's 7-day security window\n\nWe will handle your official Google Business Profile setup! 🚀`
+                      : `¡Hola ${cleanName}! 👋\n\nPara configurar y verificar tu ficha oficial como Profesional Independiente / Servicios a Domicilio en Google Maps (business.google.com/create), necesitamos:\n\n📸 *1. FOTOS (Con buena luz):*\n- 3 Fotos de tus herramientas, equipos o vehículo de trabajo\n- 2 Fotos de tu espacio operativo o materiales\n- 1 Foto tuya con vestimenta laboral\n- Logo en buena resolución\n\n🎥 *2. VIDEO CONTINUO DE 1 A 2 MINUTOS (Mínimo >30s sin cortes):*\n- Grabando tus herramientas, equipos o vehículo rotulado\n- Grabando tu espacio de trabajo o zona de servicio\n- Mostrando acceso a tu agenda de citas, facturación o portafolio\n\n📋 *3. DATOS OPERATIVOS:*\n- Lista de especialidades y ciudades/zonas de cobertura\n- Medios de pago aceptados\n- Correo Google (Gmail o Workspace) para transferir la propiedad tras el periodo de seguridad de 7 días\n\n¡Nos encargamos de toda la configuración técnica en Google Maps! 🚀`
                     : isEn
-                    ? `Hello ${cleanName}! 👋\n\nTo complete your official Google Business Profile setup on Google Maps, please provide the following materials:\n\n📸 *1. PHOTOS (Clear lighting):*\n- 2 Exterior facade photos (daytime and evening with illuminated sign)\n- 3 Interior customer area photos\n- 4 Photos of your main specialties (${cleanSpecialties || 'products/services'})\n- 1 Photo of your working team\n- Official logo in high resolution\n\n🎥 *2. CONTINUOUS 60s VERIFICATION VIDEO (Official Google Protocol):*\n- Take 1: Recording the street and exterior permanent sign\n- Take 2: Opening the front door with keys\n- Take 3: Recording the register, POS, and interior operation\n\n📋 *3. OPERATING DATA:*\n- Exact operating hours\n- Accepted payment methods\n- Gmail address for profile ownership\n\nWe will configure your Google Business Profile with verified local SEO categories! 🚀`
-                    : `¡Hola ${cleanName}! 👋\n\nPara configurar y verificar la ficha oficial de tu negocio en Google Maps con máxima autoridad, requerimos los siguientes materiales:\n\n📸 *1. FOTOS TÉCNICAS (Con buena iluminación):*\n- 2 Fotos de fachada exterior (de día y de noche con aviso comercial visible)\n- 3 Fotos del local o área de atención a clientes limpia y equipada\n- 4 Fotos de tus especialidades principales (${cleanSpecialties || 'servicios y tratamientos'})\n- 1 Foto del equipo de trabajo o especialistas uniformados\n- Logo oficial en alta resolución\n\n🎥 *2. VIDEO CONTINUO DE 60 SEGUNDOS (Exigido por Google sin cortes):*\n- Toma 1: Grabando la calle, número de dirección y el aviso de la fachada\n- Toma 2: Abriendo la puerta de entrada con llaves\n- Toma 3: Grabando el mostrador de recepción, datáfono/caja e instalaciones\n\n📋 *3. DATOS OPERATIVOS:*\n- Horarios exactos de atención semanal\n- Medios de pago recibidos (efectivo, tarjetas, transferencias)\n- Correo de Gmail donde deseas recibir la propiedad de la ficha\n\n¡Nos encargamos de toda la arquitectura técnica, palabras clave locales y posicionamiento en Google Maps! 🚀`;
+                    ? `Hello ${cleanName}! 👋\n\nTo complete your official Google Business Profile setup on Google Maps (business.google.com/create), please share:\n\n📸 *1. PHOTOS (Clear lighting):*\n- 2 Exterior facade photos (daytime and evening with permanent sign)\n- 3 Interior customer area photos\n- 4 Photos of your main specialties (${cleanSpecialties || 'products/services'})\n- 1 Photo of your working team\n- Official logo in high resolution\n\n🎥 *2. CONTINUOUS 1–2 MIN VERIFICATION VIDEO (>30s uncut):*\n- Take 1: Street, street number, and exterior permanent sign\n- Take 2: Unlocking the front door with keys\n- Take 3: Customer counter, POS/register, and interior operation\n\n📋 *3. OPERATING DATA:*\n- Exact operating hours & payment methods\n- Google account email (Gmail or Workspace) to transfer ownership after Google's 7-day security window\n\nWe will configure your Google Business Profile with official categories! 🚀`
+                    : `¡Hola ${cleanName}! 👋\n\nPara configurar y verificar la ficha oficial de tu negocio en Google Maps (business.google.com/create), requerimos que nos compartas:\n\n📸 *1. FOTOS TÉCNICAS (Con buena iluminación):*\n- 2 Fotos de fachada exterior (de día y de noche con aviso fijo visible)\n- 3 Fotos del local o área de atención a clientes limpia y equipada\n- 4 Fotos de tus especialidades principales (${cleanSpecialties || 'servicios y productos'})\n- 1 Foto del equipo de trabajo\n- Logo oficial en alta resolución\n\n🎥 *2. VIDEO CONTINUO DE 1 A 2 MINUTOS (Mínimo >30s sin cortes):*\n- Toma 1: Calle, número de dirección y aviso fijo de la fachada\n- Toma 2: Abriendo la puerta de entrada con llaves\n- Toma 3: Mostrador de recepción, datáfono/caja e instalaciones\n\n📋 *3. DATOS OPERATIVOS:*\n- Horarios exactos y medios de pago\n- Correo Google (Gmail o Workspace) para transferir la propiedad tras el periodo de seguridad de 7 días\n\n¡Nosotros nos encargamos de toda la arquitectura técnica en Google Maps! 🚀`;
                 }
 
                 return NextResponse.json({ success: true, engine: modelName, data: parsed });
@@ -1140,38 +1149,65 @@ function buildFallbackBlueprint(params: {
     isSAB,
   });
 
-  const photoChecklist = [
-    {
-      item: isEn ? 'Daytime Exterior Facade' : 'Fachada Exterior de Día',
-      count: 2,
-      tip: isEn ? 'Clear photo of the business entrance and permanent commercial sign in natural light.' : 'Foto clara del acceso al negocio y letrero comercial visible con luz natural.',
-      filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-fachada-exterior.jpg`,
-    },
-    {
-      item: isEn ? 'Nighttime Facade with Signage' : 'Fachada con Letrero Iluminado',
-      count: 1,
-      tip: isEn ? 'Photo showing illuminated sign during evening operating hours.' : 'Foto mostrando el letrero iluminado durante el horario nocturno de atención.',
-      filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-fachada-noche.jpg`,
-    },
-    {
-      item: isEn ? 'Customer Service Area' : 'Área de Clientes / Local Comercial',
-      count: 3,
-      tip: isEn ? 'Well-lit photos of the clean customer seating or reception area.' : 'Fotos iluminadas del área de atención al público o salón limpio.',
-      filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-area-clientes.jpg`,
-    },
-    {
-      item: isEn ? 'Star Products / Specialties' : 'Productos / Especialidades Principales',
-      count: 4,
-      tip: isEn ? `Close-up photos of ${rawSpecialties}.` : `Fotos de cerca mostrando la presentación real de ${rawSpecialties}.`,
-      filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-especialidad.jpg`,
-    },
-    {
-      item: isEn ? 'Working Team' : 'Equipo de Trabajo en Operación',
-      count: 1,
-      tip: isEn ? 'Photo of the team at the work station.' : 'Foto del equipo en su lugar de trabajo para humanizar la ficha.',
-      filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-equipo.jpg`,
-    },
-  ];
+  const photoChecklist = isSAB
+    ? [
+        {
+          item: isEn ? 'Tools, Equipment or Branded Vehicle' : 'Herramientas, Equipos o Vehículo de Trabajo',
+          count: 3,
+          tip: isEn ? 'Clear photos of your professional equipment, tools, or branded service vehicle.' : 'Fotos nítidas de tus herramientas, equipos o vehículo de servicio.',
+          filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-equipo-trabajo.jpg`,
+        },
+        {
+          item: isEn ? 'Workspace / Office Desk' : 'Espacio Operativo o Estudio',
+          count: 2,
+          tip: isEn ? 'Clean, organized work desk or mobile kit used to manage clients.' : 'Espacio de trabajo organizado o maletín operativo donde preparas tus servicios.',
+          filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-espacio-operativo.jpg`,
+        },
+        {
+          item: isEn ? 'Completed Services / Results' : 'Trabajos Realizados / Especialidades',
+          count: 4,
+          tip: isEn ? `Real examples of ${rawSpecialties}.` : `Ejemplos reales de ${rawSpecialties} en campo o con clientes.`,
+          filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-servicio.jpg`,
+        },
+        {
+          item: isEn ? 'Professional Portrait' : 'Retrato Profesional',
+          count: 1,
+          tip: isEn ? 'Photo of yourself or your team in professional attire.' : 'Foto tuya o del equipo con vestimenta laboral para generar confianza.',
+          filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-profesional.jpg`,
+        },
+      ]
+    : [
+        {
+          item: isEn ? 'Daytime Exterior Facade' : 'Fachada Exterior de Día',
+          count: 2,
+          tip: isEn ? 'Clear photo of the business entrance and permanent commercial sign in natural light.' : 'Foto clara del acceso al negocio y letrero comercial visible con luz natural.',
+          filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-fachada-exterior.jpg`,
+        },
+        {
+          item: isEn ? 'Nighttime Facade with Signage' : 'Fachada con Letrero Iluminado',
+          count: 1,
+          tip: isEn ? 'Photo showing illuminated sign during evening operating hours.' : 'Foto mostrando el letrero iluminado durante el horario nocturno de atención.',
+          filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-fachada-noche.jpg`,
+        },
+        {
+          item: isEn ? 'Customer Service Area' : 'Área de Clientes / Local Comercial',
+          count: 3,
+          tip: isEn ? 'Well-lit photos of the clean customer seating or reception area.' : 'Fotos iluminadas del área de atención al público o salón limpio.',
+          filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-area-clientes.jpg`,
+        },
+        {
+          item: isEn ? 'Star Products / Specialties' : 'Productos / Especialidades Principales',
+          count: 4,
+          tip: isEn ? `Close-up photos of ${rawSpecialties}.` : `Fotos de cerca mostrando la presentación real de ${rawSpecialties}.`,
+          filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-especialidad.jpg`,
+        },
+        {
+          item: isEn ? 'Working Team' : 'Equipo de Trabajo en Operación',
+          count: 1,
+          tip: isEn ? 'Photo of the team at the work station.' : 'Foto del equipo en su lugar de trabajo para humanizar la ficha.',
+          filenameExample: `${businessName.toLowerCase().replace(/[^a-z0-9]/g, '-')}-${city.toLowerCase()}-equipo.jpg`,
+        },
+      ];
 
   const isFoodNiche = taxonomy.primaryCategory.toLowerCase().includes('restauran') || taxonomy.primaryCategory.toLowerCase().includes('cafe') || taxonomy.primaryCategory.toLowerCase().includes('pizza');
 
@@ -1256,30 +1292,27 @@ function buildFallbackBlueprint(params: {
 
   const suggestedServiceAreas = isSAB
     ? [
-        `${city} Centro`,
-        `${city} Norte`,
-        `${city} Sur`,
-        `${city} Occidente`,
-        `Área Metropolitana de ${city}`,
-      ]
+        city,
+        neighborhood ? `${neighborhood}, ${city}` : city,
+      ].filter((v, i, arr) => Boolean(v) && arr.indexOf(v) === i)
     : [];
 
   const nfcPocketReviewGuide = {
     title: isEn ? 'Digital QR & Direct WhatsApp Review Protocol' : 'Protocolo Digital de Reseñas: Enlace Inteligente & QR',
     steps: [
       isEn
-        ? 'Present the Prestigia smart QR or digital review link to the satisfied customer upon completing the service.'
-        : 'Presenta el código QR digital inteligente de Prestigia o envía el enlace directo al cliente satisfecho al concluir la atención.',
+        ? 'Present the Prestigia smart QR or digital review link to the customer upon completing the service.'
+        : 'Presenta el código QR inteligente de Prestigia o envía el enlace directo al cliente al concluir la atención.',
       isEn
-        ? 'Ask the customer to scan the QR code to open the Google review screen directly.'
-        : 'Pide al cliente que escanee el código QR desde su celular para abrir directamente la pantalla de calificación 5★ en Google.',
+        ? 'Ask the customer to scan the QR code to share their honest feedback on Google.'
+        : 'Invita al cliente a escanear el código QR desde su celular para compartir su opinión honesta en Google.',
       isEn
         ? 'Alternatively, share the direct review link via WhatsApp immediately.'
-        : 'O envíale de inmediato el enlace inteligente directo por WhatsApp con un solo clic.',
+        : 'O envíale de inmediato el enlace directo por WhatsApp con un solo clic.',
     ],
     samplePitch: isEn
-      ? `"Thank you for choosing ${businessName}! Could you scan this quick QR to leave your review on Google? It helps our local team significantly."`
-      : `"¡Gracias por confiar en ${businessName}! ¿Podrías escanear este código QR rápido para dejarnos tu reseña 5★ en Google? Nos ayuda mucho a seguir creciendo."`,
+      ? `"Thank you for choosing ${businessName}! Could you scan this quick QR to share your honest review on Google? It helps our team keep improving."`
+      : `"¡Gracias por confiar en ${businessName}! ¿Podrías escanear este código QR rápido para dejarnos tu opinión en Google? Nos ayuda mucho a seguir mejorando."`,
   };
 
   const isCreate = mode === 'create';
@@ -1314,7 +1347,7 @@ function buildFallbackBlueprint(params: {
       body: isEn
         ? `Order ${rawSpecialties} directly to your home or office via WhatsApp.`
         : `Solicita tus ${rawSpecialties} directamente a domicilio o para llevar por WhatsApp.`,
-      callToAction: isEn ? 'Order via WhatsApp' : 'Pedir por WhatsApp',
+      callToAction: isEn ? 'Learn more' : 'Más información',
     },
     {
       week: 3,

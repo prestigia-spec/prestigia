@@ -91,73 +91,73 @@ export async function POST(request: Request) {
     const contextMap: Record<string, PolicyMapping> = {
       competitor: {
         label: 'Competidor desleal o conflicto de intereses',
-        tosSection: 'Directriz Oficial de Google Maps — Sección 4.1: Conflicto de Intereses (Conflict of Interest)',
+        tosSection: 'Política de Contenido Prohibido de Google Maps — Conflicto de Intereses',
         clauseTitle: 'Reseñas con Conflicto de Intereses Comercial',
         officialPolicySnippet:
-          '«No se permite publicar reseñas sobre tu propio negocio ni sobre competidores para manipular las valoraciones del mercado. El contenido generado con fines desleales o por personas con interés económico adverso será retirado.»',
+          'Google prohíbe publicar opiniones sobre tu propio negocio o sobre competidores para manipular las calificaciones del mercado.',
         googleConsoleCategory: 'Conflicto de intereses (Conflict of interest)',
-        probability: 'ALTA',
-        probabilityPercent: 82,
-      },
-      ex_employee: {
-        label: 'Ex-empleado o conflicto laboral interno',
-        tosSection: 'Directriz Oficial de Google Maps — Sección 4.2: Experiencias Laborales / Conflictos Internos',
-        clauseTitle: 'Uso de Reseñas para Disputas Laborales',
-        officialPolicySnippet:
-          '«Las reseñas de Google Maps deben reflejar experiencias genuinas de consumidores o clientes de buena fe. Las quejas de ex-empleados sobre políticas de empleo o disputas internas vulneran las directrices de la plataforma.»',
-        googleConsoleCategory: 'Conflicto de intereses / Empleado actual o anterior',
-        probability: 'ALTA',
-        probabilityPercent: 78,
-      },
-      fake_customer: {
-        label: 'Contenido falso / Nunca fue cliente (Ataque malicioso)',
-        tosSection: 'Directriz Oficial de Google Maps — Sección 2.3: Contenido Falso y Falsa Representación',
-        clauseTitle: 'Contenido Falso y Falta de Experiencia de Consumo Real',
-        officialPolicySnippet:
-          '«Solo se permite publicar contenido basado en experiencias reales vividas en el establecimiento o con el servicio. No se tolerará la publicación de contenido falso ni de perfiles ficticios creados con el único propósito de perjudicar el perfil.»',
-        googleConsoleCategory: 'Contenido falso / Spam / Experiencia no real',
         probability: 'ALTA',
         probabilityPercent: 75,
       },
-      defamation: {
-        label: 'Acoso, insultos o difamación personal de colaboradores',
-        tosSection: 'Directriz Oficial de Google Maps — Sección 5.1: Acoso, Difamación e Insultos Personales',
-        clauseTitle: 'Acoso y Menciones Agresivas Directas',
+      ex_employee: {
+        label: 'Ex-empleado o conflicto laboral interno',
+        tosSection: 'Política de Contenido Prohibido de Google Maps — Conflicto de Intereses (Personal)',
+        clauseTitle: 'Uso de Reseñas para Disputas Laborales',
         officialPolicySnippet:
-          '«Google no permite contenido que acose o amenace a personas o empresas, ni que incluya comentarios difamatorios o despectivos que atenten contra la integridad de personas específicas.»',
-        googleConsoleCategory: 'Acoso, intimidación o incitación al odio',
+          'Las opiniones en Google Maps deben reflejar experiencias reales de clientes y no disputas de ex-empleados o conflictos internos.',
+        googleConsoleCategory: 'Conflicto de intereses (Conflict of interest)',
         probability: 'ALTA',
-        probabilityPercent: 88,
+        probabilityPercent: 72,
       },
-      off_topic: {
-        label: 'Contenido fuera de lugar (Off-Topic) / Error de local',
-        tosSection: 'Directriz Oficial de Google Maps — Sección 1.4: Contenido Fuera de Tema (Off-Topic)',
-        clauseTitle: 'Opiniones que no corresponden al establecimiento o servicio',
+      fake_customer: {
+        label: 'Contenido falso / Nunca fue cliente (Ataque malicioso)',
+        tosSection: 'Política de Contenido Prohibido de Google Maps — Participación Falsa (Fake Engagement)',
+        clauseTitle: 'Contenido Falso y Falta de Experiencia de Consumo Real',
         officialPolicySnippet:
-          '«El contenido debe reflejar de forma directa y específica el negocio visitado. No se admiten desahogos políticos, sociales ni confusiones respecto a otros locales con nombres similares.»',
-        googleConsoleCategory: 'Fuera de lugar o irrelevante para este negocio',
+          'El contenido publicado debe basarse en experiencias reales de consumo en el negocio y no en perfiles o reseñas falsas.',
+        googleConsoleCategory: 'Contenido falso o spam (Spam / Fake content)',
         probability: 'MEDIA',
         probabilityPercent: 68,
       },
+      defamation: {
+        label: 'Acoso, insultos o difamación personal de colaboradores',
+        tosSection: 'Política de Contenido Prohibido de Google Maps — Acoso y Lenguaje Ofensivo',
+        clauseTitle: 'Acoso y Ataques Personales Directos',
+        officialPolicySnippet:
+          'Google retira contenido que acose, intimide o ataque personalmente a colaboradores o propietarios.',
+        googleConsoleCategory: 'Acoso o intimidación (Harassment)',
+        probability: 'ALTA',
+        probabilityPercent: 80,
+      },
+      off_topic: {
+        label: 'Contenido fuera de lugar (Off-Topic) / Error de local',
+        tosSection: 'Política de Contenido Prohibido de Google Maps — Contenido Fuera de Tema (Off-Topic)',
+        clauseTitle: 'Opiniones que no corresponden al establecimiento o servicio',
+        officialPolicySnippet:
+          'Las reseñas deben referirse directamente a la experiencia con este negocio y no a quejas políticas, generales o de otro comercio.',
+        googleConsoleCategory: 'Fuera de tema (Off-topic)',
+        probability: 'MEDIA',
+        probabilityPercent: 65,
+      },
       extortion: {
         label: 'Chantaje, extorsión o exigencia indebida',
-        tosSection: 'Directriz Oficial de Google Maps — Sección 6.2: Coacción y Extorsión de Reseñas',
+        tosSection: 'Política de Contenido Prohibido de Google Maps — Contenido Ilegal / Coacción',
         clauseTitle: 'Extorsión y Solicitud Forzada de Beneficios',
         officialPolicySnippet:
-          '«Está estrictamente prohibido usar las reseñas de Google Maps como herramienta de extorsión, amenaza o para forzar reembolsos, productos gratuitos o compensaciones indebidas.»',
-        googleConsoleCategory: 'Actividad ilegal / Intento de extorsión',
+          'Está prohibido utilizar las reseñas para amenazar, extorsionar o exigir reembolsos o beneficios indebidos.',
+        googleConsoleCategory: 'Contenido ilegal o peligroso',
         probability: 'ALTA',
-        probabilityPercent: 85,
+        probabilityPercent: 78,
       },
       general_bad_faith: {
         label: 'Mala fe evidente / Sin sustento fáctico',
-        tosSection: 'Directriz Oficial de Google Maps — Sección 3.2: Calidad y Veracidad del Contenido',
+        tosSection: 'Política de Contenido Prohibido de Google Maps — Integridad del Contenido',
         clauseTitle: 'Vulneración de Directrices de Calidad e Integridad de Reseñas',
         officialPolicySnippet:
-          '«Las opiniones deben fundamentarse en hechos verificables de la interacción comercial. Las reseñas con calificaciones punitivas sin argumento fáctico vulneran la integridad de Google Maps.»',
+          'Las opiniones deben reflejar interacciones genuinas y respetar las políticas de contenido de Google Maps.',
         googleConsoleCategory: 'Contenido falso o que no refleja una experiencia real',
         probability: 'MEDIA',
-        probabilityPercent: 65,
+        probabilityPercent: 60,
       },
     };
 
@@ -221,51 +221,44 @@ Expediente estructurado bajo protocolo Prestigia Legal Studio`;
       publicResponse = `Hola ${cleanAuthor}. Sentimos mucho leer tu comentario. En ${cleanBiz} siempre procuramos brindar un servicio de excelencia. Al no tener claridad sobre los detalles o la fecha exacta de tu visita, te invitamos cordialmente a ponerte en contacto directo con nosotros al ${contactPhone || 'número comercial'} para escucharte y atender cualquier eventualidad con total seriedad y transparencia.`;
     }
 
-    // Step-by-step console guide
+    // Step-by-step console guide (real 2-stage Google workflow)
     const stepByStepInstructions = [
       `1. Abre la herramienta oficial de Gestión de Reseñas de Google Business: https://support.google.com/business/workflow/9945796`,
-      `2. Inicia sesión con la cuenta de Google (Gmail) administradora o propietaria de la ficha de "${cleanBiz}".`,
-      `3. Confirma tu empresa y selecciona la opción "Verificar estado de una reseña o solicitar una nueva revisión".`,
-      `4. Ubica la reseña de "${cleanAuthor}" (${rating}★) y haz clic en "Informar sobre la reseña" o "Solicitar retirada".`,
-      `5. En la ventana de motivo, selecciona exactamente: "${mapping.googleConsoleCategory}".`,
-      `6. Si el sistema te solicita una justificación escrita o apelación secundaria, copia y pega el Memorial Legal que Prestigia te ha generado en este expediente.`,
-      `7. Guarda el número de seguimiento que te asigne Google para monitorear la respuesta en 3 a 5 días hábiles.`,
+      `2. Inicia sesión con la cuenta de Google (Gmail o Workspace) administradora o propietaria de la ficha de "${cleanBiz}".`,
+      `3. En 1.ª instancia, selecciona la reseña de "${cleanAuthor}" (${rating}★), haz clic en "Informar" y elige el motivo exacto: "${mapping.googleConsoleCategory}" (en este primer paso Google no pide texto, solo la categoría).`,
+      `4. Espera de 3 a 5 días hábiles y revisa el estado en la misma herramienta (workflow/9945796).`,
+      `5. Si Google marca la revisión como rechazada ("Decisión tomada"), se habilita el botón de "Apelar decisión" (2.ª instancia): ahí SÍ pegas este Memorial Legal y adjuntas las capturas de evidencia.`,
+      `6. Guarda el número de caso asignado por Google para dar seguimiento.`,
     ];
 
     // Recommended Evidence to compile
     const recommendedEvidence = [
       {
-        item: 'Constancia de No Registro de Cliente / Libro Contable',
+        item: 'Constancia de No Registro de Cliente / Agenda o Facturación',
         importance: 'Crítica' as const,
         description:
-          'Captura de pantalla de tu sistema POS, software de citas, agenda o listado de facturación que demuestre que el nombre del autor nunca ha contratado ni pagado por tus servicios.',
+          'Captura de pantalla de tu agenda, sistema de citas o listado de facturación (ocultando datos sensibles de terceros) que demuestre que no existió interacción con el autor.',
       },
       {
-        item: 'Identificación Oficial de la Empresa (RUT / Cámara de Comercio / Registro Fiscal)',
-        importance: 'Recomendada' as const,
+        item: 'Registros Operativos o Capturas de Chat (WhatsApp / Turnos)',
+        importance: contextFlag === 'defamation' || contextFlag === 'extortion' ? ('Crítica' as const) : ('Recomendada' as const),
         description:
-          'Documento tributario vigente con la razón social y dirección física para acreditar legitimidad plena ante Google Trust & Safety.',
-      },
-      {
-        item: 'Registros Operativos o de Seguridad (Turnos, Cámaras o WhatsApp)',
-        importance: contextFlag === 'defamation' || contextFlag === 'extortion' ? ('Crítica' as const) : ('Opcional' as const),
-        description:
-          'Mensajes, audios o capturas donde se evidencie amenaza, chantaje, intento de extorsión o falta de correspondencia temporal.',
+          'Mensajes o capturas donde se evidencie amenaza, chantaje, acoso o conflicto laboral/comercial.',
       },
       {
         item: 'Enlace Directo de la Reseña en Google Maps',
         importance: 'Recomendada' as const,
         description:
-          'URL exacta de la opinión para que el soporte técnico no confunda la reseña impugnada con otra similar.',
+          'URL exacta de la opinión (botón Compartir en la reseña) para que soporte ubique exactamente el comentario impugnado.',
       },
     ];
 
     // Commercial Closing Script for the Prestigia Advisor
     const commercialScript = {
-      closingPitch: `«Don/Doña ${contactName || 'Propietario'}, una reseña injusta de ${rating} estrella no solo le baja el promedio visible en Google Maps, sino que hace que el 40% de los clientes que buscan en su zona elijan a su competencia por miedo. En Prestigia no hacemos reportes genéricos que Google ignora; formulamos un expediente técnico-legal citando las cláusulas de Google Maps (${mapping.tosSection}) y le dejamos blindado el perfil con la respuesta pública de mitigación inmediata para que nadie deje de comprarle. Esto viene 100% incluido en nuestro plan de reputación local de Prestigia.»`,
-      clientObjectionHandling: `Si el cliente dice: "¿Y me garantizan que Google la borre sí o sí?":\n«Sería deshonesto y engañoso decirle que mandamos en los servidores de Google, porque la decisión final la toma su equipo legal de Trust & Safety. Pero lo que sí le garantizamos es la mejor formulación técnica y legal posible para pasar de un 5% de probabilidad (que es lo que pasa cuando uno solo le da clic a 'No me gusta') a más de un 75% con radicado formal en su consola corporativa. Y mientras Google lo procesa, blindamos su perfil con la respuesta estratégica para que su negocio no pierda ni un solo cliente más.»`,
+      closingPitch: `«Don/Doña ${contactName || 'Propietario'}, una reseña injusta de ${rating} estrella afecta su promedio visible en Google Maps. En lugar de dejar solo el reporte básico, estructuramos la solicitud oficial en el workflow de Google (${mapping.tosSection}), preparamos el memorial por si requiere apelación en 2.ª instancia y dejamos publicada una respuesta institucional que protege la confianza de sus futuros clientes.»`,
+      clientObjectionHandling: `Si el cliente dice: "¿Y me garantizan que Google la borre sí o sí?":\n«La decisión final siempre depende de Google Trust & Safety; nadie externo puede garantizar el borrado. Lo que sí aseguramos es usar el canal correcto (1.ª instancia + apelación de 2.ª instancia con memorial y pruebas si es rechazada) y blindar su perfil con una respuesta pública profesional mientras avanza el caso.»`,
       pricingAngle:
-        'Ideal para monetizar como Servicio de Urgencia Reputacional ($50 a $150 USD por expediente) o como el "gancho de oro" para cerrar la suscripción mensual completa de Prestigia.',
+        'Incluye este servicio como valor agregado del Plan Pro / Élite de Prestigia o como servicio de consultoría independiente.',
     };
 
     const legalDisclaimer =

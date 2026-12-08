@@ -2213,7 +2213,7 @@ export default function LocalStudioPage() {
         setCheckedSteps({});
       }
     }
-  }, [createBusinessName]);
+  }, [createBusinessName, createBusinessModel]);
 
   const toggleChecklistStep = (stepId: string) => {
     setCheckedSteps((prev) => {
@@ -2268,40 +2268,56 @@ export default function LocalStudioPage() {
       },
       {
         id: 'step_photos',
-        title: isEn ? '5. Upload 8+ Geo-Tagged Photos with SEO Filenames' : '5. Subir 8+ Fotos Geo-Etiquetadas con Nombres SEO',
-        desc: isEn ? 'Storefront/vehicle, team in action, work tools, and certificates' : 'Fachada/vehículo, equipo en acción, herramientas y certificados',
+        title: isEn ? '5. Upload 8+ Authentic High-Res Business Photos' : '5. Subir 8+ Fotos Reales de Alta Calidad',
+        desc: isSab
+          ? isEn
+            ? 'Tools, equipment or branded vehicle, workspace, completed jobs, and professional portrait'
+            : 'Herramientas, equipo o vehículo de trabajo, espacio operativo, trabajos realizados y retrato profesional'
+          : isEn
+            ? 'Exterior entrance & sign, customer area, team in action, and flagship products/services'
+            : 'Fachada exterior con letrero, área de clientes, equipo en operación y productos/servicios estrella',
       },
       {
         id: 'step_video',
-        title: isEn ? '6. Submit 60-Second Uncut Video Verification (3 Takes)' : '6. Enviar Video de Verificación de 60s sin Cortes (3 Tomas)',
-        desc: isEn ? 'Exterior street sign -> lock unlocking -> business equipment & invoices' : 'Letrero exterior -> apertura de acceso -> herramientas y facturación',
+        title: isEn ? '6. Submit 1–2 Min Uncut Live Video Verification (>30s)' : '6. Enviar Video en Vivo sin Cortes de 1 a 2 Min (>30s)',
+        desc: isSab
+          ? isEn
+            ? 'Show tools/branded vehicle -> active workspace/service area -> booking, invoicing, or portfolio proof'
+            : 'Muestra herramientas/vehículo -> espacio de trabajo -> sistema de reservas, facturación o portafolio'
+          : isEn
+            ? 'Street & permanent exterior sign -> unlocking front door -> customer counter & POS/equipment'
+            : 'Calle y letrero exterior -> abriendo puerta con llaves -> mostrador/caja y operación interna',
       },
       isSab
         ? {
             id: 'step_sab_areas',
-            title: isEn ? '7. Define 5+ Service Coverage Areas (Keep Address Hidden)' : '7. Definir 5+ Zonas de Cobertura (Dirección Oculta al Público)',
-            desc: isEn ? 'Registered service radius within 2 driving hours without home address pin' : 'Zonas de cobertura en radio de 2 horas sin pin de casa o apartamento',
+            title: isEn ? '7. Define Real Service Areas (Address Hidden Publicly)' : '7. Definir Zonas de Cobertura Reales (Dirección Oculta)',
+            desc: isEn
+              ? 'Enter real address privately for verification, keep public pin hidden, and select cities/areas within 2h drive'
+              : 'Ingresa tu dirección real solo para verificar, oculta el pin público y elige ciudades o zonas reales (máx. 2h)',
           }
         : {
             id: 'step_qa',
-            title: isEn ? '7. Seed Official Preventive Q&A in Google Business' : '7. Publicar Preguntas y Respuestas Preventivas Oficiales (Q&A)',
-            desc: isEn ? 'Anticipates customer queries and matches conversational search queries' : 'Anticipa dudas de clientes y gana búsquedas conversacionales',
+            title: isEn ? '7. Verify Operating Hours & Service Attributes' : '7. Verificar Horarios, Atributos y Canales de Contacto',
+            desc: isEn
+              ? 'Confirm accurate weekly hours, accessibility, and booking/WhatsApp links'
+              : 'Confirma horarios exactos, atributos del local y enlaces de WhatsApp/sitio web',
           },
       {
         id: 'step_posts',
-        title: isEn ? '8. Publish Week 1 Google Post Booster with CTA Button' : '8. Publicar Post Booster de Semana 1 con Botón de Contacto',
-        desc: isEn ? 'Signals active algorithmic freshness to Google Maps index' : 'Envía señal de frescura activa al algoritmo de Google Maps',
+        title: isEn ? '8. Publish Week 1 Google Post with Valid CTA Button' : '8. Publicar Post de Semana 1 con Botón Oficial',
+        desc: isEn ? 'Signals active algorithmic freshness to Google Maps index' : 'Envía señal de actividad reciente a tu ficha de Google Maps',
       },
       {
         id: 'step_prestigia',
-        title: isEn ? '9. ⚡ Final Step: Prestigia Shield & Smart 5★ Review Engine Activation' : '9. ⚡ Paso Final: Blindaje con Prestigia y Activación de Captura Digital 5★',
+        title: isEn ? '9. ⚡ Final Step: Prestigia Shield & Smart QR Activation' : '9. ⚡ Paso Final: Blindaje con Prestigia y Activación de Smart QR',
         desc: isEn
-          ? 'Connect listing to Prestigia Portal for 1-3★ review protection, 5★ review velocity, and smart QR/WhatsApp flow'
-          : 'Vincular ficha al Portal Prestigia para filtrar reseñas de 1 a 3★, acelerar 5★ y activar enlaces y QR inteligentes',
+          ? 'Connect listing to Prestigia Portal for 1–3★ private containment and Smart QR + WhatsApp review capture'
+          : 'Vincular ficha al Portal Prestigia para contener quejas 1–3★ en privado y activar Smart QR + WhatsApp',
         isHero: true,
       },
     ];
-  }, [isEn, createBusinessModel]);
+  }, [isEn, createBusinessModel, createContactEmail, createPhone, createContactPhone]);
 
   const completedChecklistCount = checklistItems.filter((item) => checkedSteps[item.id]).length;
   const checklistProgressPercent = Math.round((completedChecklistCount / checklistItems.length) * 100);
@@ -2325,7 +2341,7 @@ export default function LocalStudioPage() {
   const [closingFormMode, setClosingFormMode] = useState<'create' | 'audit' | 'rescue' | 'appeal' | 'tools' | 'prospect'>('audit');
   const [closingFormStatus, setClosingFormStatus] = useState<'prestigia_subscriber' | 'setup_paid' | 'proposal_sent' | 'negotiating' | 'lead_draft'>('prestigia_subscriber');
   const [closingFormSetupFee, setClosingFormSetupFee] = useState<number>(0);
-  const [closingFormMonthlyPlan, setClosingFormMonthlyPlan] = useState<number>(199);
+  const [closingFormMonthlyPlan, setClosingFormMonthlyPlan] = useState<number>(59);
   const [closingFormPaymentMethod, setClosingFormPaymentMethod] = useState<string>('');
   const [closingFormNotes, setClosingFormNotes] = useState<string>('');
   const [isSavingClosing, setIsSavingClosing] = useState(false);
@@ -3669,8 +3685,9 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
         existingRating: finalRating,
         existingReviews: finalReviews,
         lang,
-        businessModel: 'storefront',
-        serviceAreas: '',
+        country: auditCountry || undefined,
+        businessModel: finalAddress ? 'storefront' : 'service_area',
+        serviceAreas: finalAddress ? '' : finalCity,
         address: finalAddress,
         website: finalWebsite,
         detectedCategories: finalDetectedCategories,
@@ -6364,6 +6381,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
     setNetworkAdvisorFilter(advisor.id);
     setActiveTab('network');
     setNetworkSubView('monitor');
+    setNetworkTabMode('forensic');
     showToast(isEn ? `📂 Viewing dossiers for ${advisor.name}` : `📂 Visualizando cuentas de ${advisor.name}`);
   };
 
@@ -6831,7 +6849,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
       dossier.monthlyPlanUsd !== undefined
         ? dossier.monthlyPlanUsd
         : dossier.closingStatus === 'prestigia_subscriber'
-        ? 199
+        ? 59
         : 0
     );
     setClosingFormPaymentMethod(dossier.paymentMethod || '');
@@ -8959,10 +8977,10 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                       <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-sm font-black text-white flex items-center justify-between">
                         <span>{createGeneratedData.optimizedTitle}</span>
                       </div>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-emerald-400/90">
                         {isEn
-                          ? 'Combines official brand name with local keyword and area, guaranteeing maximum indexing with zero suspension penalty risk.'
-                          : 'Combina el nombre oficial de la marca con la palabra clave local y la zona, garantizando máxima indexación sin riesgo de penalización por Google.'}
+                          ? 'Exact real-world commercial/legal name with zero extra keywords or city tags—fully compliant with Google Business Profile naming guidelines.'
+                          : 'Nombre comercial o legal exacto sin relleno de palabras clave ni ciudad; cumple al 100% la política oficial de nombres de Google y evita suspensiones.'}
                       </p>
                     </div>
 
@@ -9444,7 +9462,11 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                     <strong className="text-white text-xs">{isEn ? 'Physical Storefront vs SAB Service Area' : 'Local Físico vs Domicilio (SAB)'}</strong>
                   </div>
                   <p className="text-slate-300 text-[11px] leading-relaxed">
-                    {isEn ? <>• <strong>Storefront:</strong> Select "Yes, location open to the public" and pin the entrance.<br/>• <strong>Service Area / Remote:</strong> Select "No, I deliver services to customers" to hide residential addresses and prevent suspensions.</> : <>• <strong>Local comercial:</strong> Marca "Sí tienes local abierto al público" y fija el pin en la puerta.<br/>• <strong>A domicilio / independiente:</strong> Marca "No, presto servicios en la ubicación del cliente" para ocultar la dirección de casa y evitar suspensiones.</>}
+                    {isEn ? (
+                      <>• <strong>Storefront:</strong> Select &quot;Yes, location open to the public&quot; and place the pin at your entrance.<br/>• <strong>Service Area / Independent:</strong> Select &quot;No&quot; to hide your home address publicly (Google still asks for your real address privately for verification), then add your real cities/zones.</>
+                    ) : (
+                      <>• <strong>Local comercial:</strong> Marca &quot;Sí tienes local abierto al público&quot; y fija el pin en la puerta.<br/>• <strong>A domicilio / independiente:</strong> Marca &quot;No&quot; para ocultar tu dirección al público (Google igual pedirá tu dirección real solo para verificar) y elige tus ciudades/zonas de cobertura.</>
+                    )}
                   </p>
                 </div>
 
@@ -9461,13 +9483,19 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                 <div className="p-4 rounded-2xl bg-slate-950 border border-slate-800 space-y-1.5">
                   <div className="flex items-center gap-2">
                     <span className="w-6 h-6 rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center text-xs shrink-0">5</span>
-                    <strong className="text-white text-xs">{isEn ? '60s Video Verification' : 'Video de Verificación de 60s'}</strong>
+                    <strong className="text-white text-xs">{isEn ? 'Live Video Verification (1–2 Min)' : 'Video de Verificación en Vivo (1–2 Min)'}</strong>
                   </div>
                   <p className="text-slate-300 text-[11px] leading-relaxed">
-                    {isEn ? (
-                      <>Graba <strong>EN VIVO</strong> desde el enlace móvil de Google con GPS activo (no permite galería):<br/><strong>0-15s:</strong> Calle y fachada • <strong>15-40s:</strong> Llave abriendo puerta • <strong>40-60s:</strong> Datáfono, caja y RUT fiscal.</>
+                    {createBusinessModel === 'service_area' ? (
+                      isEn ? (
+                        <>Record <strong>LIVE</strong> from Google&apos;s mobile link (&gt;30s uncut, no gallery uploads):<br/><strong>Take 1:</strong> Tools, gear, or branded vehicle • <strong>Take 2:</strong> Workspace &amp; street surroundings • <strong>Take 3:</strong> Booking/invoicing app or portfolio proof.</>
+                      ) : (
+                        <>Graba <strong>EN VIVO</strong> desde el enlace móvil de Google (&gt;30s sin cortes, no permite galería):<br/><strong>Toma 1:</strong> Herramientas, equipos o vehículo de trabajo • <strong>Toma 2:</strong> Espacio operativo/calle • <strong>Toma 3:</strong> Software de citas, facturación o portafolio.</>
+                      )
+                    ) : isEn ? (
+                      <>Record <strong>LIVE</strong> from Google&apos;s mobile link (&gt;30s uncut, GPS on, no gallery):<br/><strong>Take 1:</strong> Street &amp; permanent exterior sign • <strong>Take 2:</strong> Unlocking entrance door • <strong>Take 3:</strong> Reception counter, POS &amp; interior operation.</>
                     ) : (
-                      <>Graba <strong>EN VIVO</strong> desde el enlace móvil de Google con GPS activo (no permite galería):<br/><strong>0-15s:</strong> Calle y aviso exterior • <strong>15-40s:</strong> Llave abriendo puerta • <strong>40-60s:</strong> Datáfono, caja y RUT fiscal.</>
+                      <>Graba <strong>EN VIVO</strong> desde el enlace móvil de Google (&gt;30s sin cortes, GPS activo):<br/><strong>Toma 1:</strong> Calle y aviso exterior fijo • <strong>Toma 2:</strong> Llave abriendo puerta • <strong>Toma 3:</strong> Mostrador, datáfono/caja e interior operativo.</>
                     )}
                   </p>
                 </div>
@@ -10488,7 +10516,11 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                             ) : (
                               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                             )}
-                            <span>{t.vulnerableBadge}</span>
+                            <span>
+                              {auditGeneratedData.healthScore >= 80
+                                ? (isEn ? 'Healthy Profile (Top Competitive Range)' : 'Ficha Saludable (Rango Competitivo)')
+                                : t.vulnerableBadge}
+                            </span>
                           </span>
                         </div>
 
@@ -10496,8 +10528,10 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                           <span className="text-[10px] text-slate-400 uppercase tracking-wider block font-mono">
                             {isEn ? 'Diagnostic Status' : 'Diagnóstico Algorítmico'}
                           </span>
-                          <span className="text-xs font-bold text-rose-400">
-                            {isEn ? 'Penalized by missing local SEO factors' : 'Penalizado por factores SEO omitidos'}
+                          <span className={`text-xs font-bold ${auditGeneratedData.healthScore >= 80 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                            {auditGeneratedData.healthScore >= 80
+                              ? (isEn ? 'Strong baseline — ready to scale 5★ velocity' : 'Buena base — lista para escalar reseñas y defensa')
+                              : (isEn ? 'Penalized by missing local SEO factors' : 'Penalizado por factores SEO omitidos')}
                           </span>
                         </div>
                       </div>
@@ -10763,8 +10797,8 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                                           ? `Your rating is strong (${curRating.toFixed(1)}★), but with ${total} review(s) you need +${20 - total} more 5★ reviews (~${Math.ceil((20 - total) / 3)} weeks) to reach Top 3 authority volume.`
                                           : `Tu calificación es excelente (${curRating.toFixed(1)}★), pero con ${total} reseña(s) necesitas +${20 - total} reseñas de 5★ (~${Math.ceil((20 - total) / 3)} semanas) para alcanzar volumen competitivo de Top 3.`)
                                       : (isEn
-                                          ? `To reach ${target}★ organically, generate ${needed5Stars} 5-star reviews using Prestigia NFC cards (~${weeksToGoal} weeks).`
-                                          : `Para alcanzar ${target}★ necesitas captar ${needed5Stars} reseñas de 5★ con el sistema Prestigia NFC (~${weeksToGoal} semanas).`)}
+                                          ? `To reach ${target}★ organically, invite honest reviews via Prestigia Smart QR & WhatsApp (~${weeksToGoal} weeks).`
+                                          : `Para alcanzar ${target}★ capta reseñas constantes con Smart QR y WhatsApp de Prestigia (~${weeksToGoal} semanas).`)}
                                   </p>
                                 </div>
 
@@ -10999,10 +11033,10 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                                 {isEn ? 'Optimized Google Business Title (Penalty-Free)' : 'Título Oficial Optimizado para Google Maps (Sin Penalizaciones)'}
                               </span>
                             </div>
-                            <p className="text-[11px] text-slate-300">
+                            <p className="text-[11px] text-emerald-300/90">
                               {isEn
-                                ? 'Formula: Brand Name | Category in Location. Complies with Google Guidelines while triggering local SEO keyword matches.'
-                                : 'Fórmula: Nombre Comercial | Categoría en Ubicación. Cumple las políticas de Google y activa concordancias de búsqueda en la zona.'}
+                                ? 'Exact real-world commercial/legal name with zero extra keywords or city tags (strict Google Business Profile compliance).'
+                                : 'Nombre comercial o legal exacto sin relleno de palabras clave ni ciudad (cumple al 100% las políticas de Google y evita suspensiones).'}
                             </p>
                           </div>
                           <button
@@ -14601,12 +14635,12 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                             2
                           </div>
                           <h4 className="text-xs font-black text-white">
-                            {isEn ? 'Click the 3 Dots (⋮) → Report' : 'Haz Clic en los 3 Puntos (⋮) → Denunciar'}
+                            {isEn ? '1st Instance: Flag Category (No Text Box)' : '1.ª Instancia: Seleccionar Motivo (Sin Texto)'}
                           </h4>
                           <p className="text-[11px] text-slate-400 leading-relaxed">
                             {isEn
-                              ? 'At the top-right corner of the review card, click the three dots icon (⋮) and choose "Flag as inappropriate" or "Report review".'
-                              : 'En la esquina superior derecha de la tarjeta de la reseña, haz clic en los tres puntitos (⋮) y selecciona "Denunciar reseña".'}
+                              ? 'In Google’s Review Management Workflow (or Maps ⋮ -> Report), pick the exact policy category below. Google does not show a text box on the initial flag.'
+                              : 'En el workflow oficial (o en Maps ⋮ -> Denunciar), elige exactamente esta categoría. En este primer paso Google solo pide elegir el motivo, sin cuadro de texto.'}
                           </p>
                           <div className="p-2 rounded-lg bg-indigo-950/40 border border-indigo-500/30 text-[10px] text-indigo-300 font-mono">
                             ⚡ {isEn ? 'Select exact category:' : 'Selecciona la opción exacta:'}{' '}
@@ -14622,15 +14656,15 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                             3
                           </div>
                           <h4 className="text-xs font-black text-white">
-                            {isEn ? 'Paste Legal Defense & Submit' : 'Pega la Defensa Legal y Radica'}
+                            {isEn ? '2nd Instance: Escalate with Legal Memorial' : '2.ª Instancia: Escalar con Memorial Legal'}
                           </h4>
                           <p className="text-[11px] text-slate-400 leading-relaxed">
                             {isEn
-                              ? 'Copy the Legal Memorial generated above in Card 3, paste it in the justification box and click Submit. Response SLA: 3 to 5 business days.'
-                              : 'Copia el Memorial Legal generado arriba (Tarjeta 3), pégalo en el cuadro de justificación de Google y dale Enviar. Tiempo de respuesta: 3 a 5 días hábiles.'}
+                              ? 'Wait 3–5 business days. If Google rejects the 1st flag, open workflow/9945796, click "Appeal decision", paste the Legal Memorial above, and attach your evidence.'
+                              : 'Espera de 3 a 5 días hábiles. Si Google rechaza el 1.er reporte, entra a workflow/9945796, pulsa "Apelar decisión", pega el Memorial Legal de arriba y adjunta tus pruebas.'}
                           </p>
                           <div className="p-2 rounded-lg bg-emerald-950/40 border border-emerald-500/30 text-[10px] text-emerald-300 font-mono">
-                            ⏱️ {isEn ? 'Resolution SLA: 72h - 5 days' : 'Plazo resolución Google: 72h a 5 días'}
+                            ⏱️ {isEn ? 'Resolution SLA: 3–5 business days' : 'Plazo revisión Google: 3 a 5 días hábiles'}
                           </div>
                         </div>
                       </div>
