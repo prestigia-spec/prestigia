@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { PrestigiaIcon } from '@/components/PrestigiaIcon';
+import { CountryFlag } from '@/components/CountryFlag';
 import {
   Sparkles,
   CheckCircle2,
@@ -241,21 +242,21 @@ const COPIES_EN: Record<MasterclassAngle, AngleCopy> = {
 };
 
 const COUNTRY_CODES = [
-  { code: '+57', flag: '🇨🇴', name: 'Colombia' },
-  { code: '+1', flag: '🇺🇸', name: 'USA / Canadá' },
-  { code: '+52', flag: '🇲🇽', name: 'México' },
-  { code: '+34', flag: '🇪🇸', name: 'España' },
-  { code: '+54', flag: '🇦🇷', name: 'Argentina' },
-  { code: '+56', flag: '🇨🇱', name: 'Chile' },
-  { code: '+51', flag: '🇵🇪', name: 'Perú' },
-  { code: '+593', flag: '🇪🇨', name: 'Ecuador' },
-  { code: '+507', flag: '🇵🇦', name: 'Panamá' },
-  { code: '+506', flag: '🇨🇷', name: 'Costa Rica' },
-  { code: '+502', flag: '🇬🇹', name: 'Guatemala' },
-  { code: '+591', flag: '🇧🇴', name: 'Bolivia' },
-  { code: '+598', flag: '🇺🇾', name: 'Uruguay' },
-  { code: '+58', flag: '🇻🇪', name: 'Venezuela' },
-  { code: '+53', flag: '🇨🇺', name: 'Cuba' },
+  { code: '+57', iso: 'CO', name: 'Colombia' },
+  { code: '+1', iso: 'US', name: 'USA / Canadá' },
+  { code: '+52', iso: 'MX', name: 'México' },
+  { code: '+34', iso: 'ES', name: 'España' },
+  { code: '+54', iso: 'AR', name: 'Argentina' },
+  { code: '+56', iso: 'CL', name: 'Chile' },
+  { code: '+51', iso: 'PE', name: 'Perú' },
+  { code: '+593', iso: 'EC', name: 'Ecuador' },
+  { code: '+507', iso: 'PA', name: 'Panamá' },
+  { code: '+506', iso: 'CR', name: 'Costa Rica' },
+  { code: '+502', iso: 'GT', name: 'Guatemala' },
+  { code: '+591', iso: 'BO', name: 'Bolivia' },
+  { code: '+598', iso: 'UY', name: 'Uruguay' },
+  { code: '+58', iso: 'VE', name: 'Venezuela' },
+  { code: '+53', iso: 'CU', name: 'Cuba' },
 ];
 
 function MasterclassContent() {
@@ -287,6 +288,7 @@ function MasterclassContent() {
   // Form State
   const [fullName, setFullName] = useState('');
   const [countryCode, setCountryCode] = useState('+57');
+  const [showDialMenu, setShowDialMenu] = useState(false);
   const [phoneNumber, setPhoneNumber] = useState('');
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('independent');
@@ -650,18 +652,43 @@ function MasterclassContent() {
                     <label className="block text-slate-300 font-bold mb-1">
                       {isEn ? 'WhatsApp Phone (Where we send the live room link) *' : 'Número de WhatsApp (Donde enviaremos el enlace de la sala) *'}
                     </label>
-                    <div className="flex gap-2">
-                      <select
-                        value={countryCode}
-                        onChange={(e) => setCountryCode(e.target.value)}
-                        className="px-2 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-amber-400 text-xs cursor-pointer shrink-0"
-                      >
-                        {COUNTRY_CODES.map((c) => (
-                          <option key={c.code + c.name} value={c.code} className="bg-slate-900 text-white">
-                            {c.flag} {c.code}
-                          </option>
-                        ))}
-                      </select>
+                    <div className="flex gap-2 relative">
+                      <div className="relative shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => setShowDialMenu((prev) => !prev)}
+                          className="h-full px-2.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 text-white text-xs cursor-pointer flex items-center gap-1.5 min-w-[82px]"
+                        >
+                          <CountryFlag
+                            iso={COUNTRY_CODES.find((c) => c.code === countryCode)?.iso || 'CO'}
+                          />
+                          <span className="font-mono font-bold">{countryCode}</span>
+                          <span className="text-[10px] text-slate-400">▾</span>
+                        </button>
+                        {showDialMenu && (
+                          <div className="absolute left-0 top-full mt-1 w-56 max-h-60 overflow-y-auto rounded-xl bg-slate-900 border border-slate-700 shadow-2xl z-50 py-1">
+                            {COUNTRY_CODES.map((c) => (
+                              <button
+                                key={c.code + c.name}
+                                type="button"
+                                onClick={() => {
+                                  setCountryCode(c.code);
+                                  setShowDialMenu(false);
+                                }}
+                                className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 hover:bg-slate-800 transition cursor-pointer ${
+                                  countryCode === c.code ? 'bg-amber-500/15 text-amber-300 font-bold' : 'text-slate-200'
+                                }`}
+                              >
+                                <span className="flex items-center gap-2 truncate">
+                                  <CountryFlag iso={c.iso} />
+                                  <span className="truncate">{c.name}</span>
+                                </span>
+                                <span className="font-mono text-[11px] text-slate-400 shrink-0">{c.code}</span>
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                       <input
                         type="tel"
                         required
