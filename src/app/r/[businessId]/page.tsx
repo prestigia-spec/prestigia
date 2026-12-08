@@ -759,10 +759,18 @@ export default function RatingCapturePage() {
                       if (cleanBizWa.length < 7) return null;
                       const formattedParticipantPhone = toE164Phone(campaignParticipantPhone, campaignCountry.dialCode);
                       const participantLabel = campaignParticipantName.trim() || (isEn ? 'a customer' : 'un cliente');
-                      const waText = isEn
-                        ? `Hi ${business.businessName}! I'm ${participantLabel} (${formattedParticipantPhone}). I just rated my visit and want to receive WhatsApp alerts if I win the giveaway or VIP promos. 🎟️`
-                        : `¡Hola ${business.businessName}! Soy ${participantLabel} (${formattedParticipantPhone}). Acabo de calificar mi visita y quiero recibir aviso por WhatsApp si gano el sorteo o promociones VIP. 🎟️`;
+                      const isCampaignActive = Boolean(business.campaign?.active);
+                      const waText = isCampaignActive
+                        ? (isEn
+                            ? `Hi ${business.businessName}! I'm ${participantLabel} (${formattedParticipantPhone}). I just rated my visit and want to receive WhatsApp alerts if I win the giveaway. 🎟️`
+                            : `¡Hola ${business.businessName}! Soy ${participantLabel} (${formattedParticipantPhone}). Acabo de calificar mi visita y quiero recibir aviso por WhatsApp si gano el sorteo. 🎟️`)
+                        : (isEn
+                            ? `Hi ${business.businessName}! I'm ${participantLabel} (${formattedParticipantPhone}). I just rated my visit and want to receive VIP promotions and upcoming giveaways on WhatsApp. 🎁`
+                            : `¡Hola ${business.businessName}! Soy ${participantLabel} (${formattedParticipantPhone}). Acabo de calificar mi visita y quiero recibir promociones VIP y próximos sorteos por WhatsApp. 🎁`);
                       const waUrl = `https://wa.me/${cleanBizWa}?text=${encodeURIComponent(waText)}`;
+                      const buttonLabel = isCampaignActive
+                        ? (isEn ? '📲 Get WhatsApp alerts if I win' : '📲 Recibir aviso por WhatsApp si gano')
+                        : (isEn ? '📲 Activate VIP promos on WhatsApp' : '📲 Activar mis promociones por WhatsApp');
                       return (
                         <div className="pt-2 space-y-1.5">
                           <a
@@ -773,12 +781,16 @@ export default function RatingCapturePage() {
                             className="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs transition shadow-lg shadow-emerald-500/25 active:scale-95 flex items-center justify-center gap-2"
                           >
                             <MessageCircle className="w-4 h-4 shrink-0" />
-                            <span>{isEn ? '📲 Get WhatsApp alerts if I win' : '📲 Recibir aviso por WhatsApp si gano'}</span>
+                            <span>{buttonLabel}</span>
                           </a>
                           <p className="text-[10px] text-slate-400">
-                            {isEn
-                              ? 'Tap to open our official WhatsApp chat and secure your prize alerts.'
-                              : 'Toca para abrir el chat oficial del negocio y asegurar tu aviso.'}
+                            {isCampaignActive
+                              ? (isEn
+                                  ? 'Tap to open our official WhatsApp chat and secure your prize alerts.'
+                                  : 'Toca para abrir el chat oficial del negocio y asegurar tu aviso.')
+                              : (isEn
+                                  ? 'Tap to open our official WhatsApp chat and activate your VIP perks.'
+                                  : 'Toca para abrir el chat oficial del negocio y activar tus promociones.')}
                           </p>
                         </div>
                       );
