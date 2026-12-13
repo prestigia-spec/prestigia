@@ -611,7 +611,7 @@ export default function RatingCapturePage() {
 
           <div className="flex items-center gap-1.5 text-[11px] text-slate-400 font-medium px-2.5 py-1 rounded-full bg-slate-900/80 border border-slate-800">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>{isEn ? 'Safe Filter' : 'Filtro Seguro'}</span>
+            <span>{isEn ? 'Direct Channel' : 'Canal Directo'}</span>
           </div>
         </div>
       </header>
@@ -673,20 +673,52 @@ export default function RatingCapturePage() {
               ) : (
                 isEn ? (
                   <>
-                    Your honest feedback helps us improve details at <strong className="text-white">{business.businessName}</strong>. 
-                    Our management team already has your case. You can explore more on our official channels:
+                    We&apos;re sorry your experience at <strong className="text-white">{business.businessName}</strong> wasn&apos;t ideal. 
+                    Management already has your case{business.responseTimeSla ? ` (estimated response: ${business.responseTimeSla})` : ''} and will follow up promptly.
                   </>
                 ) : (
                   <>
-                    Tu opinión sincera nos ayuda a corregir detalles en <strong className="text-white">{business.businessName}</strong>. 
-                    Nuestro equipo ya tiene tu caso. Puedes conocer más y seguirnos en nuestros canales oficiales:
+                    Lamentamos que tu experiencia en <strong className="text-white">{business.businessName}</strong> no haya sido ideal. 
+                    Gerencia ya recibió tu caso{business.responseTimeSla ? ` (tiempo estimado: ${business.responseTimeSla})` : ''} para darte solución directa.
                   </>
                 )
               )}
             </p>
 
-            {/* Campaign Participation Card (All Ratings 1★ to 5★) */}
-            {(hasRatedPositive || hasSubmittedComplaint) && (
+            {/* Direct Management WhatsApp Resolution Button (1–3★ Complaint Path Only) */}
+            {hasSubmittedComplaint && !hasRatedPositive && (() => {
+              let cleanBizWa = (business.managerPhone || '').replace(/[^0-9]/g, '');
+              if (cleanBizWa.length < 7 && business.whatsappVipUrl) {
+                const waMatch = business.whatsappVipUrl.match(/wa\.me\/(\d+)/i);
+                if (waMatch?.[1]) cleanBizWa = waMatch[1];
+              }
+              if (cleanBizWa.length < 7) return null;
+              const nameLabel = campaignParticipantName.trim() || (isEn ? 'a customer' : 'un cliente');
+              const supportMsg = isEn
+                ? `Hello ${business.businessName} Management, I'm ${nameLabel}. I just submitted private feedback and would appreciate direct follow-up.`
+                : `Hola Gerencia de ${business.businessName}, soy ${nameLabel}. Acabo de enviar un comentario privado y agradezco atención directa sobre mi caso.`;
+              return (
+                <div className="mb-4 p-4 rounded-2xl bg-slate-900/90 border border-slate-700/80 text-center space-y-2.5">
+                  <p className="text-xs text-slate-300">
+                    {isEn
+                      ? 'Need immediate attention right now? Message management directly:'
+                      : '¿Prefieres atención inmediata en este momento? Escribe directo a gerencia:'}
+                  </p>
+                  <a
+                    href={`https://wa.me/${cleanBizWa}?text=${encodeURIComponent(supportMsg)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition shadow-md flex items-center justify-center gap-2"
+                  >
+                    <MessageCircle className="w-4 h-4 shrink-0" />
+                    <span>{isEn ? '💬 Message Management on WhatsApp' : '💬 Hablar directo con Gerencia por WhatsApp'}</span>
+                  </a>
+                </div>
+              );
+            })()}
+
+            {/* Campaign Participation Card: Full VIP Club on 4–5★, Sober Giveaway-only Notice if Active on 1–3★ */}
+            {(hasRatedPositive || (hasSubmittedComplaint && Boolean(business.campaign?.active))) && (
               <div className="mb-4 p-4 rounded-2xl bg-slate-900/90 border border-amber-500/40 text-left space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
@@ -880,8 +912,8 @@ export default function RatingCapturePage() {
               </div>
             )}
 
-            {/* 1. OFFICIAL COMMERCIAL WEBSITE BUTTON (Only shown if configured) */}
-            {business.websiteUrl && (
+            {/* 1. OFFICIAL COMMERCIAL WEBSITE BUTTON (Only shown for 4–5★ positive reviews) */}
+            {hasRatedPositive && business.websiteUrl && (
               <a
                 href={
                   business.websiteUrl.startsWith('#') || /^https?:\/\//i.test(business.websiteUrl)
@@ -909,8 +941,8 @@ export default function RatingCapturePage() {
               </a>
             )}
 
-            {/* 2. CONFIGURABLE SOCIAL CHANNELS (Basic: 1 single network | Pro & Élite: Full multichannel) */}
-            {hasSocials && (
+            {/* 2. CONFIGURABLE SOCIAL CHANNELS (Only shown for 4–5★ positive reviews) */}
+            {hasRatedPositive && hasSocials && (
               <div className="space-y-2 mb-4 pt-1">
                 <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-slate-400 font-bold mb-2">
                   <span>{business.plan !== 'basic' ? (isEn ? 'Official Channels:' : 'Canales Oficiales Multicanal:') : (isEn ? 'Official Social Channel:' : 'Canal Social Oficial:')}</span>
