@@ -28746,8 +28746,8 @@ export default function PortalPage() {
                     const cleanName = name.replace(/^(Dr\.|Dra\.|Lic\.|Enf\.|Ing\.|Sr\.|Sra\.)\s*/i, '').trim();
                     const firstName = cleanName.split(/\s+/)[0];
 
-                    // 1. Calificaciones y menciones en el periodo activo (periodGoogle: Hoy, Semana, Mes o Reporte)
-                    const staffReviewsInPeriod = periodGoogle.filter((r) => {
+                    // 1. Calificaciones Google Maps que mencionan al colaborador
+                    const staffGoogleInPeriod = periodGoogle.filter((r) => {
                       if (branchId && r.branchId && r.branchId !== branchId) return false;
                       const t = (r.text || '').toLowerCase();
                       return (
@@ -28755,11 +28755,9 @@ export default function PortalPage() {
                         (firstName.length >= 4 && t.includes(firstName.toLowerCase()))
                       );
                     });
-                    const fiveStarsCount = staffReviewsInPeriod.filter((r) => r.rating === 5).length;
-                    const positiveReviewsCount = staffReviewsInPeriod.filter((r) => r.rating >= 4).length;
 
-                    // 2. Quejas / Incidencias en el periodo activo (periodFeedbacks: Hoy, Semana, Mes o Reporte)
-                    const staffComplaintsInPeriod = periodFeedbacks.filter((f) => {
+                    // 2. Interacciones Smart QR asignadas al colaborador (positivas 4-5★ vs quejas 1-3★)
+                    const staffQrInPeriod = periodFeedbacks.filter((f) => {
                       if (branchId && f.branchId && f.branchId !== branchId) return false;
                       if (!f.attendedBy) return false;
                       const att = f.attendedBy.toLowerCase();
@@ -28768,30 +28766,40 @@ export default function PortalPage() {
                         (firstName.length >= 4 && att.includes(firstName.toLowerCase()))
                       );
                     });
+
+                    const staffPositiveQr = staffQrInPeriod.filter((f) => (f.rating || 0) >= 4);
+                    const staffComplaintsInPeriod = staffQrInPeriod.filter((f) => (f.rating || 0) <= 3);
+
+                    const fiveStarsCount =
+                      staffGoogleInPeriod.filter((r) => r.rating === 5).length +
+                      staffPositiveQr.filter((f) => f.rating === 5).length;
+                    const positiveReviewsCount =
+                      staffGoogleInPeriod.filter((r) => r.rating >= 4).length +
+                      staffPositiveQr.length;
+
                     const complaintsAgainst = staffComplaintsInPeriod.length;
                     const neutralizedCount = staffComplaintsInPeriod.filter((f) => f.status === 'resolved').length;
-                    const pendingCount = staffComplaintsInPeriod.filter((f) => f.status === 'pending').length;
 
-                    // Calificación promedio calculada real del periodo
-                    let rating = '5.0';
-                    if (staffReviewsInPeriod.length > 0) {
-                      const totalStars = staffReviewsInPeriod.reduce((acc, r) => acc + (r.rating || 5), 0);
-                      rating = (totalStars / staffReviewsInPeriod.length).toFixed(1);
-                    } else if (complaintsAgainst > 0) {
-                      rating = Math.max(3.8, 5.0 - pendingCount * 0.4 - neutralizedCount * 0.1).toFixed(1);
-                    } else {
-                      rating = '5.0';
-                    }
+                    // Promedio real sin pisos artificiales
+                    const allStaffRatings = [
+                      ...staffGoogleInPeriod.map((r) => r.rating || 5),
+                      ...staffQrInPeriod.map((f) => f.rating || 1),
+                    ];
+                    const totalInteractions = allStaffRatings.length;
+                    const numericRating =
+                      totalInteractions > 0
+                        ? allStaffRatings.reduce((acc, val) => acc + val, 0) / totalInteractions
+                        : 0;
+                    const rating = totalInteractions > 0 ? numericRating.toFixed(1) : '—';
 
-                    // Tasa de satisfacción / reporte sin quejas en el periodo
-                    let satisfactionRate = 100;
-                    if (complaintsAgainst > 0) {
-                      const positiveInteractions = fiveStarsCount + neutralizedCount;
-                      const totalInteractions = fiveStarsCount + complaintsAgainst;
-                      satisfactionRate = totalInteractions > 0
-                        ? Math.max(70, Math.round((positiveInteractions / totalInteractions) * 100))
-                        : 100;
-                    }
+                    // Tasa real de satisfacción (sin piso falso de 70%)
+                    const satisfactionRate =
+                      totalInteractions > 0
+                        ? Math.round((positiveReviewsCount / totalInteractions) * 100)
+                        : 0;
+
+                    // Solo merece medalla de podio si tiene al menos 1 calificación positiva y promedio >= 4.0
+                    const eligibleForMedal = positiveReviewsCount > 0 && numericRating >= 4.0;
 
                     return {
                       id: `podium-${sIdx}-${name}`,
@@ -28802,20 +28810,23 @@ export default function PortalPage() {
                       positiveReviewsCount,
                       complaintsCount: complaintsAgainst,
                       neutralizedCount,
+                      totalInteractions,
                       rating,
+                      numericRating,
                       satisfactionRate,
+                      eligibleForMedal,
                     };
                   }).sort((a, b) => {
-                    // 1. Mayor cantidad de 5 estrellas en el periodo
+                    // 1. Primero quienes sí califican para medalla (positivas y >= 4.0★)
+                    if (b.eligibleForMedal !== a.eligibleForMedal) return b.eligibleForMedal ? 1 : -1;
+                    // 2. Mayor cantidad de 5 estrellas en el periodo
                     if (b.fiveStarsCount !== a.fiveStarsCount) return b.fiveStarsCount - a.fiveStarsCount;
-                    // 2. Mayor cantidad de opiniones positivas (>= 4★)
+                    // 3. Mayor cantidad de opiniones positivas (>= 4★)
                     if (b.positiveReviewsCount !== a.positiveReviewsCount) return b.positiveReviewsCount - a.positiveReviewsCount;
-                    // 3. Mayor cantidad de quejas neutralizadas
-                    if (b.neutralizedCount !== a.neutralizedCount) return b.neutralizedCount - a.neutralizedCount;
-                    // 4. Menor cantidad de quejas en el periodo
+                    // 4. Menor cantidad de quejas en el periodo (0 quejas gana)
                     if (a.complaintsCount !== b.complaintsCount) return a.complaintsCount - b.complaintsCount;
-                    // 5. Mejor rating
-                    if (parseFloat(b.rating) !== parseFloat(a.rating)) return parseFloat(b.rating) - parseFloat(a.rating);
+                    // 5. Mejor rating real
+                    if (b.numericRating !== a.numericRating) return b.numericRating - a.numericRating;
                     // 6. Alfabético por nombre
                     return a.name.localeCompare(b.name);
                   });
@@ -28828,19 +28839,33 @@ export default function PortalPage() {
                       {/* Top 3 Podium Cards */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                         {topThree.map((staff, idx) => {
-                          const medal = idx === 0
+                          const hasAlert = !staff.eligibleForMedal && staff.complaintsCount > 0;
+                          const noDataYet = !staff.eligibleForMedal && staff.totalInteractions === 0;
+                          const medal = hasAlert
+                            ? (lang === 'en' ? '⚠️ Needs Follow-up' : '⚠️ En Seguimiento')
+                            : !staff.eligibleForMedal
+                            ? (lang === 'en' ? '⏳ No Positive Ratings Yet' : '⏳ Sin Calificaciones 4–5★')
+                            : idx === 0
                             ? (lang === 'en' ? '🥇 1st Place (Gold)' : '🥇 1er Puesto (Oro)')
                             : idx === 1
                             ? (lang === 'en' ? '🥈 2nd Place (Silver)' : '🥈 2do Puesto (Plata)')
                             : (lang === 'en' ? '🥉 3rd Place (Bronze)' : '🥉 3er Puesto (Bronce)');
-                          const isGold = idx === 0;
-                          const isSilver = idx === 1;
+                          const isGold = staff.eligibleForMedal && idx === 0;
+                          const isSilver = staff.eligibleForMedal && idx === 1;
 
                           return (
                             <div
                               key={staff.id}
                               className={`p-4 rounded-2xl border relative overflow-hidden flex flex-col justify-between space-y-2.5 transition-all hover:scale-[1.02] ${
-                                isGold
+                                hasAlert
+                                  ? wallboardTheme === 'light'
+                                    ? 'bg-gradient-to-br from-rose-50 to-amber-50 border-rose-300 shadow-md'
+                                    : 'bg-gradient-to-br from-[#1B0D14] to-slate-900 border-rose-500/40 shadow-md'
+                                  : noDataYet || !staff.eligibleForMedal
+                                  ? wallboardTheme === 'light'
+                                    ? 'bg-slate-50 border-slate-200 shadow-sm'
+                                    : 'bg-[#0B101E] border-slate-800 shadow-sm'
+                                  : isGold
                                   ? wallboardTheme === 'light'
                                     ? 'bg-gradient-to-br from-amber-100/95 via-amber-50 to-yellow-100/80 border-amber-300 ring-2 ring-amber-400/50 shadow-lg'
                                     : 'bg-gradient-to-br from-[#1A1408] via-[#241A0B] to-amber-950/40 border-amber-500/60 ring-2 ring-amber-400/40 shadow-xl'
@@ -28855,7 +28880,11 @@ export default function PortalPage() {
                             >
                               <div className="flex items-center justify-between">
                                 <span className={`text-[11px] font-black px-2.5 py-1 rounded-xl border flex items-center gap-1.5 ${
-                                  isGold
+                                  hasAlert
+                                    ? 'bg-rose-500/20 text-rose-400 border-rose-500/40'
+                                    : !staff.eligibleForMedal
+                                    ? 'bg-slate-800 text-slate-300 border-slate-700'
+                                    : isGold
                                     ? 'bg-amber-500 text-slate-950 border-amber-400 shadow-sm'
                                     : isSilver
                                     ? 'bg-slate-300 dark:bg-slate-700 text-slate-900 dark:text-white border-slate-400'
@@ -28863,7 +28892,7 @@ export default function PortalPage() {
                                 }`}>
                                   {medal}
                                 </span>
-                                <span className="text-xs font-mono font-black text-amber-500">
+                                <span className={`text-xs font-mono font-black ${hasAlert ? 'text-rose-400' : 'text-amber-500'}`}>
                                   ★ {staff.rating}
                                 </span>
                               </div>
@@ -28885,8 +28914,18 @@ export default function PortalPage() {
                                 <span className="font-bold text-amber-500">
                                   {staff.fiveStarsCount} {staff.fiveStarsCount === 1 ? (lang === 'en' ? '5★ rating' : 'calificación 5★') : (lang === 'en' ? '5★ ratings' : 'calificaciones 5★')}
                                 </span>
-                                <span className="font-bold text-emerald-500">
-                                  {staff.satisfactionRate}% {staff.complaintsCount === 0 ? (lang === 'en' ? '0 complaints' : '0 quejas') : (lang === 'en' ? `${staff.complaintsCount} incident` : `${staff.complaintsCount} quejas`)}
+                                <span className={`font-bold ${
+                                  staff.totalInteractions === 0
+                                    ? 'text-slate-400'
+                                    : staff.satisfactionRate >= 80
+                                    ? 'text-emerald-500'
+                                    : staff.satisfactionRate >= 50
+                                    ? 'text-amber-400'
+                                    : 'text-rose-400'
+                                }`}>
+                                  {staff.totalInteractions === 0
+                                    ? (lang === 'en' ? 'No ratings yet' : 'Sin registros')
+                                    : `${staff.satisfactionRate}% • ${staff.complaintsCount === 0 ? (lang === 'en' ? '0 complaints' : '0 quejas') : (lang === 'en' ? `${staff.complaintsCount} complaint(s)` : `${staff.complaintsCount} ${staff.complaintsCount === 1 ? 'queja' : 'quejas'}`)}`}
                                 </span>
                               </div>
                             </div>
