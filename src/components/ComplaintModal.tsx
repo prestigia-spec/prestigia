@@ -19,6 +19,7 @@ import {
   validatePhoneNumber,
   CountryDialInfo,
 } from '@/lib/countries';
+import { CountryDialSelect } from '@/components/CountryFlag';
 
 interface ComplaintModalProps {
   isOpen: boolean;
@@ -329,23 +330,17 @@ export function ComplaintModal({
                   </span>
                 </div>
                 <div className="flex items-center gap-2 w-full">
-                  <select
-                    value={selectedCountry.code}
-                    onChange={(e) => {
-                      const found = COUNTRIES.find((c) => c.code === e.target.value) || DEFAULT_COUNTRY;
+                  <CountryDialSelect
+                    countries={COUNTRIES}
+                    value={selectedCountry}
+                    isEn={isEn}
+                    buttonClassName="h-[42px] px-2.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-prestigia-primary text-white text-xs font-bold focus:outline-none"
+                    onChange={(found) => {
                       setSelectedCountry(found);
                       setPhoneWarning('');
                       setCustomerPhone('');
                     }}
-                    aria-label={isEn ? "Select country code" : "Seleccionar código de país"}
-                    className="h-[42px] w-[115px] sm:w-[130px] px-2 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-bold focus:outline-none focus:border-prestigia-primary cursor-pointer shrink-0 truncate"
-                  >
-                    {COUNTRIES.map((c) => (
-                      <option key={c.code} value={c.code} className="bg-slate-900 text-white">
-                        {c.flag} {c.dialCode} ({isEn ? c.nameEn : c.name})
-                      </option>
-                    ))}
-                  </select>
+                  />
                   <input
                     type="tel"
                     required

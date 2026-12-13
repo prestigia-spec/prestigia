@@ -33,6 +33,7 @@ import {
   validatePhoneNumber,
   CountryDialInfo,
 } from '@/lib/countries';
+import { CountryDialSelect } from '@/components/CountryFlag';
 
 interface PublicBranchInfo {
   businessId: string;
@@ -844,23 +845,17 @@ export default function RatingCapturePage() {
                         required
                       />
                       <div className="flex items-center gap-2 w-full">
-                        <select
-                          value={campaignCountry.code}
-                          onChange={(e) => {
-                            const found = COUNTRIES.find((c) => c.code === e.target.value) || DEFAULT_COUNTRY;
+                        <CountryDialSelect
+                          countries={COUNTRIES}
+                          value={campaignCountry}
+                          isEn={isEn}
+                          buttonClassName="h-[40px] px-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 text-white text-xs font-bold focus:outline-none"
+                          onChange={(found) => {
                             setCampaignCountry(found);
                             setCampaignPhoneError('');
                             setCampaignParticipantPhone('');
                           }}
-                          aria-label={isEn ? "Select country code" : "Seleccionar código de país"}
-                          className="h-[40px] w-[115px] sm:w-[130px] px-2 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs font-bold focus:outline-none focus:border-amber-400 cursor-pointer shrink-0 truncate"
-                        >
-                          {COUNTRIES.map((c) => (
-                            <option key={c.code} value={c.code} className="bg-slate-900 text-white">
-                              {c.flag} {c.dialCode} ({isEn ? c.nameEn : c.name})
-                            </option>
-                          ))}
-                        </select>
+                        />
                         <input
                           type="tel"
                           maxLength={campaignCountry.maxDigits}
