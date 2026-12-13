@@ -125,6 +125,17 @@ export function ComplaintModal({
 
     try {
       setIsSubmitting(true);
+      let deviceId = '';
+      if (typeof window !== 'undefined') {
+        try {
+          deviceId = localStorage.getItem('prestigia_device_id') || '';
+          if (!deviceId) {
+            deviceId = `dev-${Math.random().toString(36).slice(2, 10)}-${Date.now().toString(36)}`;
+            localStorage.setItem('prestigia_device_id', deviceId);
+          }
+        } catch {}
+      }
+
       const res = await fetch('/api/feedbacks', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -136,6 +147,7 @@ export function ComplaintModal({
           complaintReason: complaintReason.trim(),
           attendedBy: plan !== 'basic' && attendedBy.trim() ? attendedBy.trim() : undefined,
           clubConsent,
+          deviceId,
         }),
       });
 
@@ -144,7 +156,6 @@ export function ComplaintModal({
         throw new Error(data.error || (isEn ? 'Error submitting report' : 'Error al enviar el reporte'));
       }
 
-      setIsSuccess(true);
       if (onSubmitted) {
         onSubmitted({
           customerName: customerName.trim(),
@@ -152,6 +163,7 @@ export function ComplaintModal({
           country: selectedCountry,
         });
       }
+      onClose();
     } catch (err: any) {
       console.error(err);
       setErrorMessage(err.message || (isEn ? 'An error occurred while sending your report.' : 'Ocurrió un error al enviar tu reporte.'));

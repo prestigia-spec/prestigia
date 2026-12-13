@@ -36,22 +36,9 @@ export async function POST(request: Request) {
   try {
     const clientIp = getClientIp(request);
     const body = await request.json();
-    const { businessId, rating, customerName, customerPhone, complaintReason, attendedBy, clubConsent, status } = body;
+    const { businessId, rating, customerName, customerPhone, complaintReason, attendedBy, clubConsent, deviceId } = body;
 
     const isDemo = businessId === 'demo' || businessId === 'demo-main' || businessId === 'live';
-
-    // 1. Blindaje: Bloqueo de 24 horas por IP solo para quejas negativas (1 a 3 estrellas, excepto en modo demo)
-    if (!isDemo && Number(rating) <= 3) {
-      const rateCheck = checkIpRateLimit(clientIp, 'feedback');
-      if (!rateCheck.allowed) {
-        return NextResponse.json(
-          {
-            error: `Ya registraste una opinión el día de hoy desde este dispositivo. Por seguridad, solo se permite un reporte cada 24 horas (faltan aprox. ${rateCheck.remainingHours}h).`,
-          },
-          { status: 429 }
-        );
-      }
-    }
 
     if (!businessId || !rating || !customerName || !customerPhone || !complaintReason) {
       return NextResponse.json(
@@ -60,7 +47,7 @@ export async function POST(request: Request) {
       );
     }
 
-    // 2. Sanitización estricta anti-inyección XSS y normalización telefónica internacional (E.164)
+    // 1. Sanitización estricta anti-inyección XSS y normalización telefónica internacional (E.164)
     const cleanCustomerName = sanitizeInput(customerName);
     const cleanComplaintReason = sanitizeInput(complaintReason);
     let rawDigits = customerPhone.replace(/[^0-9]/g, '');
@@ -69,6 +56,36 @@ export async function POST(request: Request) {
     }
     const cleanCustomerPhone = rawDigits.length >= 7 ? `+${rawDigits.slice(0, 15)}` : customerPhone.trim();
     const cleanAttendedBy = attendedBy ? sanitizeInput(attendedBy) : undefined;
+
+    // 2. Blindaje anti-spam inteligente (24h por Teléfono y por ID de Dispositivo, sin bloquear WiFi compartido)
+    const cookieHeader = request.headers.get('cookie') || '';
+    const cookieDeviceMatch = cookieHeader.match(/prestigia_device_id=([^;]+)/);
+    const cleanDeviceId = sanitizeInput(String(deviceId || cookieDeviceMatch?.[1] || '')).trim();
+    const phoneKey = `${cleanCustomerPhone}::${businessId}`;
+    const deviceKey = cleanDeviceId ? `${cleanDeviceId}::${businessId}` : '';
+
+    if (!isDemo && Number(rating) <= 3) {
+      const phoneRate = checkIpRateLimit(phoneKey, 'feedback');
+      if (!phoneRate.allowed) {
+        return NextResponse.json(
+          {
+            error: `Ya registraste una opinión con este número el día de hoy. Por seguridad, solo se permite un reporte cada 24 horas (faltan aprox. ${phoneRate.remainingHours}h).`,
+          },
+          { status: 429 }
+        );
+      }
+      if (deviceKey) {
+        const deviceRate = checkIpRateLimit(deviceKey, 'feedback');
+        if (!deviceRate.allowed) {
+          return NextResponse.json(
+            {
+              error: `Ya registraste una opinión el día de hoy desde este dispositivo. Por seguridad, solo se permite un reporte cada 24 horas (faltan aprox. ${deviceRate.remainingHours}h).`,
+            },
+            { status: 429 }
+          );
+        }
+      }
+    }
 
     const resolved = await getBranchOrBusiness(businessId);
     if (!resolved) {
@@ -124,9 +141,12 @@ export async function POST(request: Request) {
       locality: feedbackLocality,
     });
 
-    // Registrar acción de IP exitosa para activar el bloqueo de 24 horas solo si fue queja
-    if (Number(rating) <= 3) {
-      recordIpAction(clientIp, 'feedback');
+    // Registrar bloqueo de 24 horas por teléfono y por ID de dispositivo (sin bloquear el WiFi compartido)
+    if (!isDemo && Number(rating) <= 3) {
+      recordIpAction(phoneKey, 'feedback');
+      if (deviceKey) {
+        recordIpAction(deviceKey, 'feedback');
+      }
     }
 
     // Auto-register in campaign only if active AND customer provided a real phone + consent
@@ -153,7 +173,16 @@ export async function POST(request: Request) {
       }
     }
 
-    return NextResponse.json({ success: true, feedback }, { status: 201 });
+    const res = NextResponse.json({ success: true, feedback }, { status: 201 });
+    if (cleanDeviceId) {
+      res.cookies.set('prestigia_device_id', cleanDeviceId, {
+        maxAge: 60 * 60 * 24,
+        httpOnly: true,
+        sameSite: 'lax',
+        path: '/',
+      });
+    }
+    return res;
   } catch (error) {
     console.error('Error creating feedback:', error);
     return NextResponse.json(
