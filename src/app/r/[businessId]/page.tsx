@@ -14,6 +14,7 @@ import {
   Facebook,
   Globe,
   Instagram,
+  Lock,
   MapPin,
   MessageCircle,
   ShieldCheck,
@@ -826,41 +827,68 @@ export default function RatingCapturePage() {
                   </div>
                 ) : (
                   <form onSubmit={handleRegisterCampaign} className="space-y-2.5">
-                    <div className="space-y-2">
-                      <input
-                        type="text"
-                        value={campaignParticipantName}
-                        onChange={handleCampaignNameChange}
-                        placeholder={isEn ? "Your Full Name" : "Tu Nombre Completo"}
-                        className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
-                        required
-                      />
-                      <div className="flex items-center gap-2 w-full">
-                        <CountryDialSelect
-                          countries={COUNTRIES}
-                          value={campaignCountry}
-                          isEn={isEn}
-                          buttonClassName="h-[40px] px-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 text-white text-xs font-bold focus:outline-none"
-                          onChange={(found) => {
-                            setCampaignCountry(found);
-                            setCampaignPhoneError('');
-                            setCampaignParticipantPhone('');
-                          }}
-                        />
+                    {hasSubmittedComplaint && campaignParticipantName && campaignParticipantPhone ? (
+                      <div className="p-3.5 rounded-xl bg-slate-950/90 border border-emerald-500/35 space-y-2 text-left">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
+                            <Lock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                            <span>
+                              {isEn
+                                ? 'Verified details (locked from your report)'
+                                : 'Datos verificados y bloqueados (no editables)'}
+                            </span>
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 gap-1.5 pt-1 border-t border-slate-800/80 text-xs">
+                          <div className="flex items-center justify-between">
+                            <span className="text-slate-400">{isEn ? 'Name:' : 'Nombre:'}</span>
+                            <span className="font-bold text-white">{campaignParticipantName}</span>
+                          </div>
+                          <div className="flex items-center justify-between">
+                            <span className="text-slate-400">WhatsApp:</span>
+                            <span className="font-mono font-bold text-emerald-300">
+                              {campaignCountry.dialCode} {campaignParticipantPhone}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="space-y-2">
                         <input
-                          type="tel"
-                          maxLength={campaignCountry.maxDigits}
-                          inputMode="numeric"
-                          value={campaignParticipantPhone}
-                          onChange={handleCampaignPhoneChange}
-                          placeholder={isEn ? `E.g., ${campaignCountry.example}` : `Ej: ${campaignCountry.example}`}
-                          className={`flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-slate-950 border text-white text-xs focus:outline-none transition ${
-                            campaignPhoneError ? 'border-red-500/80 focus:border-red-400' : 'border-slate-700 focus:border-amber-400'
-                          }`}
+                          type="text"
+                          value={campaignParticipantName}
+                          onChange={handleCampaignNameChange}
+                          placeholder={isEn ? "Your Full Name" : "Tu Nombre Completo"}
+                          className="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white text-xs focus:outline-none focus:border-amber-400"
                           required
                         />
+                        <div className="flex items-center gap-2 w-full">
+                          <CountryDialSelect
+                            countries={COUNTRIES}
+                            value={campaignCountry}
+                            isEn={isEn}
+                            buttonClassName="h-[40px] px-2.5 rounded-xl bg-slate-950 border border-slate-700 hover:border-amber-400 text-white text-xs font-bold focus:outline-none"
+                            onChange={(found) => {
+                              setCampaignCountry(found);
+                              setCampaignPhoneError('');
+                              setCampaignParticipantPhone('');
+                            }}
+                          />
+                          <input
+                            type="tel"
+                            maxLength={campaignCountry.maxDigits}
+                            inputMode="numeric"
+                            value={campaignParticipantPhone}
+                            onChange={handleCampaignPhoneChange}
+                            placeholder={isEn ? `E.g., ${campaignCountry.example}` : `Ej: ${campaignCountry.example}`}
+                            className={`flex-1 min-w-0 px-3 py-2.5 rounded-xl bg-slate-950 border text-white text-xs focus:outline-none transition ${
+                              campaignPhoneError ? 'border-red-500/80 focus:border-red-400' : 'border-slate-700 focus:border-amber-400'
+                            }`}
+                            required
+                          />
+                        </div>
                       </div>
-                    </div>
+                    )}
 
                     {campaignPhoneError && (
                       <div className="p-2 rounded-lg bg-red-950/50 border border-red-500/30 text-red-300 text-[11px] flex items-center gap-1.5">
@@ -869,13 +897,6 @@ export default function RatingCapturePage() {
                       </div>
                     )}
 
-                    {hasSubmittedComplaint && campaignParticipantName && (
-                      <div className="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
-                        {isEn
-                          ? '✓ Details pre-filled from your feedback. Just tap below to confirm!'
-                          : '✓ Datos prellenados automáticamente. Solo toca confirmar abajo.'}
-                      </div>
-                    )}
                     <button
                       type="submit"
                       disabled={registeringCampaign}
@@ -885,6 +906,10 @@ export default function RatingCapturePage() {
                       <span>
                         {registeringCampaign
                           ? (isEn ? 'Registering...' : 'Registrando...')
+                          : hasSubmittedComplaint && campaignParticipantName && campaignParticipantPhone
+                          ? (business.campaign?.active
+                              ? (isEn ? 'Confirm My Giveaway Entry! 🎟️' : '¡Confirmar mi participación en el Sorteo! 🎟️')
+                              : (isEn ? 'Confirm VIP Club Entry! 🎁' : '¡Confirmar mi ingreso al Club VIP! 🎁'))
                           : business.campaign?.active
                           ? (isEn ? 'Enter the Official Giveaway! 🎟️' : '¡Anotarme en el Sorteo Oficial! 🎟️')
                           : (isEn ? 'Join VIP Club & Promotions! 🎁' : '¡Unirme al Club VIP y Promociones! 🎁')}
