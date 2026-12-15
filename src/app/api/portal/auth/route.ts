@@ -44,11 +44,16 @@ export async function POST(request: Request) {
     const businesses = await getAllBusinesses();
 
     // 2. Check if identifier belongs to a BRAND OWNER (e.g. 'clinica-san-rafael' or 'admin')
-    const ownerBusiness = businesses.find(
+    const exactOwnerBusiness = businesses.find(
       (b) => b.id.toLowerCase() === cleanId ||
-             b.id.replace(/-/g, '').toLowerCase() === cleanId.replace(/-/g, '') ||
-             (cleanId === 'admin' || cleanId === 'demo')
+             b.id.replace(/-/g, '').toLowerCase() === cleanId.replace(/-/g, '')
     );
+    const ownerBusiness =
+      exactOwnerBusiness ||
+      ((cleanId === 'admin' || cleanId === 'demo')
+        ? businesses.find((b) => b.id === 'restaurante-el-sabor-demo' || b.id === 'demo' || b.id === 'admin') ||
+          businesses[0]
+        : undefined);
 
     if (ownerBusiness) {
       const validOwnerPass = ownerBusiness.password || 'admin';
