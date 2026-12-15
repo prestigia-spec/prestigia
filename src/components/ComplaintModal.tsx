@@ -25,7 +25,7 @@ import { translateContainmentMessage, translateStaffRole } from '@/lib/i18n-qr';
 interface ComplaintModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onSubmitted?: (info?: { customerName: string; customerPhone: string; country: CountryDialInfo }) => void;
+  onSubmitted?: (info?: { customerName: string; customerPhone: string; country: CountryDialInfo; clubConsent?: boolean }) => void;
   businessId: string;
   businessName: string;
   rating: number;
@@ -163,6 +163,7 @@ export function ComplaintModal({
           customerName: customerName.trim(),
           customerPhone: customerPhone.trim(),
           country: selectedCountry,
+          clubConsent,
         });
       }
       onClose();
