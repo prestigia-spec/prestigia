@@ -20,7 +20,7 @@ import {
   CountryDialInfo,
 } from '@/lib/countries';
 import { CountryDialSelect } from '@/components/CountryFlag';
-import { translateStaffRole } from '@/lib/i18n-qr';
+import { translateContainmentMessage, translateStaffRole } from '@/lib/i18n-qr';
 
 interface ComplaintModalProps {
   isOpen: boolean;
@@ -275,7 +275,7 @@ export function ComplaintModal({
             {containmentEnabled !== false && containmentMessage ? (
               <div className="mb-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/25 space-y-1.5">
                 <p className="text-xs text-amber-200/90 leading-relaxed font-medium italic">
-                  "{containmentMessage}"
+                  "{translateContainmentMessage(containmentMessage, businessName, isEn)}"
                 </p>
                 <div className="flex items-center justify-between gap-2 pt-1 border-t border-amber-500/20 text-[10px]">
                   <span className="text-amber-400 font-bold flex items-center gap-1">

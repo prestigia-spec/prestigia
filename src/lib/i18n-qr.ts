@@ -179,3 +179,29 @@ export function translateBranchName(branchName: string | undefined, isEn: boolea
   }
   return trimmed;
 }
+
+export function translateContainmentMessage(
+  message: string | undefined,
+  businessName: string,
+  isEn: boolean
+): string {
+  if (!message) return '';
+  if (!isEn) return message;
+
+  const lower = message.toLowerCase();
+  if (
+    lower.includes('lamentamos mucho que tu experiencia') ||
+    lower.includes('equipo de gerencia ya recibió tu reporte')
+  ) {
+    const minutesMatch = message.match(/(\d+)\s*minutos?/i);
+    const timePhrase = minutesMatch ? `within ${minutesMatch[1]} minutes` : 'shortly';
+    return `We sincerely apologize that your experience at ${businessName} was not perfect. Our management team has already received your report and will contact you ${timePhrase} to make things right.`;
+  }
+
+  return message
+    .replace(/lamentamos mucho que tu experiencia en/gi, 'We sincerely apologize that your experience at')
+    .replace(/no haya sido perfecta\.?/gi, 'was not perfect.')
+    .replace(/nuestro equipo de gerencia ya recibi[oó] tu reporte/gi, 'Our management team has already received your report')
+    .replace(/y te contactar[aá] en menos de (\d+) minutos para compensarte\.?/gi, 'and will contact you within $1 minutes to make things right.')
+    .replace(/para compensarte\.?/gi, 'to make things right.');
+}
