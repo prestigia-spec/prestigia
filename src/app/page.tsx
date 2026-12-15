@@ -43,6 +43,7 @@ import {
   HelpCircle,
   Activity,
   Layers,
+  Play,
   Search,
   Gift,
   FileSpreadsheet,
@@ -870,17 +871,26 @@ export default function HomePage() {
               </div>
             </Link>
 
-            {/* Navigation Links in Exact Sequential Order of the Landing Page */}
-            <nav className="hidden xl:flex items-center gap-3.5 2xl:gap-6 text-[11px] 2xl:text-xs font-semibold text-slate-300">
-              <a href="#simulador" className="hover:text-amber-400 transition whitespace-nowrap">{t.nav.simulator}</a>
-              <a href="#como-funciona" className="hover:text-amber-400 transition whitespace-nowrap">{t.nav.howItWorks}</a>
-              <a href="#auditor-preview" className="hover:text-cyan-300 transition whitespace-nowrap text-cyan-400 flex items-center gap-1 font-bold">
-                <Search className="w-3 h-3 text-cyan-400" />
-                <span>{t.nav.auditor}</span>
+            {/* Navigation Links in Clean Sales-Focused Order */}
+            <nav className="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-[11px] 2xl:text-xs font-semibold text-slate-300">
+              <a href="#video-demo" className="hover:text-amber-300 transition whitespace-nowrap text-amber-400 flex items-center gap-1 font-bold">
+                <Play className="w-3 h-3 fill-amber-400 text-amber-400" />
+                <span>{isEn ? 'Video Demo' : 'Video Demo'}</span>
               </a>
+              <Link
+                href="/r/demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackAction('click_navbar_live_qr_demo')}
+                className="hover:text-emerald-300 transition whitespace-nowrap text-emerald-400 flex items-center gap-1 font-bold"
+              >
+                <QrCode className="w-3 h-3 text-emerald-400" />
+                <span>{isEn ? 'Live QR Demo' : 'Demo QR en Vivo'}</span>
+              </Link>
+              <a href="#como-funciona" className="hover:text-amber-400 transition whitespace-nowrap">{t.nav.howItWorks}</a>
               <a href="#calculadora-roi" className="hover:text-amber-400 transition whitespace-nowrap">{t.nav.roiCalc}</a>
               <a href="#tour-sistema" className="hover:text-amber-400 transition whitespace-nowrap">{t.nav.systemTour}</a>
-              <a href="#planes" className="hover:text-amber-400 transition whitespace-nowrap">{t.nav.plans}</a>
+              <a href="#planes" className="hover:text-amber-400 transition whitespace-nowrap font-bold text-white">{t.nav.plans}</a>
               <Link
                 href="/dossier"
                 target="_blank"
@@ -1276,6 +1286,70 @@ export default function HomePage() {
           </a>
         </div>
       </aside>
+
+      {/* ============================================================== */}
+      {/* 4B. VIDEO DEMO PRINCIPAL + DEMO INTERACTIVA EN VIVO (/r/demo) */}
+      {/* ============================================================== */}
+      <section id="video-demo" className="scroll-mt-32 py-14 px-6 sm:px-12 lg:px-20 max-w-[1400px] mx-auto">
+        <div className="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#0B1120] to-[#060912] border-2 border-amber-500/40 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Video Slot 16:9 */}
+          <div className="lg:col-span-7">
+            <div className="aspect-video w-full rounded-2xl bg-[#050811] border-2 border-dashed border-amber-500/50 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden group">
+              <div className="w-16 h-16 rounded-full bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-amber-400 mb-3 shadow-lg shadow-amber-500/20">
+                <Play className="w-7 h-7 fill-amber-400 ml-0.5" />
+              </div>
+              <span className="text-[11px] font-black uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30 mb-2">
+                {isEn ? 'MAIN DEMO VIDEO SLOT (60–75 SEC)' : 'ESPACIO PARA VIDEO DEMO PRINCIPAL (60–75 SEG)'}
+              </span>
+              <p className="text-sm sm:text-base font-extrabold text-white max-w-md">
+                {isEn
+                  ? 'Full Cycle: Smart QR Scan → 1–3★ Private Shield → 4–5★ Google + Socials → VIP WhatsApp'
+                  : 'Ciclo Completo: Escaneo QR → Queja 1–3★ Privada → 4–5★ Google + Redes → Sorteo y WhatsApp'}
+              </p>
+              <p className="text-[11px] text-slate-400 mt-1.5 max-w-md">
+                {isEn
+                  ? 'Screen recording showing the customer phone and the owner dashboard working together in real time.'
+                  : 'Captura de pantalla en video mostrando el celular del cliente y el panel del dueño operando en vivo.'}
+              </p>
+            </div>
+          </div>
+
+          {/* Explanation + Live /r/demo CTA */}
+          <div className="lg:col-span-5 space-y-4 text-left">
+            <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/30 inline-block">
+              {isEn ? '▶ SEE PRESTIGIA IN ACTION' : '▶ MIRA PRESTIGIA EN ACCIÓN'}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">
+              {isEn
+                ? 'Understand the Entire System in 1 Minute (or Test It Live)'
+                : 'Entiende Todo el Sistema en 1 Minuto (o Pruébalo en Vivo)'}
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              {isEn
+                ? 'Watch how Prestigia stops 1–3★ complaints before they hurt Google Maps, promotes your socials to happy 4–5★ guests, and makes customers start the WhatsApp chat with you (zero spam bans).'
+                : 'Mira cómo Prestigia frena quejas de 1 a 3★ antes de que salgan a Google, muestra tus redes solo a clientes felices 4–5★ y logra que el cliente inicie el chat de WhatsApp contigo (cero bloqueos).'}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 pt-1">
+              <Link
+                href="/r/demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackAction('click_video_section_qr_demo')}
+                className="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs text-center transition shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2"
+              >
+                <QrCode className="w-4 h-4" />
+                <span>{isEn ? 'Test Live QR Demo (/r/demo) ↗' : 'Probar Demo QR en Vivo (/r/demo) ↗'}</span>
+              </Link>
+              <a
+                href="#planes"
+                className="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs text-center border border-slate-700 transition"
+              >
+                {isEn ? 'See Founders Plans ↓' : 'Ver Planes Fundadores ↓'}
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* ============================================================== */}
       {/* 5. CÓMO FUNCIONA EL EMBUDO BIFURCADO DE DOS VÍAS */}
@@ -2152,6 +2226,26 @@ export default function HomePage() {
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 {mod.desc}
               </p>
+
+              {/* Module Short Screen-Capture Video Slot (10-15s per tab) */}
+              <div className="aspect-video w-full rounded-2xl bg-[#050811] border-2 border-dashed border-indigo-500/40 flex flex-col items-center justify-center p-5 text-center">
+                <div className="w-12 h-12 rounded-full bg-indigo-500/20 border border-indigo-400/60 flex items-center justify-center text-indigo-300 mb-2">
+                  <Play className="w-5 h-5 fill-indigo-300 ml-0.5" />
+                </div>
+                <span className="text-[10px] font-black uppercase tracking-widest text-indigo-300 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/30 mb-1.5">
+                  {isEn
+                    ? `SHORT CLIP SLOT (10–15s) • TAB #${mod.id}`
+                    : `ESPACIO PARA VIDEO CORTO (10–15s) • PESTAÑA #${mod.id}`}
+                </span>
+                <p className="text-xs sm:text-sm font-bold text-white">
+                  {mod.shortName}
+                </p>
+                <p className="text-[11px] text-slate-400 mt-0.5 max-w-md">
+                  {isEn
+                    ? `Short screen recording demonstrating "${mod.title}" inside the Client Portal.`
+                    : `Captura en video corta mostrando "${mod.title}" funcionando en el Portal.`}
+                </p>
+              </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-2xl bg-[#090D17] border border-slate-800 text-xs space-y-1.5">
