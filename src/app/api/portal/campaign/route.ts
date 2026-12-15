@@ -8,7 +8,7 @@ import {
   clearCampaignParticipants,
   getBusinessById,
 } from '@/lib/db';
-import { getClientIp, checkIpRateLimit, recordIpAction, sanitizeInput } from '@/lib/security';
+import { sanitizeInput } from '@/lib/security';
 
 export const dynamic = 'force-dynamic';
 
@@ -78,23 +78,9 @@ export async function PUT(request: Request) {
         return NextResponse.json({ error: 'Datos de participante incompletos' }, { status: 400 });
       }
 
-      const clientIp = getClientIp(request);
       const isDemo = participant.businessId === 'demo' || participant.businessId === 'demo-main' || participant.businessId === 'live';
 
-      // 1. Blindaje: Bloqueo de 24 horas por IP para evitar inscripciones masivas (excepto en modo demo)
-      if (!isDemo) {
-        const rateCheck = checkIpRateLimit(clientIp, 'campaign');
-        if (!rateCheck.allowed) {
-          return NextResponse.json(
-            {
-              error: `Ya se registró una participación en el sorteo el día de hoy desde este dispositivo. Por transparencia, solo se permite una participación cada 24 horas.`,
-            },
-            { status: 429 }
-          );
-        }
-      }
-
-      // 2. Sanitización y normalización internacional E.164
+      // 1. Sanitización y normalización internacional E.164
       let rawDigits = participant.customerPhone.replace(/[^0-9]/g, '');
       if (rawDigits.length === 10 && rawDigits.startsWith('3')) {
         rawDigits = `57${rawDigits}`;
@@ -153,9 +139,6 @@ export async function PUT(request: Request) {
         customerPhone: cleanPhone,
         attendedBy: cleanAttendedBy,
       });
-
-      // Registrar IP para bloqueo de 24h
-      recordIpAction(clientIp, 'campaign');
 
       return NextResponse.json({ success: true, participant: saved });
     }

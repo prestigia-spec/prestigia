@@ -446,6 +446,14 @@ export default function RatingCapturePage() {
         }
 
         setTimeout(() => setShowConfetti(false), 5000);
+      } else {
+        const errData = await res.json().catch(() => ({}));
+        setCampaignPhoneError(
+          errData?.error ||
+            (isEn
+              ? 'Could not register your entry. Please verify your details and try again.'
+              : 'No se pudo registrar tu participación. Verifica tus datos e intenta de nuevo.')
+        );
       }
     } catch (err) {
       console.error('Error registering in campaign:', err);
