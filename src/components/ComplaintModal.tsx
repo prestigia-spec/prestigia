@@ -20,6 +20,7 @@ import {
   CountryDialInfo,
 } from '@/lib/countries';
 import { CountryDialSelect } from '@/components/CountryFlag';
+import { translateStaffRole } from '@/lib/i18n-qr';
 
 interface ComplaintModalProps {
   isOpen: boolean;
@@ -398,7 +399,9 @@ export function ComplaintModal({
                           <option value="">{isEn ? 'Select staff member or associate...' : 'Seleccionar persona o colaborador...'}</option>
                           {staffMembers.map((member: any) => {
                             const mName = typeof member === 'object' && member !== null ? member.name : String(member);
-                            const mRole = typeof member === 'object' && member !== null && member.role ? ` (${member.role})` : '';
+                            const rawRole = typeof member === 'object' && member !== null && member.role ? member.role : '';
+                            const localizedRole = rawRole ? translateStaffRole(rawRole, isEn) : '';
+                            const mRole = localizedRole ? ` (${localizedRole})` : '';
                             return (
                               <option key={mName} value={mName}>
                                 {mName}{mRole}

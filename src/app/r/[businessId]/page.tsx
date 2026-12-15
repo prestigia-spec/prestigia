@@ -34,6 +34,12 @@ import {
   CountryDialInfo,
 } from '@/lib/countries';
 import { CountryDialSelect } from '@/components/CountryFlag';
+import {
+  translateBranchName,
+  translateCampaignReward,
+  translateCampaignTitle,
+  translateStaffRole,
+} from '@/lib/i18n-qr';
 
 interface PublicBranchInfo {
   businessId: string;
@@ -527,24 +533,9 @@ export default function RatingCapturePage() {
 
   const brandColor = business.branding?.primaryColor || '#6366F1';
 
-  const getLocalizedCampaignTitle = (title?: string) => {
-    if (!title) return isEn ? 'Monthly Satisfaction Campaign' : 'Campaña de Satisfacción del Mes';
-    if (!isEn) return title;
-    if (title.toLowerCase().includes('sorteo mensual vip')) {
-      return title.replace(/sorteo mensual vip:\s*/i, 'VIP Monthly Giveaway: ')
-                  .replace(/experiencia burger para 2/i, 'Burger Experience for 2');
-    }
-    return title;
-  };
+  const getLocalizedCampaignTitle = (title?: string) => translateCampaignTitle(title, isEn);
 
-  const getLocalizedCampaignReward = (reward?: string) => {
-    if (!reward) return '';
-    if (!isEn) return reward;
-    if (reward.toLowerCase().includes('cena gourmet')) {
-      return 'Gourmet Dinner for 2 (Signature Burgers + Cocktails + Dessert)';
-    }
-    return reward;
-  };
+  const getLocalizedCampaignReward = (reward?: string) => translateCampaignReward(reward, isEn);
 
   const getLocalizedDrawDate = (date?: string) => {
     if (!date) return '';
@@ -1105,11 +1096,7 @@ export default function RatingCapturePage() {
                   color: brandColor,
                 }}
               >
-                {isEn && business.branchName.toLowerCase() === 'sede principal'
-                  ? 'Main Location'
-                  : isEn && business.branchName.startsWith('Sede ')
-                  ? `${business.branchName.replace('Sede ', '')} Location`
-                  : business.branchName}
+                {translateBranchName(business.branchName, isEn)}
               </span>
             </div>
 
@@ -1184,7 +1171,9 @@ export default function RatingCapturePage() {
                     </option>
                     {business.staffMembers.map((staff, idx) => {
                       const staffName = typeof staff === 'object' && staff !== null ? staff.name : String(staff);
-                      const staffRole = typeof staff === 'object' && staff !== null && staff.role ? ` (${staff.role})` : '';
+                      const rawRole = typeof staff === 'object' && staff !== null && staff.role ? staff.role : '';
+                      const localizedRole = rawRole ? translateStaffRole(rawRole, isEn) : '';
+                      const staffRole = localizedRole ? ` (${localizedRole})` : '';
                       return (
                         <option key={idx} value={staffName} className="bg-slate-900 text-white py-2">
                           👤 {staffName}{staffRole}
