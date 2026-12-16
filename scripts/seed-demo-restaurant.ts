@@ -60,6 +60,7 @@ async function main() {
     supportTicketsQuota: 4,
     supportTicketsUsed: 0,
     branding: {
+      logoUrl: '/images/demo/restaurante-el-sabor-logo.jpg',
       primaryColor: '#F59E0B',
       accentColor: '#10B981',
     },
@@ -116,6 +117,7 @@ async function main() {
   console.log('🏪 Guardando negocio demo...');
   await saveBusiness(demoBusiness);
   await saveBusinessBranding(BUSINESS_ID, {
+    logoUrl: '/images/demo/restaurante-el-sabor-logo.jpg',
     primaryColor: '#F59E0B',
     accentColor: '#10B981',
   });
