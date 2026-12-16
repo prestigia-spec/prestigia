@@ -1294,23 +1294,21 @@ export default function HomePage() {
         <div className="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#0B1120] to-[#060912] border-2 border-amber-500/40 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Video Slot 16:9 */}
           <div className="lg:col-span-7">
-            <div className="aspect-video w-full rounded-2xl bg-[#050811] border-2 border-dashed border-amber-500/50 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden group">
-              <div className="w-16 h-16 rounded-full bg-amber-500/20 border-2 border-amber-400 flex items-center justify-center text-amber-400 mb-3 shadow-lg shadow-amber-500/20">
-                <Play className="w-7 h-7 fill-amber-400 ml-0.5" />
-              </div>
-              <span className="text-[11px] font-black uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30 mb-2">
-                {isEn ? 'MAIN DEMO VIDEO SLOT (60–75 SEC)' : 'ESPACIO PARA VIDEO DEMO PRINCIPAL (60–75 SEG)'}
-              </span>
-              <p className="text-sm sm:text-base font-extrabold text-white max-w-md">
-                {isEn
-                  ? 'Full Cycle: Smart QR Scan → 1–3★ Private Shield → 4–5★ Google + Socials → VIP WhatsApp'
-                  : 'Ciclo Completo: Escaneo QR → Queja 1–3★ Privada → 4–5★ Google + Redes → Sorteo y WhatsApp'}
-              </p>
-              <p className="text-[11px] text-slate-400 mt-1.5 max-w-md">
-                {isEn
-                  ? 'Screen recording showing the customer phone and the owner dashboard working together in real time.'
-                  : 'Captura de pantalla en video mostrando el celular del cliente y el panel del dueño operando en vivo.'}
-              </p>
+            <div className="aspect-video w-full rounded-2xl bg-[#050811] border border-amber-500/40 overflow-hidden shadow-2xl">
+              <video
+                src="/videos/prestigia-demo-principal.mp4"
+                poster="/videos/prestigia-demo-poster.png"
+                controls
+                playsInline
+                preload="metadata"
+                onPlay={() => trackAction('play_main_demo_video')}
+                aria-label={
+                  isEn
+                    ? 'Prestigia Main Demo Video: 1-3 Stars Private Shield and 4-5 Stars Google Growth'
+                    : 'Video Demo Principal de Prestigia: Protección 1-3 Estrellas y Crecimiento 4-5 Estrellas'
+                }
+                className="w-full h-full object-contain bg-[#050811]"
+              />
             </div>
           </div>
 
