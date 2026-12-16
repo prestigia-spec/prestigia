@@ -746,19 +746,21 @@ export default function RatingCapturePage() {
                   </span>
                 </div>
 
-                <p className="text-xs text-slate-300">
-                  {business.campaign?.active ? (
-                    isEn ? (
-                      <>Enter your WhatsApp to participate for <strong>{getLocalizedCampaignReward(business.campaign.reward)}</strong>!</>
+                {!campaignRegistered && (
+                  <p className="text-xs text-slate-300">
+                    {business.campaign?.active ? (
+                      isEn ? (
+                        <>Enter your WhatsApp to participate for <strong>{getLocalizedCampaignReward(business.campaign.reward)}</strong>!</>
+                      ) : (
+                        <>¡Anota tu WhatsApp para participar por <strong>{business.campaign.reward}</strong>!</>
+                      )
+                    ) : isEn ? (
+                      <>Leave your WhatsApp to receive <strong>exclusive promotions, VIP perks &amp; upcoming giveaways</strong>!</>
                     ) : (
-                      <>¡Anota tu WhatsApp para participar por <strong>{business.campaign.reward}</strong>!</>
-                    )
-                  ) : isEn ? (
-                    <>Leave your WhatsApp to receive <strong>exclusive promotions, VIP perks &amp; upcoming giveaways</strong>!</>
-                  ) : (
-                    <>¡Déjanos tu WhatsApp para recibir <strong>promociones exclusivas, descuentos y próximos sorteos</strong>!</>
-                  )}
-                </p>
+                      <>¡Déjanos tu WhatsApp para recibir <strong>promociones exclusivas, descuentos y próximos sorteos</strong>!</>
+                    )}
+                  </p>
+                )}
 
                 {campaignRegistered ? (
                   <div className="p-5 rounded-2xl bg-gradient-to-b from-emerald-950/90 via-[#071F18] to-slate-950 border border-emerald-500/40 text-center space-y-2.5 relative overflow-hidden shadow-2xl animate-in zoom-in-95 duration-300">
@@ -775,9 +777,9 @@ export default function RatingCapturePage() {
                       <p className="text-[11px] text-slate-300 mt-1 leading-relaxed max-w-xs mx-auto">
                         {business.campaign?.active ? (
                           isEn ? (
-                            <>Your number was securely registered. If you are the winner, we will contact you via WhatsApp on <strong className="text-emerald-300">{getLocalizedDrawDate(business.campaign.drawDate) || 'month end'}</strong>. Good luck! 🍀</>
+                            <>Your number was securely registered for <strong className="text-amber-300">{getLocalizedCampaignReward(business.campaign.reward)}</strong>. If you win, we will contact you via WhatsApp on <strong className="text-emerald-300">{getLocalizedDrawDate(business.campaign.drawDate) || 'month end'}</strong>. Good luck! 🍀</>
                           ) : (
-                            <>Tu número quedó registrado de forma segura. Si resultas ganador(a), te contactaremos por WhatsApp el <strong className="text-emerald-300">{business.campaign.drawDate || 'cierre de mes'}</strong>. ¡Mucha suerte! 🍀</>
+                            <>Tu número quedó registrado de forma segura por <strong className="text-amber-300">{business.campaign.reward}</strong>. Si resultas ganador(a), te contactaremos por WhatsApp el <strong className="text-emerald-300">{business.campaign.drawDate || 'cierre de mes'}</strong>. ¡Mucha suerte! 🍀</>
                           )
                         ) : isEn ? (
                           <>Your contact is safely registered. You will soon receive our exclusive promotions and upcoming giveaways! 🎁</>
@@ -786,6 +788,33 @@ export default function RatingCapturePage() {
                         )}
                       </p>
                     </div>
+
+                    {(campaignParticipantName || campaignParticipantPhone) && (
+                      <div className="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30 space-y-1.5 text-left">
+                        <div className="flex items-center gap-1.5 text-[10px] font-bold text-emerald-300">
+                          <Lock className="w-3 h-3 text-emerald-400 shrink-0" />
+                          <span>
+                            {isEn ? 'Registered details (locked)' : 'Datos registrados y bloqueados'}
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-1 gap-1 pt-1 border-t border-slate-800/80 text-xs">
+                          {campaignParticipantName && (
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-slate-400">{isEn ? 'Name:' : 'Nombre:'}</span>
+                              <span className="font-bold text-white truncate">{campaignParticipantName}</span>
+                            </div>
+                          )}
+                          {campaignParticipantPhone && (
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-slate-400">WhatsApp:</span>
+                              <span className="font-mono font-bold text-emerald-300">
+                                {campaignCountry.dialCode} {campaignParticipantPhone}
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                    )}
 
                     <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-bold">
                       <span>{business.campaign?.active ? (isEn ? '🎟️ Confirmed Digital Ticket' : '🎟️ Ticket Digital Confirmado') : (isEn ? '✨ VIP Membership Active' : '✨ Membresía VIP Activa')}</span>
