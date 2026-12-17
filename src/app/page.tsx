@@ -856,23 +856,23 @@ export default function HomePage() {
         </div>
 
         {/* 2. TOP NAVBAR — EXPANSIVE FULL-WIDTH LAYOUT */}
-        <header className="backdrop-blur-2xl bg-[#06080E]/95 border-b border-slate-800/80 px-4 sm:px-8 lg:px-12 py-2.5 sm:py-3 transition-all">
-          <div className="w-full max-w-[1700px] mx-auto flex items-center justify-between gap-4">
+        <header className="backdrop-blur-2xl bg-[#06080E]/95 border-b border-slate-800/80 px-4 sm:px-6 xl:px-8 py-2.5 sm:py-3 transition-all">
+          <div className="w-full max-w-[1700px] mx-auto flex items-center justify-between gap-2 xl:gap-3">
             {/* Brand Logo (Clean, sleek, non-wrapping) */}
-            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer shrink-0">
+            <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group cursor-pointer shrink-0">
               <PrestigiaIcon className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-md group-hover:scale-105 transition-transform duration-300 shrink-0" />
-              <div className="flex items-center gap-2">
-                <span className="text-lg sm:text-xl font-black tracking-widest text-white">
+              <div className="flex items-center gap-1.5">
+                <span className="text-base sm:text-lg xl:text-xl font-black tracking-widest text-white">
                   PRESTIGIA
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold tracking-wider uppercase hidden 2xl:inline-block">
+                <span className="px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[9px] font-bold tracking-wider uppercase hidden 2xl:inline-block">
                   5★ SUITE
                 </span>
               </div>
             </Link>
 
             {/* Navigation Links in Clean Sales-Focused Order */}
-            <nav className="hidden xl:flex items-center gap-3.5 2xl:gap-5 text-[11px] 2xl:text-xs font-semibold text-slate-300">
+            <nav className="hidden xl:flex items-center gap-2.5 2xl:gap-3.5 text-[11px] font-semibold text-slate-300 min-w-0">
               <a href="#video-demo" className="hover:text-amber-300 transition whitespace-nowrap text-amber-400 flex items-center gap-1 font-bold">
                 <Play className="w-3 h-3 fill-amber-400 text-amber-400" />
                 <span>{isEn ? 'Video Demo' : 'Video Demo'}</span>
@@ -903,13 +903,13 @@ export default function HomePage() {
             </nav>
 
             {/* Action CTAs */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <Link
                 href="/auditor"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackAction('click_auditor_from_navbar')}
-                className="px-3 sm:px-4 py-2 rounded-xl bg-cyan-950/70 hover:bg-cyan-900 text-cyan-300 font-bold text-xs border border-cyan-500/40 transition flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                className="px-2.5 xl:px-3.5 py-2 rounded-xl bg-cyan-950/70 hover:bg-cyan-900 text-cyan-300 font-bold text-[11px] xl:text-xs border border-cyan-500/40 transition flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <Search className="w-3.5 h-3.5 text-cyan-400" />
                 <span className="hidden sm:inline">{t.nav.auditBusiness}</span>
@@ -921,7 +921,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackAction('click_portal_from_navbar')}
-                className="px-3 sm:px-4 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-xs border border-slate-700/80 transition flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+                className="px-2.5 xl:px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-bold text-[11px] xl:text-xs border border-slate-700/80 transition flex items-center gap-1.5 shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <Lock className="w-3.5 h-3.5 text-indigo-400" />
                 <span className="hidden sm:inline">{t.nav.clientPortal}</span>
@@ -931,7 +931,7 @@ export default function HomePage() {
               <a
                 href="#agendar"
                 onClick={() => trackAction('click_agendar_navbar')}
-                className="px-3.5 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-xs transition shadow-lg shadow-amber-500/25 active:scale-95 cursor-pointer flex items-center gap-1.5 animate-shimmer whitespace-nowrap"
+                className="px-3 xl:px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-black text-[11px] xl:text-xs transition shadow-lg shadow-amber-500/25 active:scale-95 cursor-pointer flex items-center gap-1.5 animate-shimmer whitespace-nowrap"
               >
                 <Calendar className="w-3.5 h-3.5" />
                 <span>{t.nav.bookCall}</span>
@@ -2174,6 +2174,24 @@ export default function HomePage() {
           </p>
         </div>
 
+        {/* Portal General Overview Banner */}
+        <div className="max-w-5xl mx-auto mb-10 rounded-2xl bg-[#090D17] border border-indigo-500/30 overflow-hidden shadow-2xl">
+          <div className="px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between text-[11px] font-bold text-indigo-300 bg-[#0D1322]">
+            <span>
+              {isEn
+                ? 'B2B Portal Overview • Real-Time Command Center'
+                : 'Vista General del Portal B2B • Centro de Control en Tiempo Real'}
+            </span>
+            <span className="text-emerald-400">LIVE</span>
+          </div>
+          <img
+            src="/images/tour/00-portal-general.png"
+            alt={isEn ? 'Prestigia B2B Portal General Overview' : 'Vista General del Portal B2B Prestigia'}
+            loading="lazy"
+            className="w-full h-auto block bg-[#050811]"
+          />
+        </div>
+
         {/* 9-Tab Selector Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2 mb-8 max-w-5xl mx-auto">
           {portalModules.map((mod, idx) => {
@@ -2225,24 +2243,14 @@ export default function HomePage() {
                 {mod.desc}
               </p>
 
-              {/* Module Short Screen-Capture Video Slot (10-15s per tab) */}
-              <div className="aspect-video w-full rounded-2xl bg-[#050811] border-2 border-dashed border-indigo-500/40 flex flex-col items-center justify-center p-5 text-center">
-                <div className="w-12 h-12 rounded-full bg-indigo-500/20 border border-indigo-400/60 flex items-center justify-center text-indigo-300 mb-2">
-                  <Play className="w-5 h-5 fill-indigo-300 ml-0.5" />
-                </div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-indigo-300 bg-indigo-500/10 px-2.5 py-0.5 rounded-full border border-indigo-500/30 mb-1.5">
-                  {isEn
-                    ? `SHORT CLIP SLOT (10–15s) • TAB #${mod.id}`
-                    : `ESPACIO PARA VIDEO CORTO (10–15s) • PESTAÑA #${mod.id}`}
-                </span>
-                <p className="text-xs sm:text-sm font-bold text-white">
-                  {mod.shortName}
-                </p>
-                <p className="text-[11px] text-slate-400 mt-0.5 max-w-md">
-                  {isEn
-                    ? `Short screen recording demonstrating "${mod.title}" inside the Client Portal.`
-                    : `Captura en video corta mostrando "${mod.title}" funcionando en el Portal.`}
-                </p>
+              {/* Module Real Screenshot Showcase */}
+              <div className="aspect-video w-full rounded-2xl bg-[#050811] border border-indigo-500/40 overflow-hidden shadow-xl">
+                <img
+                  src={mod.image}
+                  alt={mod.title}
+                  loading="lazy"
+                  className="w-full h-full object-contain bg-[#050811]"
+                />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">

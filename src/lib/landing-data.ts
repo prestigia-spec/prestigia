@@ -16,6 +16,7 @@ export interface PortalModuleItem {
   title: string;
   shortName: string;
   tabKey: string;
+  image: string;
   badge: string;
   badgeColor: string;
   icon: any;
@@ -32,6 +33,7 @@ export function getPortalModules(lang: LandingLang): PortalModuleItem[] {
       title: isEn ? 'Private In-Venue Containment Center' : 'Central de Contención & Incidentes en Sala',
       shortName: isEn ? '1. Private Containment' : '1. Contención Privada',
       tabKey: 'quejas',
+      image: '/images/tour/01-contencion-privada.png',
       badge: isEn ? 'In-Venue Urgency • Zero Spam' : 'Urgencia en Sala • Cero Saturación',
       badgeColor: 'text-red-400 bg-red-500/10 border-red-500/20',
       icon: MessageCircle,
@@ -50,6 +52,7 @@ export function getPortalModules(lang: LandingLang): PortalModuleItem[] {
       title: isEn ? 'Google Maps Radar & Real-Time Monitoring' : 'Radar Google Maps & Monitoreo en Vivo',
       shortName: isEn ? '2. Google Radar' : '2. Radar Google',
       tabKey: 'radar',
+      image: '/images/tour/02-radar-google.png',
       badge: isEn ? 'Google Maps • Real Time' : 'Google Maps • Tiempo Real',
       badgeColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
       icon: Star,
@@ -68,6 +71,7 @@ export function getPortalModules(lang: LandingLang): PortalModuleItem[] {
       title: isEn ? 'AI Response Dispatch Center' : 'Centro de Despacho & Asistente IA',
       shortName: isEn ? '3. AI Assistant' : '3. Asistente IA',
       tabKey: 'ia',
+      image: '/images/tour/03-asistente-ia.jpg',
       badge: isEn ? 'Fast Dispatch • Multilingual' : 'Despacho Rápido • Multilingüe',
       badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
       icon: Sparkles,
@@ -86,6 +90,7 @@ export function getPortalModules(lang: LandingLang): PortalModuleItem[] {
       title: isEn ? '360° AI Sentiment Matrix' : 'Matriz de Sentimiento 360° con IA',
       shortName: isEn ? '4. Sentiment 360°' : '4. Sentimiento 360°',
       tabKey: 'sentimiento',
+      image: '/images/tour/04-sentimiento-360.jpg',
       badge: isEn ? 'Exclusive Pro & Elite' : 'Exclusivo Élite & Franquicias',
       badgeColor: 'text-purple-400 bg-purple-500/10 border-purple-500/20',
       icon: Brain,
@@ -104,6 +109,7 @@ export function getPortalModules(lang: LandingLang): PortalModuleItem[] {
       title: isEn ? 'Smart QR & Marketing Materials' : 'Smart QR & Material de Captación',
       shortName: isEn ? '5. Smart QR' : '5. Smart QR',
       tabKey: 'qr',
+      image: '/images/tour/05-smart-qr.jpg',
       badge: isEn ? 'Printable Vector Assets' : 'Material Vectorial de Mesa',
       badgeColor: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
       icon: QrCode,
@@ -122,6 +128,7 @@ export function getPortalModules(lang: LandingLang): PortalModuleItem[] {
       title: isEn ? '5-Star Customer Reactivation' : 'Reactivación de Clientes 5★',
       shortName: isEn ? '6. Reactivate 5★' : '6. Reactivar 5★',
       tabKey: 'reactivar',
+      image: '/images/tour/06-reactivar-5-estrellas.jpg',
       badge: isEn ? 'Loyalty & Repeat Visits' : 'Fidelización & Recompra',
       badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
       icon: Rocket,
@@ -140,6 +147,7 @@ export function getPortalModules(lang: LandingLang): PortalModuleItem[] {
       title: isEn ? 'VIP Giveaways & Prize Wheel' : 'Sorteos VIP & Motor de Ruleta',
       shortName: isEn ? '7. VIP Giveaways' : '7. Sorteos VIP',
       tabKey: 'sorteos',
+      image: '/images/tour/07-sorteos-vip.jpg',
       badge: isEn ? 'Interactive Wheel • Legal Consent' : 'Ruleta Interactiva • Ley 1581',
       badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
       icon: Gift,
@@ -158,6 +166,7 @@ export function getPortalModules(lang: LandingLang): PortalModuleItem[] {
       title: isEn ? 'Executive Reports & Staff Podium' : 'Reportes Ejecutivos & Podio de Personal',
       shortName: isEn ? '8. Reports' : '8. Reportes',
       tabKey: 'reportes',
+      image: '/images/tour/08-reportes.jpg',
       badge: isEn ? 'Staff Audit • ROI Metrics' : 'Auditoría de Personal • Métricas ROI',
       badgeColor: 'text-cyan-400 bg-cyan-500/10 border-cyan-500/20',
       icon: BarChart3,
@@ -176,6 +185,7 @@ export function getPortalModules(lang: LandingLang): PortalModuleItem[] {
       title: isEn ? 'Brand & Multi-Location Management' : 'Configuración de Marca & Multi-Sedes',
       shortName: isEn ? '9. Brand & Branches' : '9. Marca & Sedes',
       tabKey: 'perfil',
+      image: '/images/tour/09-marca-sedes.jpg',
       badge: isEn ? 'Multi-Branch Switcher & Shifts' : 'Control Multisede & Turnos',
       badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
       icon: Building2,
