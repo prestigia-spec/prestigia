@@ -2190,6 +2190,11 @@ export default function HomePage() {
             loading="lazy"
             className="w-full h-auto block bg-[#050811]"
           />
+          <div className="px-5 py-3.5 border-t border-slate-800/80 bg-[#0B101D] text-xs sm:text-sm text-slate-300 leading-relaxed">
+            {isEn
+              ? 'Live executive command center: shows priority alerts for pending Google reviews and private complaints, real-time daily activity, average rating (4.9★), total complaints neutralized before reaching Google Maps, and direct access to Multi-Branch & TV Wallboard views.'
+              : 'Centro de control ejecutivo en tiempo real: muestra alertas prioritarias de reseñas en Google y quejas privadas por atender, actividad diaria en vivo, calificación promedio (4.9★), total de quejas neutralizadas sin ir a Google Maps y acceso directo a Multisede y Pantalla TV.'}
+          </div>
         </div>
 
         {/* 9-Tab Selector Pills */}
@@ -2244,12 +2249,12 @@ export default function HomePage() {
               </p>
 
               {/* Module Real Screenshot Showcase */}
-              <div className="aspect-video w-full rounded-2xl bg-[#050811] border border-indigo-500/40 overflow-hidden shadow-xl">
+              <div className="w-full rounded-2xl bg-[#050811] border border-indigo-500/40 overflow-hidden shadow-xl">
                 <img
                   src={mod.image}
                   alt={mod.title}
                   loading="lazy"
-                  className="w-full h-full object-contain bg-[#050811]"
+                  className="w-full h-auto block bg-[#050811]"
                 />
               </div>
 
