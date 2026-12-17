@@ -1922,25 +1922,83 @@ export async function updateMasterSecuritySettings(settings: Partial<MasterSecur
 export async function recordTrafficVisit(
   visit: Omit<TrafficVisit, 'id' | 'timestamp'>
 ): Promise<TrafficVisit> {
-  const db = ensureDbFile();
-  if (!db.trafficVisits) db.trafficVisits = [];
-
   const newVisit: TrafficVisit = {
     ...visit,
     id: `visit-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     timestamp: new Date().toISOString(),
   };
 
-  db.trafficVisits.unshift(newVisit);
-  if (db.trafficVisits.length > 1000) {
-    db.trafficVisits = db.trafficVisits.slice(0, 1000);
+  try {
+    const db = ensureDbFile();
+    if (!db.trafficVisits) db.trafficVisits = [];
+    db.trafficVisits.unshift(newVisit);
+    if (db.trafficVisits.length > 1000) {
+      db.trafficVisits = db.trafficVisits.slice(0, 1000);
+    }
+    writeDbFile(db);
+  } catch (err) {
+    console.warn('[recordTrafficVisit] local file write skipped:', err);
   }
 
-  writeDbFile(db);
+  try {
+    const supabase = getSupabase();
+    if (supabase) {
+      await supabase.from('traffic_visits').insert({
+        id: newVisit.id,
+        timestamp: newVisit.timestamp,
+        ip: newVisit.ip,
+        country: newVisit.country,
+        country_code: newVisit.countryCode,
+        city: newVisit.city,
+        region: newVisit.region || null,
+        device_type: newVisit.deviceType,
+        device_brand: newVisit.deviceBrand,
+        os: newVisit.os,
+        browser: newVisit.browser,
+        path: newVisit.path,
+        referrer: newVisit.referrer,
+        action: newVisit.action,
+      });
+    }
+  } catch (sbErr) {
+    console.error('[recordTrafficVisit] Supabase insert error:', sbErr);
+  }
+
   return newVisit;
 }
 
 export async function getAllTrafficVisits(): Promise<TrafficVisit[]> {
+  try {
+    const supabase = getSupabase();
+    if (supabase) {
+      const { data, error } = await supabase
+        .from('traffic_visits')
+        .select('*')
+        .order('timestamp', { ascending: false })
+        .limit(1000);
+      if (!error && Array.isArray(data) && data.length > 0) {
+        return data.map((d: any): TrafficVisit => ({
+          id: d.id,
+          timestamp: d.timestamp,
+          ip: d.ip || '127.0.0.1',
+          country: d.country || 'Colombia',
+          countryCode: d.country_code || d.countryCode || 'CO',
+          city: d.city || 'Desconocida',
+          region: d.region || undefined,
+          deviceType: d.device_type || d.deviceType || 'desktop',
+          deviceBrand: d.device_brand || d.deviceBrand || 'PC',
+          os: d.os || 'Windows',
+          browser: d.browser || 'Chrome',
+          path: d.path || '/',
+          referrer: d.referrer || 'Directo',
+          action: d.action || 'view',
+        }));
+      }
+    }
+  } catch (sbErr) {
+    console.error('[getAllTrafficVisits] Supabase fetch error:', sbErr);
+  }
+
   const db = ensureDbFile();
   return db.trafficVisits || [];
 }
