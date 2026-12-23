@@ -4,7 +4,11 @@
 
 ## Completado en Redes y Publicación Automática
 - **Estructura semanal creada:** `social/calendario-semanal/` con carpetas diarias (`2026-12-22-prueba-martes` a `2026-12-27-domingo`), `plan.json`, `copy-facebook.txt` y `copy-instagram.txt`.
-- **Mejora en publicador:** agregado `--text-file` en `scripts/publish_social.mjs` para publicar copies multilínea con emojis desde archivo sin problemas de consola.
+- **Mejora en publicador:** agregado `--text-file` en `scripts/publish_social.mjs` y creado `scripts/publish_day.mjs` para ejecución automática por carpeta diaria.
+- **URLs HTTPS en producción:** verificadas `200 OK` en `https://prestigia.tssapps.com/videos/...` y `/social/...` tras deploy de `62df967`.
+- **Programación automática en Windows:** registradas 5 tareas en el Programador de tareas (`PrestigiaSocial_20261223` a `PrestigiaSocial_20261227`) para miércoles a domingo.
+- **Carpeta `Prestigia Publicidad` organizada:** estructurada en `01_Videos/` (`Listos_Para_Publicar/`, `Crudos_y_Versiones/`), `02_Imagenes/` (`Marca_y_Placas/`, `Capturas_Sistema/`, `Slides_Explicativos/`) y `03_Textos/`.
+- **Placas 9x16 unificadas con logo oficial:** reemplazado el escudo 3D por `public/icon.svg` en las 4 placas 9x16 y sincronizado `public/social/placa-cierre-prestigia-9x16.jpg`.
 - **Prueba en vivo exitosa (2026-12-22):**
   - Facebook (`Prestigia Suite`): `facebook_video` ID `1814689779616793`.
   - Instagram (`@prestigiasuite`): Reel ID `17993766636093975`.
