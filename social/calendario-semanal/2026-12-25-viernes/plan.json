@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-25",
+  "hora": "17:00",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Posicionamiento de marca ligero en festivo",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "C:/Users/brayan/OneDrive/Desktop/Prestigia Publicidad/Placa_Cierre_Prestigia_9x16.jpg"
+  },
+  "instagram": {
+    "tipo": "imagen",
+    "imageUrl": "https://prestigia.tssapps.com/social/placa-cierre-prestigia-9x16.jpg"
+  },
+  "estado": "programado"
+}

@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-12-22",
+  "hora": "19:40",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Publicación de prueba en vivo en Facebook e Instagram",
+  "facebook": {
+    "tipo": "video",
+    "archivoLocal": "public/videos/prestigia-demo-principal.mp4"
+  },
+  "instagram": {
+    "tipo": "reel",
+    "videoUrl": "https://prestigia.tssapps.com/videos/prestigia-demo-principal.mp4"
+  },
+  "estado": "publicado",
+  "resultados": {
+    "facebook_video": "1814689779616793",
+    "instagram": "17993766636093975"
+  }
+}

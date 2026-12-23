@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-27",
+  "hora": "18:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Cierre de semana / preparación última semana del año",
+  "facebook": {
+    "tipo": "video",
+    "archivoLocal": "C:/Users/brayan/OneDrive/Desktop/Prestigia Publicidad/Video Prestigia Hombre Subtítulos final.mp4"
+  },
+  "instagram": {
+    "tipo": "reel",
+    "videoUrl": "https://prestigia.tssapps.com/videos/prestigia-hombre-subtitulos.mp4"
+  },
+  "estado": "programado"
+}

@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-24",
+  "hora": "10:00",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Mensaje breve de valor antes de Nochebuena",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "C:/Users/brayan/OneDrive/Desktop/Videos Prestigia/Prestigia_Paso1_Proteccion_16x9.png"
+  },
+  "instagram": {
+    "tipo": "imagen",
+    "imageUrl": "https://prestigia.tssapps.com/videos/prestigia-demo-poster.png"
+  },
+  "estado": "programado"
+}
