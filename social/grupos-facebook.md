@@ -1,60 +1,44 @@
-# Grupos de Facebook Recomendados para Prestigia Suite
+# Grupos VIP de Facebook (+10 mil miembros · Multi-país) para Prestigia Suite
 
-> Lista recopilada el 2026-12-23 directamente en Facebook. Todos son **Públicos** y con actividad diaria.
-> **Estrategia recomendada:** Únete a 3–4 grupos por día (para evitar bloqueos por spam), comparte publicaciones de tu página **Prestigia Suite** o publica los copies de abajo con una de tus imágenes `4:5` / Reels y enlace a `https://prestigia.tssapps.com`.
-
----
-
-## 1. Empresarios, Emprendedores y Comercios (B2B Directo)
-| Grupo | Miembros | Actividad | Enlace |
-| :--- | :--- | :--- | :--- |
-| **Emprendedores y Empresarios Colombia** | ~48 mil | 10+ posts/día | https://www.facebook.com/groups/wikiempresarios/ |
-| **VENTAS EMPRESARIOS Y EMPRENDEDORES COLOMBIANOS** | ~62 mil | 10+ posts/día | https://www.facebook.com/groups/2387824108188952/ |
-| **Empresarios de Colombia** | ~8,5 mil | 90+ posts/día | https://www.facebook.com/groups/JGuizaSI/ |
-| **Red de Emprendedores y Empresarios de Medellín** | ~15 mil | 40+ posts/día | https://www.facebook.com/groups/134547056987933/ |
-| **EMPRESARIOS BUSCAN PROVEEDORES (Colombia y Latam)** | ~3,8 mil | 5 posts/día | https://www.facebook.com/groups/144088244361862/ |
-| **GRUPO DE EMPRENDEDORES DE LATINOAMÉRICA** | ~27 mil | 90+ posts/día | https://www.facebook.com/groups/emprendelatino/ |
-
-## 2. Restaurantes, Bares, Hoteles y Turismo (Nicho de Alto Impacto)
-| Grupo | Miembros | Actividad | Enlace |
-| :--- | :--- | :--- | :--- |
-| **Bares y restaurantes Bogota** | ~32 mil | 40+ posts/día | https://www.facebook.com/groups/1567432987397989/ |
-| **ADMINISTRADORES TURISTICOS Y HOTELEROS DE COLOMBIA** | ~7,5 mil | 3 posts/día | https://www.facebook.com/groups/8147699260/ |
-| **Turismo, Hoteles, Hostales, Restaurantes en Cartagena de indias - Colombia** | ~10 mil | 10 posts/día | https://www.facebook.com/groups/924971194714596/ |
-
-## 3. Marketing Digital, Agencias y SEO (Alianzas / Local Studio)
-| Grupo | Miembros | Actividad | Enlace |
-| :--- | :--- | :--- | :--- |
-| **Marketing Digital para Empresas, Emprendedores, Mercadologos, Profesionista** | ~8 mil | 60+ posts/día | https://www.facebook.com/groups/marketingdigitalparaempresariosyemprendedores/ |
-| **Agencias de Marketing Digital** | ~21 mil | 90+ posts/día | https://www.facebook.com/groups/2342383573275844/ |
-| **SEO (Posicionamiento web)** | ~37 mil | 10+ posts/día | https://www.facebook.com/groups/119055371598106/ |
+> Lista verificada en Facebook el 2026-12-27. Todos son **Públicos** y con **+10.000 miembros**.
+> **Regla anti-baneo:** Máximo **2–3 grupos por tanda**, rotando copies e imágenes `4:5`, y priorizando primero los grupos donde ya eres miembro.
 
 ---
 
-## Copies Listos para Publicar en Grupos (sin parecer spam)
+## 1. Tus Grupos VIP donde YA ERES MIEMBRO (+17 mil a +122 mil miembros)
+| Grupo | Miembros | País / Nicho | Enlace |
+| :--- | :--- | :--- | :--- |
+| **Emprendedores y PYMES** | ~122,4 mil | Latam / México (Pymes) | https://www.facebook.com/groups/pymesnetmarke/ |
+| **Emprendimiento y Negocios** | ~103,3 mil | Hispanoamérica / México | https://www.facebook.com/groups/seemprende/ |
+| **Los mejores restaurantes mas recomendados** | ~95,7 mil | Colombia / Latam (Restaurantes) | https://www.facebook.com/groups/233469140467365/ |
+| **Club de Emprendedores** | ~69,1 mil | Latam (Emprendedores) | https://www.facebook.com/groups/7021739956/ |
+| **EMPRENDEDORES, EMPRESAS Y NEGOCIOS DE MÉXICO** | ~51,2 mil | México (Empresas) | https://www.facebook.com/groups/1662540563992827/ |
+| **EMPRENDEDORES MEXICO** | ~43,5 mil | México (Emprendedores) | https://www.facebook.com/groups/150519385665754/ |
+| **Publicidad, Negocios y Marketing, empresario aumenta tus ventas aqui** | ~42,1 mil | Latam (Marketing y Ventas) | https://www.facebook.com/groups/159819845446258/ |
+| **Trabajo Gastronomía Chile** | ~39,6 mil | Chile (Gastronomía) | https://www.facebook.com/groups/trabajogastronomiachile/ |
+| **Emprendedores y Empresarios en España** | ~38,1 mil | España / Madrid | https://www.facebook.com/groups/EmprendedoresyEmpresariosEnMadrid/ |
+| **Empresarios y Emprendedores CDMX** | ~31,3 mil | México / CDMX | https://www.facebook.com/groups/865110146957034/ |
+| **EMPRENDIMIENTOS COLOMBIA** | ~29,2 mil | Colombia | https://www.facebook.com/groups/276691616180880/ |
+| **Restaurantes, comida rápida y negocios en Bogotá** | ~17,0 mil | Colombia / Bogotá (Restaurantes) | https://www.facebook.com/groups/2039991032794546/ |
 
-### Copy A — Para Empresarios / Emprendedores / Comercios
-> ¿Tu negocio depende de Google Maps para atraer clientes nuevos? 📍
-> Muchos negocios pierden decenas de clientes al mes por 1 o 2 reseñas negativas que pudieron resolverse a tiempo.
->
-> Creamos **Prestigia Suite**, un sistema con Smart QR de 2 vías:
-> 🛡️ Si el cliente califica **1–3★**: su queja entra en privado a tu portal para resolverla al instante, sin dañar tu Google Maps.
-> ⭐ Si califica **4–5★**: pasa directo a dejarte reseña en Google y subir tu posicionamiento local.
->
-> Puedes probar la demo interactiva en vivo aquí 👉 https://prestigia.tssapps.com
+---
 
-### Copy B — Para Bares, Restaurantes y Hoteles
-> En restaurantes y hoteles, una sola mala experiencia publicada en Google Maps puede frenar a decenas de comensales o huéspedes nuevos. 🍽️🏨
->
-> Con **Prestigia Suite** pones un Smart QR en mesa o recepción:
-> 🔒 Inconformidades (1–3★) llegan directo a tu equipo en privado para rescatar al cliente antes de que se vaya.
-> ⭐ Clientes felices (4–5★) van directo a Google Maps a recomendar tu lugar.
->
-> Mira cómo funciona la demo en tiempo real aquí 👉 https://prestigia.tssapps.com
+## 2. Nuevos Grupos Gigantes Recomendados para Unirse (3–4 por día)
+| Grupo | Miembros | País / Nicho | Enlace |
+| :--- | :--- | :--- | :--- |
+| **Emprendedores Chile** | ~146 mil | Chile (Emprendedores) | https://www.facebook.com/groups/512286935513716/ |
+| **Compra Venta Equipos para Restaurantes, Cafeterias Comunidad Gastronómica** | ~106 mil | México (Restaurantes y Cafés) | https://www.facebook.com/groups/compraventamobiliariopararestaurantes/ |
+| **VENTAS EMPRESARIOS Y EMPRENDEDORES COLOMBIANOS** | ~62 mil | Colombia (Empresarios) | https://www.facebook.com/groups/2387824108188952/ |
+| **Emprendedores Perú** | ~48 mil | Perú (Emprendedores) | https://www.facebook.com/groups/tips.emprendedores.peru/ |
+| **Bares y restaurantes Bogota** *(Tanda #1 publicada)* | ~32 mil | Colombia / Bogotá | https://www.facebook.com/groups/1567432987397989/ |
+| **GRUPO DE EMPRENDEDORES DE LATINOAMÉRICA** | ~27 mil | Latinoamérica | https://www.facebook.com/groups/emprendelatino/ |
+| **ANUNCIOS ESPAÑA / SOLO EMPRESAS Y AUTÓNOMOS** | ~26 mil | España (Empresas y Autónomos) | https://www.facebook.com/groups/2962007607365025/ |
+| **Chefs y Restauranteros independientes CDMX** | ~17 mil | México / CDMX (Restauranteros) | https://www.facebook.com/groups/344415429944306/ |
 
-### Copy C — Para Agencias / Marketing / SEO
-> Si manejas clientes locales (clínicas, restaurantes, hoteles, talleres), el posicionamiento en el Top 3 de Google Maps depende muchísimo de la frecuencia y calificación de sus reseñas. 📈
->
-> Con **Prestigia Suite** puedes ofrecerles blindaje de reputación con Smart QR de 2 vías + respuestas automáticas con IA + análisis de sentimiento 360°.
->
-> Prueba la demo interactiva del sistema aquí 👉 https://prestigia.tssapps.com
+---
+
+## Registro de Tandas Publicadas
+- **Tanda #1 (2026-12-27):**
+  1. `Bares y restaurantes Bogota` (`04_Post_Contencion_Privada_4x5.jpg`) — Publicado al instante.
+  2. `Emprendedores y Empresarios Colombia` (`02_Post_Antes_vs_Despues_4x5.jpg`) — Pendiente aprobación admin.
+  3. `Marketing Digital para Empresas...` (`01_Post_SmartQR_Recepcion_4x5.jpg`) — Pendiente aprobación admin.

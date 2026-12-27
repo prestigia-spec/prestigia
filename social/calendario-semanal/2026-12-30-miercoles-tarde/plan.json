@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-30",
+  "hora": "18:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Refuerzo tarde: Pieza B Aliados Comerciales / Local Studio + CTA WhatsApp",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "public/social/07-post-aliados-localstudio.jpg"
+  },
+  "instagram": {
+    "tipo": "imagen",
+    "imageUrl": "https://prestigia.tssapps.com/social/07-post-aliados-localstudio.jpg"
+  },
+  "estado": "programado"
+}

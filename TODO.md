@@ -4,7 +4,10 @@
 
 ## Completado en Redes y Publicación Automática
 - **Diagnóstico y publicación Dom 27 dic:** las tareas del 24–26 dic no salieron por PC apagado y falta de `StartWhenAvailable` (`0x800710E0`). Publicada manualmente la pieza del sáb 26 dic (`1 mes gratis`: FB `1884639366179314`, IG `17933208729440536`).
-- **Semana 28 dic – 3 ene armada y desplegada:** 4 Reels nuevos + 5 posts `4:5` subidos a `public/videos/` y `public/social/`, con carpetas diarias `2026-12-28-lunes` a `2027-01-03-domingo`.
+- **Semana 28 dic – 3 ene armada y desplegada (`0f28184`):** 4 Reels nuevos + 5 posts `4:5` subidos a `public/videos/` y `public/social/`, con carpetas diarias `2026-12-28-lunes` a `2027-01-03-domingo` y tareas Windows con `StartWhenAvailable` (`PrestigiaSocial_20261227` a `20270103`).
+- **Tanda #1 en grupos de Facebook (2026-12-27):** enviados 3/3 grupos (`Bares y restaurantes Bogota` publicado al instante; `Emprendedores y Empresarios Colombia` y `Marketing Digital...` enviados a aprobación de administrador).
+- **Refuerzo 2 publicaciones/día (2026-12-27 a 2026-12-30):** publicado hoy `2026-12-25-viernes` (`facebook_photo` `1496475910222156_122109504951583918`, IG `17984842577920854`) y programadas 3 tareas de tarde (`6:30 PM`) para lun 28, mar 29 y mié 30 dic con `StartWhenAvailable`.
+- **Nuevas piezas 4:5 (Pieza A Comparativa Kumbio + Pieza B Aliados Local Studio) y regla 50% WhatsApp / 50% Web:** generadas `06-post-comparativa-whatsapp.jpg` y `07-post-aliados-localstudio.jpg` con `public/icon.svg`, y balanceado el calendario `28 dic – 3 ene` (5 posts a WhatsApp `573058314049` y 5 posts a `prestigia.tssapps.com` / `/auditor`).
 - **Estructura semanal creada:** `social/calendario-semanal/` con carpetas diarias (`2026-12-22-prueba-martes` a `2026-12-27-domingo`), `plan.json`, `copy-facebook.txt` y `copy-instagram.txt`.
 - **Mejora en publicador:** agregado `--text-file` en `scripts/publish_social.mjs` y creado `scripts/publish_day.mjs` para ejecución automática por carpeta diaria.
 - **URLs HTTPS en producción:** verificadas `200 OK` en `https://prestigia.tssapps.com/videos/...` y `/social/...` tras deploy de `62df967`.
@@ -19,6 +22,7 @@
   - Instagram (`@prestigiasuite`): Reel ID `17993766636093975`.
 
 ## Completado y desplegado (`origin/main` · commit `f6be7b7`)
+- **Unificación de paleta de colores (2026-12-27):** estandarizado el fondo base `#06080E` en `src/app/globals.css` (manteniendo compatibilidad con `.portal-light`), superficies de 3 niveles (`#06080E`, `#0D1424`, `#141B2D`) en `src/app/page.tsx`, y alineados fondos y selección (`amber`) en `/portal`, `/auditor`, `/local-studio`, `/landing-studio`, `/dossier`, `/masterclass*`, `/pago-exitoso`, `/prestigia-hq-core-2026`, `/privacidad` y `/terminos`. Build verificado (`npm.cmd run build`, 37/37 páginas OK).
 - **Video demo principal:** `public/videos/prestigia-demo-principal.mp4` conectado en `#video-demo` (`src/app/page.tsx`).
 - **Vista General del Portal B2B:** `public/images/tour/00-portal-general.png` agregada arriba de las 9 pestañas en `#tour-sistema` (`src/app/page.tsx`).
 - **Tour del Sistema (9 módulos):** capturas reales en `public/images/tour/01-contencion-privada.png` a `09-marca-sedes.jpg`, conectadas en `src/lib/landing-data.ts` y renderizadas en `src/app/page.tsx`.

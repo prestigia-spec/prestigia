@@ -11,5 +11,16 @@
     "tipo": "imagen",
     "imageUrl": "https://prestigia.tssapps.com/social/placa-cierre-prestigia-9x16.jpg"
   },
-  "estado": "programado"
+  "estado": "publicado",
+  "resultados": {
+    "facebook": {
+      "platform": "facebook_photo",
+      "id": "1496475910222156_122109504951583918"
+    },
+    "instagram": {
+      "platform": "instagram",
+      "id": "17984842577920854"
+    }
+  },
+  "ultimaEjecucion": "2026-12-27T18:34:59.450Z"
 }

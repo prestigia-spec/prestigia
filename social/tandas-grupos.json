@@ -1,0 +1,117 @@
+{
+  "nota": "Plan de tandas diarias en grupos donde el usuario YA ES MIEMBRO (+17k a +122k miembros). Máximo 3 grupos por tanda/día para evitar restricciones de Facebook.",
+  "tandas": [
+    {
+      "id": "tanda-2",
+      "fechaSugerida": "2026-12-28",
+      "estado": "pendiente",
+      "grupos": [
+        {
+          "nombre": "Emprendedores y PYMES",
+          "url": "https://www.facebook.com/groups/pymesnetmarke/",
+          "miembros": "~122,4 mil",
+          "imagen": "02_Post_Antes_vs_Despues_4x5.jpg",
+          "copy": "¿Tu negocio depende de Google Maps para atraer clientes nuevos? 📍\n\nMuchas pymes pierden ventas cada semana por 1 o 2 reseñas negativas que pudieron resolverse a tiempo.\n\nCon Prestigia Suite automatizas un Smart QR de 2 vías:\n🛡️ 1–3★ → llegan en privado a tu portal para resolver al instante.\n⭐ 4–5★ → pasan directo a Google Maps a impulsar tu negocio.\n\nPrueba la demo en vivo aquí 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "EMPRENDEDORES, EMPRESAS Y NEGOCIOS DE MÉXICO",
+          "url": "https://www.facebook.com/groups/1662540563992827/",
+          "miembros": "~51,2 mil",
+          "imagen": "01_Post_SmartQR_Recepcion_4x5.jpg",
+          "copy": "Emprendedores y dueños de negocio en México: ¿cómo están cuidando su calificación en Google Maps? ⭐\n\nCon Prestigia Suite pones un Smart QR en tu mostrador o mesa:\n✅ Clientes felices (4–5★) pasan directo a dejar su reseña en Google.\n🔒 Inconformidades (1–3★) se atienden en privado dentro de tu portal.\n\nMira cómo funciona el simulador en vivo 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "Restaurantes, comida rápida y negocios en Bogotá",
+          "url": "https://www.facebook.com/groups/2039991032794546/",
+          "miembros": "~17,0 mil",
+          "imagen": "04_Post_Contencion_Privada_4x5.jpg",
+          "copy": "En restaurantes y comida rápida en Bogotá, una sola reseña de 1 estrella puede frenar a decenas de clientes nuevos. 🍔📉\n\nCon Prestigia Suite colocas un Smart QR en mesa o caja: las quejas (1–3★) te llegan en privado para rescatar al cliente, y los clientes felices (4–5★) van directo a Google Maps.\n\nPrueba la demo aquí 👉 https://prestigia.tssapps.com"
+        }
+      ]
+    },
+    {
+      "id": "tanda-3",
+      "fechaSugerida": "2026-12-29",
+      "estado": "pendiente",
+      "grupos": [
+        {
+          "nombre": "Emprendimiento y Negocios",
+          "url": "https://www.facebook.com/groups/seemprende/",
+          "miembros": "~103,3 mil",
+          "imagen": "03_Post_IA_Automatica_4x5.jpg",
+          "copy": "¿Sin tiempo para responder todas las reseñas de Google de tu negocio? 🤖\n\nCon Prestigia Suite nuestra IA responde reseñas en segundos, analiza el sentimiento de tus clientes y protege tu reputación en Google Maps en automático.\n\nMira la demo interactiva aquí 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "Los mejores restaurantes mas recomendados",
+          "url": "https://www.facebook.com/groups/233469140467365/",
+          "miembros": "~95,7 mil",
+          "imagen": "01_Post_SmartQR_Recepcion_4x5.jpg",
+          "copy": "Para dueños de restaurantes que quieren subir al Top 3 de Google Maps sin rogar por reseñas ⭐🍽️\n\nCon el Smart QR de Prestigia Suite:\n⭐ 4–5 estrellas → directo a Google Maps.\n🔒 1–3 estrellas → contención privada para resolver antes de que sea pública.\n\nPrueba el demo en vivo 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "Emprendedores y Empresarios en España",
+          "url": "https://www.facebook.com/groups/EmprendedoresyEmpresariosEnMadrid/",
+          "miembros": "~38,1 mil",
+          "imagen": "05_Post_AnoNuevo_2027_Top3_4x5.jpg",
+          "copy": "Empresarios y negocios locales en España: empieza 2027 en el Top 3 de Google Maps. 🚀\n\nPrestigia Suite combina Smart QR de 2 vías (contención privada 1–3★ + impulso 4–5★ a Google), respuestas con IA y métricas de retorno.\n\nDescubre la demo interactiva aquí 👉 https://prestigia.tssapps.com"
+        }
+      ]
+    },
+    {
+      "id": "tanda-4",
+      "fechaSugerida": "2026-12-30",
+      "estado": "pendiente",
+      "grupos": [
+        {
+          "nombre": "Club de Emprendedores",
+          "url": "https://www.facebook.com/groups/7021739956/",
+          "miembros": "~69,1 mil",
+          "imagen": "02_Post_Antes_vs_Despues_4x5.jpg",
+          "copy": "La diferencia entre tener 3.6★ y 4.9★ en Google Maps se nota directo en las ventas de tu negocio. 📈\n\nCon Prestigia Suite proteges tu reputación en automático con Smart QR de 2 vías + IA.\n\nPrueba el simulador en vivo aquí 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "EMPRENDEDORES MEXICO",
+          "url": "https://www.facebook.com/groups/150519385665754/",
+          "miembros": "~43,5 mil",
+          "imagen": "04_Post_Contencion_Privada_4x5.jpg",
+          "copy": "¿Vas a dejar que un cliente molesto publique 1 estrella en tu Google Maps antes de escucharlo? 🚨\n\nCon Prestigia Suite las inconformidades (1–3★) llegan a tu portal privado y las experiencias 4–5★ van directo a Google Maps.\n\nMira la demo aquí 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "Trabajo Gastronomía Chile",
+          "url": "https://www.facebook.com/groups/trabajogastronomiachile/",
+          "miembros": "~39,6 mil",
+          "imagen": "01_Post_SmartQR_Recepcion_4x5.jpg",
+          "copy": "Para locales gastronómicos, cafés y restaurantes en Chile 🇨🇱🍽️\n\nConvierte a tus clientes felices en reseñas 5★ reales en Google Maps y atiende cualquier reclamo en privado con el Smart QR de Prestigia Suite.\n\nPrueba la demo en vivo 👉 https://prestigia.tssapps.com"
+        }
+      ]
+    },
+    {
+      "id": "tanda-5",
+      "fechaSugerida": "2026-12-31",
+      "estado": "pendiente",
+      "grupos": [
+        {
+          "nombre": "Publicidad, Negocios y Marketing, empresario aumenta tus ventas aqui",
+          "url": "https://www.facebook.com/groups/159819845446258/",
+          "miembros": "~42,1 mil",
+          "imagen": "05_Post_AnoNuevo_2027_Top3_4x5.jpg",
+          "copy": "Meta 2027 para cualquier negocio local o agencia: dominar el Top 3 de Google Maps. 🚀⭐\n\nCon Prestigia Suite tienes Smart QR 2 vías + respuestas automáticas con IA + análisis de sentimiento 360°.\n\nPrueba la demo en vivo 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "Empresarios y Emprendedores CDMX",
+          "url": "https://www.facebook.com/groups/865110146957034/",
+          "miembros": "~31,3 mil",
+          "imagen": "03_Post_IA_Automatica_4x5.jpg",
+          "copy": "Negocios en CDMX: deja que la IA de Prestigia Suite responda tus reseñas de Google en segundos y filtre quejas en privado antes de que afecten tu calificación. 🤖🛡️\n\nConoce la demo aquí 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "EMPRENDIMIENTOS COLOMBIA",
+          "url": "https://www.facebook.com/groups/276691616180880/",
+          "miembros": "~29,2 mil",
+          "imagen": "02_Post_Antes_vs_Despues_4x5.jpg",
+          "copy": "Emprendedores y negocios en Colombia: protege tu Google Maps en automático este 2027. 🇨🇴⭐\n\n1–3★ en privado para resolver a tiempo · 4–5★ directo a Google Maps.\n\nMira cómo funciona en vivo 👉 https://prestigia.tssapps.com"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-28",
+  "hora": "18:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Refuerzo tarde: Post 4:5 Contención Privada 1-3★",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "public/social/04-post-contencion-privada.jpg"
+  },
+  "instagram": {
+    "tipo": "imagen",
+    "imageUrl": "https://prestigia.tssapps.com/social/04-post-contencion-privada.jpg"
+  },
+  "estado": "programado"
+}
