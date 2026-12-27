@@ -1,0 +1,15 @@
+{
+  "fecha": "2027-01-01",
+  "hora": "17:00",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Reel 04: Arranca el 2027 en el Top 3 de Google Maps",
+  "facebook": {
+    "tipo": "video",
+    "archivoLocal": "public/videos/reel-04-anonuevo-2027.mp4"
+  },
+  "instagram": {
+    "tipo": "reel",
+    "videoUrl": "https://prestigia.tssapps.com/videos/reel-04-anonuevo-2027.mp4"
+  },
+  "estado": "programado"
+}

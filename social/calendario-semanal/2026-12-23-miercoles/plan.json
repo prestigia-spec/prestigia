@@ -5,11 +5,22 @@
   "objetivo": "Gancho de dolor directo en temporada alta navideña",
   "facebook": {
     "tipo": "video",
-    "archivoLocal": "C:/Users/brayan/OneDrive/Desktop/Prestigia Publicidad/Video Prestigia Mujer Subtítulos final.mp4"
+    "archivoLocal": "C:/Users/brayan/OneDrive/Desktop/Prestigia Publicidad/01_Videos/Listos_Para_Publicar/Video Prestigia Mujer Subtítulos final.mp4"
   },
   "instagram": {
     "tipo": "reel",
     "videoUrl": "https://prestigia.tssapps.com/videos/prestigia-mujer-subtitulos.mp4"
   },
-  "estado": "programado"
+  "estado": "publicado",
+  "resultados": {
+    "facebook": {
+      "platform": "facebook_video",
+      "id": "2254202692182684"
+    },
+    "instagram": {
+      "platform": "instagram",
+      "id": "18114382877260700"
+    }
+  },
+  "ultimaEjecucion": "2026-12-23T16:30:47.307Z"
 }

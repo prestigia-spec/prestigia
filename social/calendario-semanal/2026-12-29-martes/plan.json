@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-29",
+  "hora": "11:00",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Post 4:5 Smart QR en recepción",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "public/social/01-post-smartqr-recepcion.jpg"
+  },
+  "instagram": {
+    "tipo": "imagen",
+    "imageUrl": "https://prestigia.tssapps.com/social/01-post-smartqr-recepcion.jpg"
+  },
+  "estado": "programado"
+}

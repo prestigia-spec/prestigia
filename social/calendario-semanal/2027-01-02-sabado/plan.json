@@ -1,0 +1,15 @@
+{
+  "fecha": "2027-01-02",
+  "hora": "11:00",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Post 4:5 Comparativa Antes vs Después (3.6 vs 4.9 estrellas)",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "public/social/02-post-antes-vs-despues.jpg"
+  },
+  "instagram": {
+    "tipo": "imagen",
+    "imageUrl": "https://prestigia.tssapps.com/social/02-post-antes-vs-despues.jpg"
+  },
+  "estado": "programado"
+}

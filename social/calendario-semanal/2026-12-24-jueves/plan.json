@@ -5,7 +5,7 @@
   "objetivo": "Mensaje breve de valor antes de Nochebuena",
   "facebook": {
     "tipo": "imagen",
-    "archivoLocal": "C:/Users/brayan/OneDrive/Desktop/Videos Prestigia/Prestigia_Paso1_Proteccion_16x9.png"
+    "archivoLocal": "public/videos/prestigia-demo-poster.png"
   },
   "instagram": {
     "tipo": "imagen",

@@ -1,14 +1,19 @@
 # Prestigia — Estado y Pendientes
 
-Última actualización: 2026-12-22
+Última actualización: 2026-12-27
 
 ## Completado en Redes y Publicación Automática
+- **Diagnóstico y publicación Dom 27 dic:** las tareas del 24–26 dic no salieron por PC apagado y falta de `StartWhenAvailable` (`0x800710E0`). Publicada manualmente la pieza del sáb 26 dic (`1 mes gratis`: FB `1884639366179314`, IG `17933208729440536`).
+- **Semana 28 dic – 3 ene armada y desplegada:** 4 Reels nuevos + 5 posts `4:5` subidos a `public/videos/` y `public/social/`, con carpetas diarias `2026-12-28-lunes` a `2027-01-03-domingo`.
 - **Estructura semanal creada:** `social/calendario-semanal/` con carpetas diarias (`2026-12-22-prueba-martes` a `2026-12-27-domingo`), `plan.json`, `copy-facebook.txt` y `copy-instagram.txt`.
 - **Mejora en publicador:** agregado `--text-file` en `scripts/publish_social.mjs` y creado `scripts/publish_day.mjs` para ejecución automática por carpeta diaria.
 - **URLs HTTPS en producción:** verificadas `200 OK` en `https://prestigia.tssapps.com/videos/...` y `/social/...` tras deploy de `62df967`.
 - **Programación automática en Windows:** registradas 5 tareas en el Programador de tareas (`PrestigiaSocial_20261223` a `PrestigiaSocial_20261227`) para miércoles a domingo.
 - **Carpeta `Prestigia Publicidad` organizada:** estructurada en `01_Videos/` (`Listos_Para_Publicar/`, `Crudos_y_Versiones/`), `02_Imagenes/` (`Marca_y_Placas/`, `Capturas_Sistema/`, `Slides_Explicativos/`) y `03_Textos/`.
 - **Placas 9x16 unificadas con logo oficial:** reemplazado el escudo 3D por `public/icon.svg` en las 4 placas 9x16 y sincronizado `public/social/placa-cierre-prestigia-9x16.jpg`.
+- **5 posts gráficos 4:5 listos (`1080×1350`):** diseñados en `Prestigia Publicidad\02_Imagenes\Posts_Listos_Para_Publicar\` sobre los fondos IA nuevos con `public/icon.svg` y CTA a `prestigia.tssapps.com`.
+- **4 Reels nuevos revisados y listos (`2026-12-23`):** `Reel_01_Hook_Restaurante_Final.mp4` a `Reel_04_AnoNuevo_2027_Top3_Final.mp4` en `01_Videos\Listos_Para_Publicar\`.
+- **Publicación automática Mié 23 dic (11:30 AM):** ejecutada con éxito (`facebook_video` `2254202692182684` / `instagram` `18114382877260700`).
 - **Prueba en vivo exitosa (2026-12-22):**
   - Facebook (`Prestigia Suite`): `facebook_video` ID `1814689779616793`.
   - Instagram (`@prestigiasuite`): Reel ID `17993766636093975`.

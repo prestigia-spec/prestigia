@@ -1,0 +1,15 @@
+{
+  "fecha": "2027-01-03",
+  "hora": "18:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Reel 03: Asistente IA respondiendo reseñas en segundos",
+  "facebook": {
+    "tipo": "video",
+    "archivoLocal": "public/videos/reel-03-ia-tablet.mp4"
+  },
+  "instagram": {
+    "tipo": "reel",
+    "videoUrl": "https://prestigia.tssapps.com/videos/reel-03-ia-tablet.mp4"
+  },
+  "estado": "programado"
+}

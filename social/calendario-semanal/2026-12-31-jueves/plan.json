@@ -1,0 +1,15 @@
+{
+  "fecha": "2026-12-31",
+  "hora": "10:00",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Post 4:5 Meta 2027 Top 3 Google Maps",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "public/social/05-post-anonuevo-2027.jpg"
+  },
+  "instagram": {
+    "tipo": "imagen",
+    "imageUrl": "https://prestigia.tssapps.com/social/05-post-anonuevo-2027.jpg"
+  },
+  "estado": "programado"
+}
