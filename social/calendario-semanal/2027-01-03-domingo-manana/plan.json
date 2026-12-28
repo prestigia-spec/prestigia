@@ -1,0 +1,15 @@
+{
+  "fecha": "2027-01-03",
+  "hora": "11:00",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Post 4:5 Asistente IA y Sentimiento 360 (CTA Web para mantener 50/50)",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "public/social/03-post-ia-automatica.jpg"
+  },
+  "instagram": {
+    "tipo": "imagen",
+    "imageUrl": "https://prestigia.tssapps.com/social/03-post-ia-automatica.jpg"
+  },
+  "estado": "programado"
+}
