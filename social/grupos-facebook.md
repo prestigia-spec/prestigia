@@ -37,6 +37,24 @@
 
 ---
 
+## 3. Clínicas Estéticas, Odontología y Médicos *(unirse 3–4 por día)*
+| Grupo | Miembros | Actividad | Enlace |
+| :--- | :--- | :--- | :--- |
+| **COSMETOLOGAS Y ESTETICISTAS DE COLOMBIA** | ~96 mil | 30+ posts/día (Público) | https://www.facebook.com/groups/311623552293842/ |
+| **Compra y venta de equipo para Spa** | ~72 mil | 40+ posts/día (Público) | https://www.facebook.com/groups/743756160766984/ |
+| **CONSULTORIOS Y CLINICAS ODONTOLOGICAS DE LIMA Y DEL PERU** | ~23 mil | 70+ posts/día (Público) | https://www.facebook.com/groups/clinicas.consultorios.unidos/ |
+| **Dentistas y Odontologia Mexico** | ~21 mil | 50+ posts/día (Público) | https://www.facebook.com/groups/586482718166010/ |
+| **PROFESIONALES DE LA SALUD Y ESTETICA - MEDICOS - COSMIATRAS** | ~18 mil | 30 posts/día (Público) | https://www.facebook.com/groups/193821841422851/ |
+| **ODONTOLOGOS BOGOTA** | ~17 mil | 10+ posts/día (Privado) | https://www.facebook.com/groups/415960532464756/ |
+| **CLASIFICADOS MEDICOS COLOMBIA** | ~11 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/1728296437469517/ |
+| **Medicina Estética y antienvejecimiento México** | ~10 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/1886510421608134/ |
+| **Asociación de Médicos Estéticos CDMX** | ~10 mil | 7 posts/día (Público) | https://www.facebook.com/groups/365152207565917/ |
+| **ODONTOLOGIA COLOMBIA** | ~10 mil | 10+ posts/día (Privado) | https://www.facebook.com/groups/1420909014861163/ |
+| **Grupo de Profesionales de Medicina Estética y Dermato-cosmiatría** | ~7,8 mil | 6 posts/día (Público) | https://www.facebook.com/groups/291012321317352/ |
+| **MARKETING EN ESTÉTICA Y BELLEZA** | ~5,5 mil | 3 posts/día (Público) | https://www.facebook.com/groups/1029096050557642/ |
+
+---
+
 ## Registro de Tandas Publicadas
 - **Tanda #1 (2026-12-27):**
   1. `Bares y restaurantes Bogota` (`04_Post_Contencion_Privada_4x5.jpg`) — Publicado al instante.

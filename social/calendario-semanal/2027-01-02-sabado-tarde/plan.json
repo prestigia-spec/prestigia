@@ -1,0 +1,15 @@
+{
+  "fecha": "2027-01-02",
+  "hora": "18:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Reel 06 Clínicas y Estéticas: Smart QR + Asistente IA 24/7 (CTA Web)",
+  "facebook": {
+    "tipo": "video",
+    "archivoLocal": "public/videos/reel-06-clinicas-animado.mp4"
+  },
+  "instagram": {
+    "tipo": "reel",
+    "videoUrl": "https://prestigia.tssapps.com/videos/reel-06-clinicas-animado.mp4"
+  },
+  "estado": "programado"
+}
