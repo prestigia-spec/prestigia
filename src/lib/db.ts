@@ -1922,11 +1922,71 @@ export async function updateMasterSecuritySettings(settings: Partial<MasterSecur
 export async function recordTrafficVisit(
   visit: Omit<TrafficVisit, 'id' | 'timestamp'>
 ): Promise<TrafficVisit> {
+  const now = Date.now();
+  const actionType = visit.action || 'view';
+  // Evitar inflar la base con recargas o clics repetidos del mismo usuario
+  const dedupeWindowMs =
+    actionType === 'lead_submit'
+      ? 0
+      : actionType === 'view' || actionType === 'pageview'
+      ? 30 * 60 * 1000
+      : 5 * 60 * 1000;
+
   const newVisit: TrafficVisit = {
     ...visit,
-    id: `visit-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
-    timestamp: new Date().toISOString(),
+    id: `visit-${now}-${Math.random().toString(36).substring(2, 7)}`,
+    timestamp: new Date(now).toISOString(),
   };
+
+  if (dedupeWindowMs > 0) {
+    const cutoffIso = new Date(now - dedupeWindowMs).toISOString();
+
+    try {
+      const db = ensureDbFile();
+      if (Array.isArray(db.trafficVisits)) {
+        const recentLocal = db.trafficVisits.find(
+          (v) =>
+            v.ip === newVisit.ip &&
+            (v.action || 'view') === actionType &&
+            (v.path || '/') === (newVisit.path || '/') &&
+            v.os === newVisit.os &&
+            v.browser === newVisit.browser &&
+            v.timestamp >= cutoffIso
+        );
+        if (recentLocal) {
+          return recentLocal;
+        }
+      }
+    } catch {
+      // ignore local read error
+    }
+
+    try {
+      const supabase = getSupabase();
+      if (supabase) {
+        const { data: recentSb } = await supabase
+          .from('traffic_visits')
+          .select('id, timestamp')
+          .eq('ip', newVisit.ip)
+          .eq('action', actionType)
+          .eq('path', newVisit.path || '/')
+          .eq('os', newVisit.os)
+          .eq('browser', newVisit.browser)
+          .gte('timestamp', cutoffIso)
+          .limit(1);
+
+        if (Array.isArray(recentSb) && recentSb.length > 0) {
+          return {
+            ...newVisit,
+            id: recentSb[0].id,
+            timestamp: recentSb[0].timestamp,
+          };
+        }
+      }
+    } catch {
+      // ignore supabase dedupe check error
+    }
+  }
 
   try {
     const db = ensureDbFile();

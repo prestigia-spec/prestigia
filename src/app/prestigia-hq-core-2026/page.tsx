@@ -914,6 +914,7 @@ export default function MasterAdminPage() {
   const [leadStatusFilter, setLeadStatusFilter] = useState<string>('all');
   const [leadSearchTerm, setLeadSearchTerm] = useState<string>('');
   const [trafficSearchTerm, setTrafficSearchTerm] = useState<string>('');
+  const [trafficViewMode, setTrafficViewMode] = useState<'unique' | 'all'>('unique');
   const [updatingLeadId, setUpdatingLeadId] = useState<string | null>(null);
 
   // Onboarding Wizard Modal State
@@ -7829,7 +7830,42 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
           );
         })()}
 
-        {activeTab === 'trafico' && (
+        {activeTab === 'trafico' && (() => {
+          type GroupedTrafficVisit = TrafficVisit & { actionsCount: number };
+
+          const actionRank = (act?: string) => {
+            if (act === 'lead_submit') return 3;
+            if (act === 'cta_click') return 2;
+            return 1;
+          };
+
+          const uniqueMap = new Map<string, GroupedTrafficVisit>();
+          trafficVisits.forEach((v) => {
+            let dayKey = 'unknown-day';
+            try {
+              dayKey = new Date(v.timestamp).toISOString().slice(0, 10);
+            } catch {
+              // ignore invalid date
+            }
+            const visitorKey = `${v.ip || 'unknown'}|${v.os || ''}|${v.browser || ''}|${dayKey}`;
+            const existing = uniqueMap.get(visitorKey);
+            if (!existing) {
+              uniqueMap.set(visitorKey, { ...v, actionsCount: 1 });
+            } else {
+              existing.actionsCount += 1;
+              if (actionRank(v.action) > actionRank(existing.action)) {
+                existing.action = v.action;
+              }
+              if (v.timestamp > existing.timestamp) {
+                existing.timestamp = v.timestamp;
+                existing.path = v.path || existing.path;
+              }
+            }
+          });
+
+          const uniqueVisits: GroupedTrafficVisit[] = Array.from(uniqueMap.values());
+
+          return (
           <div className="space-y-6">
             {/* Header & Controls */}
             <div className="bg-[#0E121B] border border-slate-800 rounded-3xl p-6 shadow-xl flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -7866,14 +7902,14 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               <div className="bg-[#0E121B] border border-slate-800 rounded-2xl p-5 shadow-lg">
                 <div className="flex items-center justify-between text-slate-400 text-xs">
-                  <span>Total Visitas Web</span>
+                  <span>Visitantes Únicos</span>
                   <Globe className="w-4 h-4 text-blue-400" />
                 </div>
                 <p className="text-2xl font-extrabold text-white font-mono mt-2">
-                  {trafficVisits.length}
+                  {uniqueVisits.length}
                 </p>
                 <p className="text-[11px] text-slate-500 mt-1">
-                  Páginas vistas rastreadas
+                  {trafficVisits.length} eventos totales registrados
                 </p>
               </div>
 
@@ -7903,12 +7939,12 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                   <TrendingUp className="w-4 h-4 text-amber-400" />
                 </div>
                 <p className="text-2xl font-extrabold text-amber-400 font-mono mt-2">
-                  {trafficVisits.length > 0
-                    ? ((commercialLeads.length / trafficVisits.length) * 100).toFixed(1)
+                  {uniqueVisits.length > 0
+                    ? ((commercialLeads.length / uniqueVisits.length) * 100).toFixed(1)
                     : '0.0'}%
                 </p>
                 <p className="text-[11px] text-slate-500 mt-1">
-                  Visita a prospecto calificado
+                  Visitante único a prospecto
                 </p>
               </div>
 
@@ -7920,7 +7956,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                 <div className="mt-2 space-y-1">
                   {(() => {
                     const countryCounts: Record<string, number> = {};
-                    trafficVisits.forEach((v) => {
+                    uniqueVisits.forEach((v) => {
                       const c = v.country || 'Colombia';
                       countryCounts[c] = (countryCounts[c] || 0) + 1;
                     });
@@ -7961,9 +7997,9 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                 </div>
                 <div className="mt-2 space-y-1">
                   {(() => {
-                    const total = Math.max(1, trafficVisits.length);
-                    const mobile = trafficVisits.filter((v) => v.deviceType === 'mobile').length;
-                    const desktop = trafficVisits.filter((v) => v.deviceType === 'desktop').length;
+                    const total = Math.max(1, uniqueVisits.length);
+                    const mobile = uniqueVisits.filter((v) => v.deviceType === 'mobile').length;
+                    const desktop = uniqueVisits.filter((v) => v.deviceType === 'desktop').length;
                     const mobilePct = Math.round((mobile / total) * 100);
                     const desktopPct = Math.round((desktop / total) * 100);
                     return (
@@ -8206,27 +8242,61 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                 <div>
                   <h3 className="text-lg font-bold text-white flex items-center gap-2">
                     <Activity className="w-5 h-5 text-blue-400" />
-                    Bitácora de Accesos Web en Vivo ({trafficVisits.length})
+                    Bitácora de Accesos Web en Vivo ({trafficViewMode === 'unique' ? uniqueVisits.length : trafficVisits.length})
                   </h3>
                   <p className="text-xs text-slate-400 mt-0.5">
-                    Registro detallado de visitantes: geolocalización, dispositivo, sistema operativo, navegador y páginas visitadas.
+                    {trafficViewMode === 'unique'
+                      ? 'Visitantes únicos por día (agrupados por IP, sistema y navegador para evitar conteos repetidos).'
+                      : 'Registro completo de todos los eventos y clics individuales.'}
                   </p>
                 </div>
 
-                <div className="relative">
-                  <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-                  <input
-                    type="text"
-                    value={trafficSearchTerm}
-                    onChange={(e) => setTrafficSearchTerm(e.target.value)}
-                    placeholder="Filtrar por ciudad, país o IP..."
-                    className="bg-[#141A26] border border-slate-700/80 text-white rounded-xl pl-8 pr-3 py-1.5 text-xs outline-none focus:border-amber-400 w-52 sm:w-64"
-                  />
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex rounded-xl bg-[#141A26] border border-slate-700/80 p-0.5 text-[11px]">
+                    <button
+                      type="button"
+                      onClick={() => setTrafficViewMode('unique')}
+                      className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
+                        trafficViewMode === 'unique'
+                          ? 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      Únicos ({uniqueVisits.length})
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTrafficViewMode('all')}
+                      className={`px-2.5 py-1 rounded-lg font-semibold transition-all cursor-pointer ${
+                        trafficViewMode === 'all'
+                          ? 'bg-slate-700 text-white'
+                          : 'text-slate-400 hover:text-white'
+                      }`}
+                    >
+                      Eventos ({trafficVisits.length})
+                    </button>
+                  </div>
+
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={trafficSearchTerm}
+                      onChange={(e) => setTrafficSearchTerm(e.target.value)}
+                      placeholder="Filtrar por ciudad, país o IP..."
+                      className="bg-[#141A26] border border-slate-700/80 text-white rounded-xl pl-8 pr-3 py-1.5 text-xs outline-none focus:border-amber-400 w-52 sm:w-64"
+                    />
+                  </div>
                 </div>
               </div>
 
               {(() => {
-                const filteredVisits = trafficVisits.filter((v) => {
+                const sourceVisits: GroupedTrafficVisit[] =
+                  trafficViewMode === 'unique'
+                    ? uniqueVisits
+                    : trafficVisits.map((v) => ({ ...v, actionsCount: 1 }));
+
+                const filteredVisits = sourceVisits.filter((v) => {
                   const query = trafficSearchTerm.toLowerCase();
                   if (!query) return true;
                   return (
@@ -8315,6 +8385,11 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                                 >
                                   {visit.action || 'pageview'}
                                 </span>
+                                {trafficViewMode === 'unique' && visit.actionsCount > 1 && (
+                                  <span className="ml-1.5 px-1.5 py-0.5 rounded-full text-[10px] font-mono bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                                    {visit.actionsCount} acc.
+                                  </span>
+                                )}
                               </td>
                             </tr>
                           );
@@ -8326,7 +8401,8 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
               })()}
             </div>
           </div>
-        )}
+          );
+        })()}
 
         {/* ============================================================== */}
         {/* TAB 8: CENTRO DE COMUNICACIONES VIP & MAILER OFICIAL */}
