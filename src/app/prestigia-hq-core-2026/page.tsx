@@ -3643,7 +3643,7 @@ export default function MasterAdminPage() {
   // -------------------------------------------------------------
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col justify-center items-center px-4 py-8 relative selection:bg-amber-500/20 selection:text-amber-300">
+      <div className="min-h-screen bg-[#06080E] text-slate-100 flex flex-col justify-center items-center px-4 py-8 relative selection:bg-amber-500/20 selection:text-amber-300">
         {/* Ambient Security Glows */}
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[550px] h-[550px] bg-gradient-to-tr from-amber-500/10 via-amber-600/5 to-transparent rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-10 left-10 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
@@ -3894,7 +3894,7 @@ export default function MasterAdminPage() {
   // VIEW: AUTHENTICATED MASTER CONSOLE
   // -------------------------------------------------------------
   return (
-    <div className="min-h-screen bg-[#07090E] text-slate-100 flex flex-col font-sans selection:bg-amber-500/20 selection:text-amber-300 w-full">
+    <div className="min-h-screen bg-[#06080E] text-slate-100 flex flex-col font-sans selection:bg-amber-500/20 selection:text-amber-300 w-full">
       {/* Fixed Command Deck (Top Header + Tabs Navigation Bar) */}
       <div className="fixed top-0 left-0 right-0 z-40 w-full bg-[#0C101A]/95 backdrop-blur-xl border-b border-slate-800/80 shadow-2xl shadow-black/60">
         {/* Top Banking Command Bar */}
@@ -8654,7 +8654,7 @@ Quedamos atentos a la confirmación o recepción de tu soporte de pago para mant
                 </div>
 
                 {/* Sandboxed Email Container */}
-                <div className="bg-[#07090E] p-4 rounded-2xl border border-slate-800 flex justify-center overflow-x-auto min-h-[520px]">
+                <div className="bg-[#06080E] p-4 rounded-2xl border border-slate-800 flex justify-center overflow-x-auto min-h-[520px]">
                   <div
                     className={`transition-all duration-300 w-full overflow-hidden ${
                       previewDevice === 'mobile' ? 'max-w-sm rounded-3xl border border-slate-700 shadow-2xl' : 'max-w-xl'

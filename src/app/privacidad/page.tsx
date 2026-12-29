@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <div className="min-h-screen bg-[#070A12] text-slate-200 selection:bg-amber-500/30">
-      <header className="border-b border-slate-800/80 bg-[#070A12]/90 backdrop-blur sticky top-0 z-20">
+    <div className="min-h-screen bg-[#06080E] text-slate-200 selection:bg-amber-500/30">
+      <header className="border-b border-slate-800/80 bg-[#06080E]/90 backdrop-blur sticky top-0 z-20">
         <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2.5 text-white font-black tracking-wider text-sm">
             <PrestigiaIcon className="w-7 h-7" />

@@ -9111,7 +9111,7 @@ export default function PortalPage() {
   if (!session) {
     if (!sessionHydrated) {
       return (
-        <main className="min-h-screen w-full flex items-center justify-center p-4 bg-[#070A12] text-white">
+        <main className="min-h-screen w-full flex items-center justify-center p-4 bg-[#06080E] text-white">
           <div className="flex flex-col items-center gap-3">
             <PrestigiaIcon className="w-14 h-14 animate-pulse" />
             <p className="text-xs font-bold text-slate-400">Verificando sesión segura...</p>
@@ -9121,7 +9121,7 @@ export default function PortalPage() {
     }
 
     return (
-      <main className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-[#070A12] text-white">
+      <main className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-[#06080E] text-white">
         <div className="w-full max-w-md p-6 sm:p-8 rounded-3xl bg-[#0D1424] border border-slate-800 shadow-2xl shadow-indigo-500/10 space-y-6 relative">
           
           {/* Language Switcher on Login Screen */}
@@ -9367,7 +9367,7 @@ export default function PortalPage() {
 
   if (session.business.status === 'suspended' && !isMasterAuditAccess) {
     return (
-      <main className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-[#070A12] text-white select-none">
+      <main className="min-h-screen w-full flex items-center justify-center p-4 sm:p-6 bg-[#06080E] text-white select-none">
         <div className="w-full max-w-lg p-6 sm:p-8 rounded-3xl bg-[#0D1424] border border-red-500/30 shadow-2xl shadow-red-500/10 text-center space-y-6">
           <div className="w-16 h-16 mx-auto rounded-2xl bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-400">
             <ShieldAlert className="w-9 h-9" />
@@ -9430,7 +9430,7 @@ export default function PortalPage() {
   // VIEW: LOGGED IN DASHBOARD
   // =========================================================================
   return (
-    <main className={`min-h-screen w-full flex flex-col items-center transition-colors duration-200 ${theme === 'light' ? 'portal-light bg-slate-100 text-slate-900' : 'bg-[#070A12] text-white'}`}>
+    <main className={`min-h-screen w-full flex flex-col items-center transition-colors duration-200 ${theme === 'light' ? 'portal-light bg-slate-100 text-slate-900' : 'bg-[#06080E] text-white'}`}>
       
       {/* 👑 LIVE PLAN & ROLE AUDIT SIMULATION BAR (ONLY FOR MASTER WHEN TOGGLED ON) */}
       {Boolean((session as any)?.isMasterImpersonation && showAuditSimulator) && (
@@ -10094,7 +10094,7 @@ export default function PortalPage() {
             </button>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#070A12] border border-slate-800 space-y-1">
+          <div className="p-3 rounded-xl bg-[#06080E] border border-slate-800 space-y-1">
             <div className="flex items-center justify-between text-xs">
               <strong className="text-white">{incomingAlert.author}</strong>
               <span className="text-amber-400 font-bold">{'★'.repeat(incomingAlert.rating)}</span>
@@ -10385,7 +10385,7 @@ export default function PortalPage() {
           className={`sticky z-30 w-full py-2.5 -my-2.5 transition-all backdrop-blur-xl ${
             theme === 'light'
               ? 'bg-slate-100/90'
-              : 'bg-[#070A12]/90'
+              : 'bg-[#06080E]/90'
           }`}
         >
           <div className="relative group/tabs w-full">
@@ -10926,7 +10926,7 @@ export default function PortalPage() {
                   className={`w-full pl-9 pr-8 py-1.5 text-xs rounded-xl border transition focus:outline-none focus:ring-1 focus:ring-indigo-500 ${
                     theme === 'light'
                       ? 'bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400'
-                      : 'bg-[#070A12] border-slate-800 text-slate-200 placeholder:text-slate-500'
+                      : 'bg-[#06080E] border-slate-800 text-slate-200 placeholder:text-slate-500'
                   }`}
                 />
                 {radarSearch && (
@@ -11265,7 +11265,7 @@ export default function PortalPage() {
                       <p className={`text-xs sm:text-sm leading-relaxed p-3 rounded-xl border ${
                         theme === 'light'
                           ? 'bg-slate-50 border-slate-200 text-slate-800'
-                          : 'bg-[#070A12] border-slate-800/80 text-slate-300'
+                          : 'bg-[#06080E] border-slate-800/80 text-slate-300'
                       }`}>
                         "{localizedReviewText}"
                       </p>
@@ -11467,7 +11467,7 @@ export default function PortalPage() {
                             className={`w-full p-2.5 rounded-lg border text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-amber-500 transition resize-none ${
                               theme === 'light'
                                 ? 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400'
-                                : 'bg-[#070A12] border-slate-800 text-slate-200 placeholder:text-slate-500'
+                                : 'bg-[#06080E] border-slate-800 text-slate-200 placeholder:text-slate-500'
                             }`}
                           />
 
@@ -11666,7 +11666,7 @@ export default function PortalPage() {
                   className={`w-full pl-9 pr-8 py-1.5 text-xs rounded-xl border transition focus:outline-none focus:ring-1 focus:ring-red-500 ${
                     theme === 'light'
                       ? 'bg-slate-50 border-slate-200 text-slate-800 placeholder:text-slate-400'
-                      : 'bg-[#070A12] border-slate-800 text-slate-200 placeholder:text-slate-500'
+                      : 'bg-[#06080E] border-slate-800 text-slate-200 placeholder:text-slate-500'
                   }`}
                 />
                 {complaintSearch && (
@@ -12074,7 +12074,7 @@ export default function PortalPage() {
                             className={`w-full p-3 rounded-lg border text-xs leading-relaxed focus:outline-none focus:ring-1 focus:ring-emerald-500 transition resize-none ${
                               theme === 'light'
                                 ? 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400'
-                                : 'bg-[#070A12] border-slate-700 text-slate-200 placeholder:text-slate-500'
+                                : 'bg-[#06080E] border-slate-700 text-slate-200 placeholder:text-slate-500'
                             }`}
                           />
 
@@ -12344,7 +12344,7 @@ export default function PortalPage() {
 
                   {/* Format Switcher (Mobile Digital vs. Print Shop High-Res) */}
                   <div className={`p-1 rounded-xl border flex items-center justify-center gap-1 ${
-                    theme === 'light' ? 'bg-slate-100 border-slate-200' : 'bg-[#070A12] border-slate-800'
+                    theme === 'light' ? 'bg-slate-100 border-slate-200' : 'bg-[#06080E] border-slate-800'
                   }`}>
                     <button
                       type="button"
@@ -13008,7 +13008,7 @@ export default function PortalPage() {
                 <div className={`p-4 rounded-2xl border flex flex-col items-center justify-center text-center min-w-[170px] ${
                   theme === 'light'
                     ? 'bg-white border-emerald-200 shadow-sm'
-                    : 'bg-[#070A12]/80 border-emerald-500/20'
+                    : 'bg-[#06080E]/80 border-emerald-500/20'
                 }`}>
                   <span className={`text-[11px] font-bold uppercase tracking-wider ${
                     theme === 'light' ? 'text-slate-500' : 'text-slate-400'
@@ -13927,7 +13927,7 @@ export default function PortalPage() {
 
                           return (
                             <div className={`overflow-x-auto max-h-[660px] overflow-y-auto rounded-2xl border ${
-                              theme === 'light' ? 'border-slate-200 bg-white' : 'border-slate-800 bg-[#070A12]/60'
+                              theme === 'light' ? 'border-slate-200 bg-white' : 'border-slate-800 bg-[#06080E]/60'
                             }`}>
                               <table className="w-full text-left text-xs">
                                 <thead className={`sticky top-0 z-10 backdrop-blur-md uppercase text-[10px] tracking-wider border-b font-bold ${
@@ -14249,7 +14249,7 @@ export default function PortalPage() {
                     <div className={`p-4 rounded-2xl border flex flex-col items-center justify-center text-center min-w-[170px] ${
                       theme === 'light'
                         ? 'bg-white border-amber-200 shadow-sm'
-                        : 'bg-[#070A12]/80 border-amber-500/20'
+                        : 'bg-[#06080E]/80 border-amber-500/20'
                     }`}>
                       <span className={`text-[11px] font-bold uppercase tracking-wider ${theme === 'light' ? 'text-slate-600' : 'text-slate-400'}`}>
                         {t.giveaways.monthlyParticipants}
@@ -15006,7 +15006,7 @@ export default function PortalPage() {
                       </div>
 
                       <div className={`p-4 rounded-2xl border space-y-3 text-xs relative overflow-hidden transition-all ${
-                        theme === 'light' ? 'bg-slate-50 border-slate-300 shadow-inner' : 'bg-[#070A12] border-slate-800'
+                        theme === 'light' ? 'bg-slate-50 border-slate-300 shadow-inner' : 'bg-[#06080E] border-slate-800'
                       }`}>
                         {/* Top bar glow */}
                         <div
@@ -15815,7 +15815,7 @@ export default function PortalPage() {
 
                         return (
                           <div className={`overflow-x-auto max-h-[580px] overflow-y-auto rounded-2xl border ${
-                            theme === 'light' ? 'border-slate-200 bg-white' : 'border-slate-800 bg-[#070A12]/60'
+                            theme === 'light' ? 'border-slate-200 bg-white' : 'border-slate-800 bg-[#06080E]/60'
                           }`}>
                             <table className="w-full text-left text-xs">
                               <thead className={`sticky top-0 backdrop-blur uppercase text-[10px] tracking-wider border-b z-10 ${
@@ -16105,7 +16105,7 @@ export default function PortalPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
                   <div className={`p-3.5 rounded-xl border space-y-1 ${
-                    theme === 'light' ? 'bg-indigo-50/60 border-indigo-200' : 'bg-[#070A12] border-slate-800'
+                    theme === 'light' ? 'bg-indigo-50/60 border-indigo-200' : 'bg-[#06080E] border-slate-800'
                   }`}>
                     <div className={`text-xs font-bold flex items-center gap-1.5 ${
                       theme === 'light' ? 'text-indigo-900' : 'text-indigo-400'
@@ -16120,7 +16120,7 @@ export default function PortalPage() {
                     </p>
                   </div>
                   <div className={`p-3.5 rounded-xl border space-y-1 ${
-                    theme === 'light' ? 'bg-emerald-50/60 border-emerald-200' : 'bg-[#070A12] border-slate-800'
+                    theme === 'light' ? 'bg-emerald-50/60 border-emerald-200' : 'bg-[#06080E] border-slate-800'
                   }`}>
                     <div className={`text-xs font-bold flex items-center gap-1.5 ${
                       theme === 'light' ? 'text-emerald-900' : 'text-emerald-400'
@@ -16135,7 +16135,7 @@ export default function PortalPage() {
                     </p>
                   </div>
                   <div className={`p-3.5 rounded-xl border space-y-1 ${
-                    theme === 'light' ? 'bg-amber-50/60 border-amber-200' : 'bg-[#070A12] border-slate-800'
+                    theme === 'light' ? 'bg-amber-50/60 border-amber-200' : 'bg-[#06080E] border-slate-800'
                   }`}>
                     <div className={`text-xs font-bold flex items-center gap-1.5 ${
                       theme === 'light' ? 'text-amber-900' : 'text-amber-400'
@@ -16526,7 +16526,7 @@ export default function PortalPage() {
                             </div>
 
                             <p className={`p-4 rounded-2xl border text-xs sm:text-sm italic leading-relaxed ${
-                              theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-800' : 'bg-[#070A12] border-slate-800 text-slate-200'
+                              theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-800' : 'bg-[#06080E] border-slate-800 text-slate-200'
                             }`}>
                               "{selectedReviewForAi.text}"
                             </p>
@@ -16615,7 +16615,7 @@ export default function PortalPage() {
                                           className={`w-full text-xs p-3 rounded-xl border leading-relaxed focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none ${
                                             theme === 'light'
                                               ? 'bg-slate-50 border-purple-300 text-slate-900'
-                                              : 'bg-[#070A12] border-purple-500/50 text-slate-100'
+                                              : 'bg-[#06080E] border-purple-500/50 text-slate-100'
                                           }`}
                                           placeholder={lang === 'en' ? 'Edit response here...' : 'Ajusta la respuesta aquí...'}
                                         />
@@ -16798,7 +16798,7 @@ export default function PortalPage() {
                             </div>
 
                             <div className={`p-4 rounded-2xl border space-y-2 ${
-                              theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
+                              theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#06080E] border-slate-800'
                             }`}>
                               <div className={`flex items-center justify-between text-[11px] ${
                                 theme === 'light' ? 'text-slate-600' : 'text-slate-400'
@@ -16905,7 +16905,7 @@ export default function PortalPage() {
                                           className={`w-full text-xs p-3 rounded-xl border leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none ${
                                             theme === 'light'
                                               ? 'bg-slate-50 border-emerald-300 text-slate-900'
-                                              : 'bg-[#070A12] border-emerald-500/50 text-slate-100'
+                                              : 'bg-[#06080E] border-emerald-500/50 text-slate-100'
                                           }`}
                                           placeholder={lang === 'en' ? 'Edit message here...' : 'Ajusta el mensaje aquí...'}
                                         />
@@ -18865,8 +18865,8 @@ export default function PortalPage() {
                 key={st.label}
                 className={`p-4 rounded-xl border space-y-2.5 ${
                   isDaily && isTopWinner && idx === 0
-                    ? theme === 'light' ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-[#070A12] border-amber-500/30'
-                    : theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
+                    ? theme === 'light' ? 'bg-amber-50/70 border-amber-300 shadow-sm' : 'bg-[#06080E] border-amber-500/30'
+                    : theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#06080E] border-slate-800'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -19382,7 +19382,7 @@ export default function PortalPage() {
                             <div
                               key={r.id}
                               className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
-                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800/80'
+                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#06080E] border-slate-800/80'
                               }`}
                             >
                               <div className="flex items-center gap-2">
@@ -19479,7 +19479,7 @@ export default function PortalPage() {
                           className={`flex-1 px-4 py-2.5 rounded-xl border text-xs focus:outline-none transition ${
                             theme === 'light'
                               ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-cyan-600'
-                              : 'bg-[#070A12] border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500'
+                              : 'bg-[#06080E] border-slate-700 text-white placeholder:text-slate-500 focus:border-cyan-500'
                           }`}
                         />
                         <button
@@ -19495,7 +19495,7 @@ export default function PortalPage() {
                       {/* Incidents List */}
                       {incidents.length === 0 ? (
                         <div className={`p-4 rounded-2xl border text-center text-xs ${
-                          theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-[#070A12] border-slate-800 text-slate-400'
+                          theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-[#06080E] border-slate-800 text-slate-400'
                         }`}>
                           {t.reports.noIncidents}
                         </div>
@@ -19505,7 +19505,7 @@ export default function PortalPage() {
                             <div
                               key={inc.id}
                               className={`p-3 rounded-xl border flex flex-wrap items-center justify-between gap-2 text-xs ${
-                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800/80'
+                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#06080E] border-slate-800/80'
                               }`}
                             >
                               <div className="space-y-0.5 max-w-xl">
@@ -19550,7 +19550,7 @@ export default function PortalPage() {
 
                       {dailyStaffRanking.length === 0 ? (
                         <div className={`p-4 rounded-xl border text-center text-xs ${
-                          theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-[#070A12] border-slate-800 text-slate-400'
+                          theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-[#06080E] border-slate-800 text-slate-400'
                         }`}>
                           {lang === 'en' ? 'Register staff members in Profile to see live shift rankings.' : 'Registra colaboradores en Perfil para ver el podio del turno en vivo.'}
                         </div>
@@ -19635,7 +19635,7 @@ export default function PortalPage() {
 
                       {weeklyStaffRanking.length === 0 ? (
                         <div className={`p-4 rounded-xl border text-center text-xs ${
-                          theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-[#070A12] border-slate-800 text-slate-400'
+                          theme === 'light' ? 'bg-slate-50 border-slate-200 text-slate-500' : 'bg-[#06080E] border-slate-800 text-slate-400'
                         }`}>
                           {lang === 'en' ? 'Register staff members in Profile to see weekly team rankings.' : 'Registra colaboradores en Perfil para ver el rendimiento semanal del equipo.'}
                         </div>
@@ -20501,7 +20501,7 @@ export default function PortalPage() {
                   <div className={`p-5 rounded-2xl border space-y-2 text-xs leading-relaxed ${
                     theme === 'light'
                       ? 'bg-slate-50 border-slate-200 text-slate-700'
-                      : 'bg-[#070A12] border-slate-800 text-slate-300'
+                      : 'bg-[#06080E] border-slate-800 text-slate-300'
                   }`}>
                     <div className="text-amber-500 dark:text-amber-400 font-bold flex items-center gap-2">
                       <span>💡 {t.reports.roiMethodologyTitle}</span>
@@ -20675,7 +20675,7 @@ export default function PortalPage() {
                             <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
                               {/* Step 1 */}
                               <div className={`p-3 rounded-2xl border space-y-1 ${
-                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
+                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#06080E] border-slate-800'
                               }`}>
                                 <span className="text-[9px] font-mono uppercase text-indigo-500 font-bold block">
                                   {lang === 'en' ? 'Step 1' : 'Paso 1'}
@@ -20693,7 +20693,7 @@ export default function PortalPage() {
 
                               {/* Step 2 */}
                               <div className={`p-3 rounded-2xl border space-y-1 ${
-                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#070A12] border-slate-800'
+                                theme === 'light' ? 'bg-slate-50 border-slate-200' : 'bg-[#06080E] border-slate-800'
                               }`}>
                                 <span className="text-[9px] font-mono uppercase text-cyan-500 font-bold block">
                                   {lang === 'en' ? 'Step 2' : 'Paso 2'}
@@ -26268,7 +26268,7 @@ export default function PortalPage() {
             {/* Modal Scrollable Body */}
             <div className="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1">
               {/* Context of the complaint */}
-              <div className="p-4 rounded-2xl bg-[#070A12] border border-red-500/30 space-y-2 text-xs">
+              <div className="p-4 rounded-2xl bg-[#06080E] border border-red-500/30 space-y-2 text-xs">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <span className="text-red-400 font-bold">{selectedFeedbackForRescue.rating}★</span>
@@ -26301,7 +26301,7 @@ export default function PortalPage() {
                     {aiRescueOptions.map((opt, idx) => (
                       <div
                         key={idx}
-                        className="p-5 rounded-2xl bg-[#070A12] border border-slate-800 hover:border-purple-500/50 space-y-3 transition group"
+                        className="p-5 rounded-2xl bg-[#06080E] border border-slate-800 hover:border-purple-500/50 space-y-3 transition group"
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-xs font-black text-purple-300 flex items-center gap-1.5">
@@ -26433,7 +26433,7 @@ export default function PortalPage() {
                 feedbacks.map((f) => (
                   <div
                     key={f.id}
-                    className="p-3.5 rounded-xl bg-[#070A12] border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs"
+                    className="p-3.5 rounded-xl bg-[#06080E] border border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs"
                   >
                     <div className="space-y-0.5">
                       <div className="font-bold text-white flex items-center gap-2">
@@ -26840,7 +26840,7 @@ export default function PortalPage() {
               </div>
 
               {/* 3. Enterprise Plan Accordion Note */}
-              <div className="p-3.5 rounded-xl border border-slate-800 bg-[#070A12] flex items-center justify-between flex-wrap gap-2 text-xs">
+              <div className="p-3.5 rounded-xl border border-slate-800 bg-[#06080E] flex items-center justify-between flex-wrap gap-2 text-xs">
                 <div className="space-y-0.5">
                   <span className="font-bold text-slate-200">
                     {lang === 'en' ? '🏢 Have 4 or more locations? Need custom integrations?' : '🏢 ¿Tienes 4 o más sedes o requieres soluciones corporativas?'}
@@ -27097,7 +27097,7 @@ export default function PortalPage() {
             {/* Matrix of Plans */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-left">
               {/* Básico */}
-              <div className="p-5 rounded-2xl bg-[#070A12] border border-slate-800 space-y-3 flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-[#06080E] border border-slate-800 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-400 uppercase">{t.modals.billing.basicName}</span>
@@ -27128,7 +27128,7 @@ export default function PortalPage() {
               </div>
 
               {/* Pro */}
-              <div className="p-5 rounded-2xl bg-[#070A12] border border-indigo-500/40 space-y-3 flex flex-col justify-between">
+              <div className="p-5 rounded-2xl bg-[#06080E] border border-indigo-500/40 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-indigo-400 uppercase">{t.modals.billing.proName}</span>
@@ -29442,7 +29442,7 @@ export default function PortalPage() {
                   </span>
                 </div>
 
-                <div className="flex-1 min-h-0 overflow-y-auto rounded-2xl border border-slate-800 bg-[#070A12]">
+                <div className="flex-1 min-h-0 overflow-y-auto rounded-2xl border border-slate-800 bg-[#06080E]">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-slate-900 uppercase text-[10px] text-slate-400 font-bold border-b border-slate-800 sticky top-0 z-10 shadow-sm">
                       <tr>

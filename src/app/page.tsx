@@ -792,7 +792,7 @@ export default function HomePage() {
       {/* ============================================================== */}
       <div className="fixed top-0 left-0 right-0 z-50 w-full shadow-2xl shadow-black/80 transition-all">
         {/* 1. TOP LIVE STATUS STRIP */}
-        <div className="bg-[#090D17]/95 backdrop-blur-xl border-b border-slate-800/80 px-4 sm:px-8 lg:px-12 py-1.5 sm:py-2 text-[11px] font-semibold text-slate-300">
+        <div className="bg-[#06080E]/95 backdrop-blur-xl border-b border-slate-800/80 px-4 sm:px-8 lg:px-12 py-1.5 sm:py-2 text-[11px] font-semibold text-slate-300">
           <div className="w-full max-w-[1700px] mx-auto flex items-center justify-between gap-4">
             <div className="flex items-center gap-2.5 overflow-hidden min-w-0">
               <span className="relative flex h-2 w-2 shrink-0">
@@ -973,19 +973,19 @@ export default function HomePage() {
 
             {/* Key Micro-Pillars */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 pt-2 max-w-3xl">
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0D121E] border border-slate-800 text-xs text-slate-200 shadow-md">
+              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0D1424] border border-slate-800 text-xs text-slate-200 shadow-md">
                 <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
                   <Star className="w-4 h-4 fill-emerald-400 text-emerald-400" />
                 </div>
                 <span><strong>{t.hero.pillar1}</strong></span>
               </div>
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0D121E] border border-slate-800 text-xs text-slate-200 shadow-md">
+              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0D1424] border border-slate-800 text-xs text-slate-200 shadow-md">
                 <div className="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center shrink-0">
                   <ShieldCheck className="w-4 h-4 text-rose-400" />
                 </div>
                 <span><strong>{t.hero.pillar2}</strong></span>
               </div>
-              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0D121E] border border-slate-800 text-xs text-slate-200 shadow-md">
+              <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#0D1424] border border-slate-800 text-xs text-slate-200 shadow-md">
                 <div className="w-8 h-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
                   <Database className="w-4 h-4 text-purple-400" />
                 </div>
@@ -1053,10 +1053,10 @@ export default function HomePage() {
               <div className="absolute -inset-1.5 bg-gradient-to-r from-amber-500/30 via-indigo-500/30 to-purple-500/30 rounded-[44px] blur-xl opacity-70" />
 
               {/* Physical Titanium Phone Frame */}
-              <div className="relative rounded-[40px] bg-[#0A0D16] border-[6px] border-[#22293A] shadow-2xl p-3.5 overflow-hidden">
+              <div className="relative rounded-[40px] bg-[#06080E] border-[6px] border-[#22293A] shadow-2xl p-3.5 overflow-hidden">
                 {/* Dynamic Island / Notch */}
                 <div className="w-24 h-4 bg-black rounded-full mx-auto mb-3 flex items-center justify-center">
-                  <div className="w-2 h-2 rounded-full bg-[#1A2234] ml-auto mr-2" />
+                  <div className="w-2 h-2 rounded-full bg-[#141B2D] ml-auto mr-2" />
                 </div>
 
                 {/* Smartphone Display Content */}
@@ -1122,7 +1122,7 @@ export default function HomePage() {
                         <p className="text-[10px] text-slate-300 leading-tight">
                           {t.phoneSim.path5Desc}
                         </p>
-                        <div className="p-2 rounded-xl bg-[#141E30] border border-slate-800 flex items-center justify-between">
+                        <div className="p-2 rounded-xl bg-[#141B2D] border border-slate-800 flex items-center justify-between">
                           <span className="text-[9px] text-amber-300 font-bold">{isEn ? '🎁 VIP House Giveaway' : '🎁 Sorteo VIP de la Casa'}</span>
                           <span className="text-[8px] bg-amber-500 text-slate-950 font-black px-1.5 py-0.5 rounded">{isEn ? 'Data Consent' : 'Habeas Data'}</span>
                         </div>
@@ -1156,7 +1156,7 @@ export default function HomePage() {
                               value={privateComment}
                               onChange={(e) => setPrivateComment(e.target.value)}
                               placeholder={t.phoneSim.path2Placeholder}
-                              className="w-full bg-[#121828] border border-slate-700 text-white text-[10px] rounded-lg p-2 outline-none focus:border-rose-400"
+                              className="w-full bg-[#141B2D] border border-slate-700 text-white text-[10px] rounded-lg p-2 outline-none focus:border-rose-400"
                             />
                             <button
                               type="button"
@@ -1209,6 +1209,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
       </section>
 
       {/* ============================================================== */}
@@ -1216,7 +1217,7 @@ export default function HomePage() {
       {/* ============================================================== */}
       {!tickerDismissed && (
         <div
-          className={`fixed bottom-5 left-5 z-50 max-w-sm bg-[#0E1322]/95 backdrop-blur-xl border border-slate-700/80 rounded-2xl p-3.5 shadow-2xl transition-all duration-700 transform ${
+          className={`fixed bottom-5 left-5 z-50 max-w-sm bg-[#0D1424]/95 backdrop-blur-xl border border-slate-700/80 rounded-2xl p-3.5 shadow-2xl transition-all duration-700 transform ${
             isTickerVisible
               ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto'
               : 'opacity-0 translate-y-6 scale-95 pointer-events-none'
@@ -1294,7 +1295,7 @@ export default function HomePage() {
         <div className="p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-[#0F172A] via-[#0B1120] to-[#060912] border-2 border-amber-500/40 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Video Slot 16:9 */}
           <div className="lg:col-span-7">
-            <div className="aspect-video w-full rounded-2xl bg-[#050811] border border-amber-500/40 overflow-hidden shadow-2xl">
+            <div className="aspect-video w-full rounded-2xl bg-[#06080E] border border-amber-500/40 overflow-hidden shadow-2xl">
               <video
                 src="/videos/prestigia-demo-principal.mp4"
                 poster="/videos/prestigia-demo-poster.png"
@@ -1307,7 +1308,7 @@ export default function HomePage() {
                     ? 'Prestigia Main Demo Video: 1-3 Stars Private Shield and 4-5 Stars Google Growth'
                     : 'Video Demo Principal de Prestigia: Protección 1-3 Estrellas y Crecimiento 4-5 Estrellas'
                 }
-                className="w-full h-full object-contain bg-[#050811]"
+                className="w-full h-full object-contain bg-[#06080E]"
               />
             </div>
           </div>
@@ -1347,6 +1348,76 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
+        {/* 2 Vertical 9:16 Animated Reels (30s Mobile-First Capsules) */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          <div className="p-5 rounded-3xl bg-[#0D1424] border border-slate-800 hover:border-amber-500/40 transition flex flex-col sm:flex-row items-center gap-5 shadow-xl">
+            <div className="w-full max-w-[200px] sm:w-[170px] shrink-0 aspect-[9/16] rounded-2xl bg-[#06080E] border border-amber-500/30 overflow-hidden shadow-lg">
+              <video
+                src="/videos/reel-05-prestigia-animado.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                onPlay={() => trackAction('play_reel_05_smart_qr')}
+                aria-label={
+                  isEn
+                    ? 'Smart QR 2-Way Flow in 30s: 1-3 Stars Private vs 4-5 Stars Google Maps'
+                    : 'Flujo Smart QR 2-Vías en 30s: 1-3 Estrellas Privado vs 4-5 Estrellas Google Maps'
+                }
+                className="w-full h-full object-cover bg-[#06080E]"
+              />
+            </div>
+            <div className="space-y-2.5 text-center sm:text-left">
+              <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30 inline-block">
+                {isEn ? '30s • SMART QR 2-WAY FLOW' : '30s • FLUJO SMART QR 2-VÍAS'}
+              </span>
+              <h3 className="text-base sm:text-lg font-black text-white leading-snug">
+                {isEn
+                  ? '1–3★ Private Shield vs. 4–5★ Google Maps'
+                  : 'Escudo 1–3★ en Privado vs. 4–5★ en Google Maps'}
+              </h3>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                {isEn
+                  ? 'Quick 30-second animated walkthrough showing how each scan protects your rating and boosts 5★ reviews.'
+                  : 'Resumen animado de 30 segundos que muestra cómo cada escaneo protege tu reputación y multiplica tus 5★.'}
+              </p>
+            </div>
+          </div>
+
+          <div className="p-5 rounded-3xl bg-[#0D1424] border border-slate-800 hover:border-emerald-500/40 transition flex flex-col sm:flex-row items-center gap-5 shadow-xl">
+            <div className="w-full max-w-[200px] sm:w-[170px] shrink-0 aspect-[9/16] rounded-2xl bg-[#06080E] border border-emerald-500/30 overflow-hidden shadow-lg">
+              <video
+                src="/videos/reel-06-clinicas-animado.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                onPlay={() => trackAction('play_reel_06_clinicas_ia')}
+                aria-label={
+                  isEn
+                    ? 'Clinics Case Study: Smart QR + 24/7 AI Assistant'
+                    : 'Caso Clínicas: Smart QR + Asistente IA 24/7'
+                }
+                className="w-full h-full object-cover bg-[#06080E]"
+              />
+            </div>
+            <div className="space-y-2.5 text-center sm:text-left">
+              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30 inline-block">
+                {isEn ? '30s • CLINICS & AI 24/7' : '30s • CASO CLÍNICAS + IA 24/7'}
+              </span>
+              <h3 className="text-base sm:text-lg font-black text-white leading-snug">
+                {isEn
+                  ? 'Clinics + Smart QR + 24/7 AI Assistant'
+                  : 'Clínicas + Smart QR + Asistente IA 24/7'}
+              </h3>
+              <p className="text-xs text-slate-300 leading-relaxed">
+                {isEn
+                  ? 'See how medical & dental clinics capture private feedback, publish 5★ trust, and reply automatically 24/7.'
+                  : 'Mira cómo clínicas y consultorios contienen quejas a tiempo, suman 5★ reales y responden con IA 24/7.'}
+              </p>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       {/* ============================================================== */}
@@ -1412,6 +1483,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
       </section>
 
       {/* ============================================================== */}
@@ -1441,7 +1513,7 @@ export default function HomePage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
-                <div className="p-3.5 rounded-2xl bg-[#0E1628]/80 border border-slate-800 text-xs text-slate-300 space-y-1">
+                <div className="p-3.5 rounded-2xl bg-[#0D1424]/80 border border-slate-800 text-xs text-slate-300 space-y-1">
                   <div className="flex items-center gap-2 text-cyan-300 font-bold">
                     <Activity className="w-4 h-4 text-cyan-400" />
                     <span>{t.auditorSection.diagLeak}</span>
@@ -1449,7 +1521,7 @@ export default function HomePage() {
                   <p className="text-slate-400">{t.auditorSection.diagLeakDesc}</p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#0E1628]/80 border border-slate-800 text-xs text-slate-300 space-y-1">
+                <div className="p-3.5 rounded-2xl bg-[#0D1424]/80 border border-slate-800 text-xs text-slate-300 space-y-1">
                   <div className="flex items-center gap-2 text-emerald-300 font-bold">
                     <ShieldCheck className="w-4 h-4 text-emerald-400" />
                     <span>{t.auditorSection.vulnIndex}</span>
@@ -1479,7 +1551,7 @@ export default function HomePage() {
 
             {/* Right Column: Auditor Card Mockup Preview */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-md p-6 rounded-3xl bg-[#090F1C] border-2 border-cyan-500/30 shadow-2xl space-y-4">
+              <div className="w-full max-w-md p-6 rounded-3xl bg-[#06080E] border-2 border-cyan-500/30 shadow-2xl space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-800">
                   <div className="flex items-center gap-2">
                     <div className="w-3 h-3 rounded-full bg-rose-500" />
@@ -1523,6 +1595,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
       </section>
 
       {/* ============================================================== */}
@@ -1541,7 +1614,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#0D1322] border-2 border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-[#0D1424] border-2 border-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
           {/* Sliders Input Controls (7 cols) */}
           <div className="lg:col-span-7 space-y-8">
             {/* Slider 1: Clientes Atendidos por Mes */}
@@ -1599,7 +1672,7 @@ export default function HomePage() {
             </div>
 
             {/* Context Info Box */}
-            <div className="p-4 rounded-2xl bg-[#141A28] border border-slate-700/80 text-xs text-slate-300 space-y-1.5">
+            <div className="p-4 rounded-2xl bg-[#141B2D] border border-slate-700/80 text-xs text-slate-300 space-y-1.5">
               <p className="font-semibold text-white flex items-center gap-1.5">
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0" />
                 {isEn ? 'Industry Data (Harvard Business Review & BrightLocal):' : 'Dato de la industria (Harvard Business Review & BrightLocal):'}
@@ -1884,7 +1957,7 @@ export default function HomePage() {
 
               <div className="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800 text-center">
                 {activeNiche.metrics.map((m, idx) => (
-                  <div key={idx} className="p-3 rounded-xl bg-[#141A28] border border-slate-800">
+                  <div key={idx} className="p-3 rounded-xl bg-[#141B2D] border border-slate-800">
                     <p className="text-lg font-black text-amber-400 font-mono">{m.val}</p>
                     <p className="text-[10px] text-slate-400 mt-0.5">{m.label}</p>
                   </div>
@@ -1894,7 +1967,7 @@ export default function HomePage() {
 
             {/* Right Mini Graphic Representation */}
             <div className="lg:col-span-5 flex flex-col items-center justify-center">
-              <div className="p-6 rounded-3xl bg-[#141C30] border border-slate-700/80 shadow-xl w-full text-center space-y-4">
+              <div className="p-6 rounded-3xl bg-[#141B2D] border border-slate-700/80 shadow-xl w-full text-center space-y-4">
                 <div className="w-16 h-16 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-400 mx-auto flex items-center justify-center text-3xl">
                   {activeNiche.icon}
                 </div>
@@ -1903,7 +1976,7 @@ export default function HomePage() {
                   <p className="text-[11px] text-slate-400 mt-1">{activeNiche.qrDemoText}</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#090D18] border border-slate-800 flex items-center justify-center gap-2">
+                <div className="p-4 rounded-2xl bg-[#06080E] border border-slate-800 flex items-center justify-center gap-2">
                   <QrCode className="w-12 h-12 text-white" />
                   <div className="text-left">
                     <p className="text-[10px] font-bold text-emerald-400">{t.niches.activeSmartQr}</p>
@@ -1926,6 +1999,7 @@ export default function HomePage() {
             </div>
           </div>
         </div>
+
       </section>
 
       {/* ============================================================== */}
@@ -1944,7 +2018,7 @@ export default function HomePage() {
           </p>
 
           {/* Interactive Switcher */}
-          <div className="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-[#0E1322] border border-slate-700 mt-6">
+          <div className="inline-flex items-center gap-2 p-1.5 rounded-2xl bg-[#0D1424] border border-slate-700 mt-6">
             <button
               type="button"
               onClick={() => setComparisonMode('without')}
@@ -1983,7 +2057,7 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
               {t.comparison.withoutCards.map((card, idx) => (
-                <div key={idx} className="p-5 rounded-2xl bg-[#141A28] border border-rose-500/20">
+                <div key={idx} className="p-5 rounded-2xl bg-[#141B2D] border border-rose-500/20">
                   <p className="text-2xl font-mono font-black text-rose-400">{card.val}</p>
                   <p className="text-xs font-bold text-white mt-1">{card.title}</p>
                   <p className="text-[11px] text-slate-400 mt-1">{card.desc}</p>
@@ -2003,7 +2077,7 @@ export default function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
               {t.comparison.withCards.map((card, idx) => (
-                <div key={idx} className="p-5 rounded-2xl bg-[#141E30] border border-emerald-500/30">
+                <div key={idx} className="p-5 rounded-2xl bg-[#141B2D] border border-emerald-500/30">
                   <p className="text-2xl font-mono font-black text-emerald-400">{card.val}</p>
                   <p className="text-xs font-bold text-white mt-1">{card.title}</p>
                   <p className="text-[11px] text-slate-300 mt-1">{card.desc}</p>
@@ -2067,7 +2141,84 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </section>
+
+
+        {/* B2B Qualification Block: Who Prestigia is / isn't for */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="p-6 rounded-3xl bg-[#0D1424] border border-emerald-500/30 space-y-3">
+            <div className="flex items-center gap-2.5">
+              <span className="w-7 h-7 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+                <Check className="w-4 h-4" />
+              </span>
+              <h3 className="text-sm sm:text-base font-black text-white">
+                {isEn ? 'Prestigia IS for your business if:' : 'Prestigia SÍ es para tu negocio si:'}
+              </h3>
+            </div>
+            <ul className="space-y-2 text-xs text-slate-300">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <span>
+                  {isEn
+                    ? 'You run a physical venue (restaurant, clinic, hotel, salon, workshop, or retail) and serve real customers daily.'
+                    : 'Tienes un negocio físico (restaurante, clínica, hotel, estética, taller o comercio) con atención directa al público.'}
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <span>
+                  {isEn
+                    ? 'You want to stop 1★–3★ complaints before they become public on Google Maps and turn happy clients into 5★ reviews.'
+                    : 'Quieres frenar quejas de 1★ a 3★ antes de que salgan a Google Maps y convertir clientes felices en reseñas 5★.'}
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <span>
+                  {isEn
+                    ? 'You want an operating system (not just PDF guides or courses) that builds your own VIP customer database.'
+                    : 'Buscas un sistema operando todos los días (no solo cursos o guías PDF) que construya tu base propia de clientes VIP.'}
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="p-6 rounded-3xl bg-[#0D1424] border border-rose-500/25 space-y-3">
+            <div className="flex items-center gap-2.5">
+              <span className="w-7 h-7 rounded-xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400">
+                <X className="w-4 h-4" />
+              </span>
+              <h3 className="text-sm sm:text-base font-black text-white">
+                {isEn ? 'Prestigia is NOT for you if:' : 'Prestigia NO es para ti si:'}
+              </h3>
+            </div>
+            <ul className="space-y-2 text-xs text-slate-400">
+              <li className="flex items-start gap-2">
+                <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <span>
+                  {isEn
+                    ? 'You want to buy fake reviews or bots (Prestigia only channels real on-site customer experiences).'
+                    : 'Buscas comprar reseñas falsas o bots (Prestigia solo canaliza experiencias reales de clientes en tu local).'}
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <span>
+                  {isEn
+                    ? 'You have no local customers or Google Business Profile and are only looking for a "get-rich-quick" course.'
+                    : 'No tienes negocio ni ficha en Google Maps y solo buscas un curso teórico para "hacer dinero rápido".'}
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <X className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+                <span>
+                  {isEn
+                    ? 'You are unwilling to resolve private complaints when the system alerts your team in real time.'
+                    : 'No estás dispuesto a atender internamente las alertas privadas cuando un cliente reporta una inconformidad.'}
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>      </section>
 
       {/* ============================================================== */}
       {/* 9. CASOS DE ÉXITO REALES CON RESULTADOS (CARRUSEL INTERACTIVO INTERNACIONAL) */}
@@ -2103,7 +2254,7 @@ export default function HomePage() {
             {[...successCases, ...successCases].map((c, idx) => (
               <div
                 key={`${c.id}-${idx}`}
-                className="w-[340px] sm:w-[410px] shrink-0 p-7 rounded-3xl bg-[#0D1424] border border-slate-800 hover:border-amber-500/50 hover:bg-[#11192e] transition-all duration-300 shadow-xl flex flex-col justify-between cursor-default group/card"
+                className="w-[340px] sm:w-[410px] shrink-0 p-7 rounded-3xl bg-[#0D1424] border border-slate-800 hover:border-amber-500/50 hover:bg-[#141B2D] transition-all duration-300 shadow-xl flex flex-col justify-between cursor-default group/card"
               >
                 <div>
                   {/* Top Strip: Emoji + Country Flag + Category Badge */}
@@ -2175,8 +2326,8 @@ export default function HomePage() {
         </div>
 
         {/* Portal General Overview Banner */}
-        <div className="max-w-5xl mx-auto mb-10 rounded-2xl bg-[#090D17] border border-indigo-500/30 overflow-hidden shadow-2xl">
-          <div className="px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between text-[11px] font-bold text-indigo-300 bg-[#0D1322]">
+        <div className="max-w-5xl mx-auto mb-10 rounded-2xl bg-[#06080E] border border-indigo-500/30 overflow-hidden shadow-2xl">
+          <div className="px-4 py-2.5 border-b border-slate-800/80 flex items-center justify-between text-[11px] font-bold text-indigo-300 bg-[#0D1424]">
             <span>
               {isEn
                 ? 'B2B Portal Overview • Real-Time Command Center'
@@ -2188,9 +2339,9 @@ export default function HomePage() {
             src="/images/tour/00-portal-general.png"
             alt={isEn ? 'Prestigia B2B Portal General Overview' : 'Vista General del Portal B2B Prestigia'}
             loading="lazy"
-            className="w-full h-auto block bg-[#050811]"
+            className="w-full h-auto block bg-[#06080E]"
           />
-          <div className="px-5 py-3.5 border-t border-slate-800/80 bg-[#0B101D] text-xs sm:text-sm text-slate-300 leading-relaxed">
+          <div className="px-5 py-3.5 border-t border-slate-800/80 bg-[#0D1424] text-xs sm:text-sm text-slate-300 leading-relaxed">
             {isEn
               ? 'Live executive command center: shows priority alerts for pending Google reviews and private complaints, real-time daily activity, average rating (4.9★), total complaints neutralized before reaching Google Maps, and direct access to Multi-Branch & TV Wallboard views.'
               : 'Centro de control ejecutivo en tiempo real: muestra alertas prioritarias de reseñas en Google y quejas privadas por atender, actividad diaria en vivo, calificación promedio (4.9★), total de quejas neutralizadas sin ir a Google Maps y acceso directo a Multisede y Pantalla TV.'}
@@ -2213,7 +2364,7 @@ export default function HomePage() {
                 className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 cursor-pointer ${
                   isActive
                     ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 scale-105'
-                    : 'bg-[#0E1424] text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700'
+                    : 'bg-[#0D1424] text-slate-400 border border-slate-800 hover:text-white hover:border-slate-700'
                 }`}
               >
                 <ModIcon className="w-3.5 h-3.5 shrink-0" />
@@ -2249,17 +2400,17 @@ export default function HomePage() {
               </p>
 
               {/* Module Real Screenshot Showcase */}
-              <div className="w-full rounded-2xl bg-[#050811] border border-indigo-500/40 overflow-hidden shadow-xl">
+              <div className="w-full rounded-2xl bg-[#06080E] border border-indigo-500/40 overflow-hidden shadow-xl">
                 <img
                   src={mod.image}
                   alt={mod.title}
                   loading="lazy"
-                  className="w-full h-auto block bg-[#050811]"
+                  className="w-full h-auto block bg-[#06080E]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-2xl bg-[#090D17] border border-slate-800 text-xs space-y-1.5">
+                <div className="p-4 rounded-2xl bg-[#06080E] border border-slate-800 text-xs space-y-1.5">
                   <div className="text-emerald-400 font-bold flex items-center gap-1.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                     <span>{t.tour.ownerBenefit}</span>
@@ -2267,7 +2418,7 @@ export default function HomePage() {
                   <p className="text-slate-300 leading-relaxed">{mod.benefit}</p>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#090D17] border border-slate-800 text-xs space-y-1.5">
+                <div className="p-4 rounded-2xl bg-[#06080E] border border-slate-800 text-xs space-y-1.5">
                   <div className="text-amber-400 font-bold flex items-center gap-1.5">
                     <Sparkles className="w-4 h-4 text-amber-400" />
                     <span>{t.tour.profitTip}</span>
@@ -2785,7 +2936,7 @@ export default function HomePage() {
             return (
               <div
                 key={index}
-                className="rounded-2xl bg-[#0D1322] border border-slate-800 transition-all overflow-hidden"
+                className="rounded-2xl bg-[#0D1424] border border-slate-800 transition-all overflow-hidden"
               >
                 <button
                   type="button"
@@ -2877,7 +3028,7 @@ export default function HomePage() {
                     value={leadForm.fullName}
                     onChange={(e) => setLeadForm({ ...leadForm, fullName: e.target.value })}
                     placeholder={isEn ? 'e.g. John Miller' : 'Ej: Carlos Gómez'}
-                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none transition"
+                    className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none transition"
                   />
                 </div>
 
@@ -2892,7 +3043,7 @@ export default function HomePage() {
                     value={leadForm.businessName}
                     onChange={(e) => setLeadForm({ ...leadForm, businessName: e.target.value })}
                     placeholder={isEn ? 'e.g. The Artisan Burger Co.' : 'Ej: La Burguesía Artesanal'}
-                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none transition"
+                    className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none transition"
                   />
                 </div>
               </div>
@@ -2915,7 +3066,7 @@ export default function HomePage() {
                         customCity: '',
                       });
                     }}
-                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
+                    className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
                   >
                     {Object.keys(COUNTRY_CITIES_MAP).map((countryName) => (
                       <option key={countryName} value={countryName}>
@@ -2935,7 +3086,7 @@ export default function HomePage() {
                       <select
                         value={leadForm.city}
                         onChange={(e) => setLeadForm({ ...leadForm, city: e.target.value })}
-                        className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
+                        className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
                       >
                         {(COUNTRY_CITIES_MAP[leadForm.country] || []).map((cityName) => (
                           <option key={cityName} value={cityName}>
@@ -2953,7 +3104,7 @@ export default function HomePage() {
                           value={leadForm.customCity}
                           onChange={(e) => setLeadForm({ ...leadForm, customCity: e.target.value })}
                           placeholder={isEn ? 'Type your city...' : 'Escribe tu ciudad...'}
-                          className="w-full bg-[#141A26] border border-amber-500/50 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-2.5 outline-none transition"
+                          className="w-full bg-[#141B2D] border border-amber-500/50 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-2.5 outline-none transition"
                         />
                       )}
                     </div>
@@ -2964,7 +3115,7 @@ export default function HomePage() {
                       value={leadForm.customCity}
                       onChange={(e) => setLeadForm({ ...leadForm, customCity: e.target.value })}
                       placeholder={isEn ? 'Country & City...' : 'Escribe tu país y ciudad...'}
-                      className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none transition"
+                      className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none transition"
                     />
                   )}
                 </div>
@@ -2979,7 +3130,7 @@ export default function HomePage() {
                   <select
                     value={leadForm.category}
                     onChange={(e) => setLeadForm({ ...leadForm, category: e.target.value })}
-                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
+                    className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
                   >
                     {PRESTIGIA_NICHES.map((n) => (
                       <option key={n.id} value={n.label}>
@@ -3000,7 +3151,7 @@ export default function HomePage() {
                   <select
                     value={leadForm.branchCount}
                     onChange={(e) => setLeadForm({ ...leadForm, branchCount: e.target.value })}
-                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
+                    className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
                   >
                     <option value="Independiente">{isEn ? 'Independent Professional ($35/mo)' : 'Profesional Independiente ($35/mes)'}</option>
                     <option value="1">{isEn ? '1 Venue — Pro Plan ($59/mo)' : '1 Sede — Plan Pro ($59/mes)'}</option>
@@ -3022,7 +3173,7 @@ export default function HomePage() {
                   value={leadForm.phone}
                   onChange={(e) => setLeadForm({ ...leadForm, phone: e.target.value })}
                   placeholder="+57 300 123 4567 / +1 305 123 4567"
-                  className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none font-mono transition"
+                  className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none font-mono transition"
                 />
               </div>
 
@@ -3037,7 +3188,7 @@ export default function HomePage() {
                   <select
                     value={leadForm.preferredTime}
                     onChange={(e) => setLeadForm({ ...leadForm, preferredTime: e.target.value })}
-                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
+                    className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
                   >
                     <option value="Mañana (9:00 AM - 12:00 PM)">{isEn ? 'Morning (9:00 AM - 12:00 PM)' : 'Mañana (9:00 AM - 12:00 PM)'}</option>
                     <option value="Tarde (2:00 PM - 6:00 PM)">{isEn ? 'Afternoon (2:00 PM - 6:00 PM)' : 'Tarde (2:00 PM - 6:00 PM)'}</option>
@@ -3055,7 +3206,7 @@ export default function HomePage() {
                   <select
                     value={leadForm.primaryGoal}
                     onChange={(e) => setLeadForm({ ...leadForm, primaryGoal: e.target.value })}
-                    className="w-full bg-[#141A26] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
+                    className="w-full bg-[#141B2D] border border-slate-700 focus:border-amber-400 text-white text-xs rounded-xl px-4 py-3 outline-none cursor-pointer transition"
                   >
                     <option value="Aumentar clientes y reseñas 5★ en Google Maps">{isEn ? 'Grow customers and 5★ reviews on Google Maps' : 'Aumentar clientes y 5★ en Google Maps'}</option>
                     <option value="Frenar quejas privadas antes de que salgan a internet">{isEn ? 'Contain private complaints before the web' : 'Frenar quejas privadas antes de internet'}</option>
@@ -3097,7 +3248,7 @@ export default function HomePage() {
       {/* ============================================================== */}
       {/* 13. FOOTER CORPORATIVO */}
       {/* ============================================================== */}
-      <footer className="border-t border-slate-800/80 py-14 px-6 sm:px-12 lg:px-20 bg-[#05070B] text-slate-400 text-xs">
+      <footer className="border-t border-slate-800/80 py-14 px-6 sm:px-12 lg:px-20 bg-[#06080E] text-slate-400 text-xs">
         <div className="max-w-[1700px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <PrestigiaIcon className="w-8 h-8 text-white" />

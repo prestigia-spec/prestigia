@@ -252,7 +252,7 @@ export default function MasterclassPlanesPage() {
         </section>
 
         {/* SECTION 1: MASTER COMPARISON TABLE */}
-        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#090D17] border border-slate-800">
+        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#06080E] border border-slate-800">
           <div className="flex items-center justify-between flex-wrap gap-2">
             <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
               <Award className="w-4 h-4" />
@@ -511,7 +511,7 @@ export default function MasterclassPlanesPage() {
         </section>
 
         {/* SECTION 2: THE 5 OPERATIONAL PRODUCTION TABS */}
-        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#090D17] border border-slate-800 page-break-before">
+        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#06080E] border border-slate-800 page-break-before">
           <div className="flex items-center gap-2 text-indigo-400 font-bold text-xs uppercase tracking-wider">
             <Building2 className="w-4 h-4" />
             <span>{isEn ? '2. The 5 Monetizable & High-Closing Engines in Local Studio' : '2. Las 5 Herramientas de Producción & Cierre en Local Studio'}</span>
@@ -611,7 +611,7 @@ export default function MasterclassPlanesPage() {
         </section>
 
         {/* MARKET COST REALITY COMPARISON */}
-        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#090D17] border border-amber-500/30">
+        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#06080E] border border-amber-500/30">
           <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
             <Coins className="w-4 h-4 text-amber-400" />
             <span>{isEn ? 'Market Cost Reality: Traditional Agency Software vs. Local Studio' : 'Realidad de Costos en el Mercado: Software de Agencia Tradicional vs. Local Studio'}</span>

@@ -7195,7 +7195,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
   // =============================================================
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white relative overflow-hidden">
+      <div className="min-h-screen bg-[#06080E] text-slate-100 flex flex-col font-sans selection:bg-amber-500/25 selection:text-amber-200 relative overflow-hidden">
         {/* Subtle Ambient Background Mesh (Clean & Secure) */}
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute -top-40 -left-40 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl" />
@@ -7212,7 +7212,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
         )}
 
         {/* Top Header */}
-        <header className="border-b border-slate-800/80 px-4 sm:px-8 py-3.5 flex items-center justify-between relative z-10 backdrop-blur-md bg-slate-950/80">
+        <header className="border-b border-slate-800/80 px-4 sm:px-8 py-3.5 flex items-center justify-between relative z-10 backdrop-blur-md bg-[#06080E]/80">
           <div className="flex items-center gap-3">
             <PrestigiaIcon className="w-8 h-8 drop-shadow-md shrink-0" />
             <div className="flex flex-col">
@@ -7305,7 +7305,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                       ? 'bg-gradient-to-r from-purple-950/70 via-slate-900 to-purple-950/40 border-purple-500/50 shadow-lg shadow-purple-500/10'
                       : detectedLoginUser.accountType === 'internal_advisor'
                       ? 'bg-gradient-to-r from-indigo-950/70 via-slate-900 to-indigo-950/40 border-indigo-500/50 shadow-lg shadow-indigo-500/10'
-                      : 'bg-slate-950/80 border-slate-800'
+                      : 'bg-[#06080E]/80 border-slate-800'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -7417,7 +7417,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
   // AUTHENTICATED WORKSPACE (ONLY MOUNTED & RENDERED FOR LOGGED-IN USERS)
   // =============================================================
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white print:bg-white print:text-slate-900 print:min-h-0 print:p-0 print:m-0">
+    <div className="min-h-screen bg-[#06080E] text-slate-100 flex flex-col font-sans selection:bg-amber-500/25 selection:text-amber-200 print:bg-white print:text-slate-900 print:min-h-0 print:p-0 print:m-0">
       {/* Print Stylesheet for Pristine White Corporate Dossiers */}
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
@@ -8538,7 +8538,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
                     {/* Preview 3-Pilares Entregables */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-left max-w-xl mx-auto">
-                      <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+                      <div className="p-3.5 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-1">
                         <div className="flex items-center gap-1.5">
                           <span className="text-base">🏷️</span>
                           <span className="text-xs font-black text-slate-200">{isEn ? 'Google Taxonomy' : 'Categorías Secretas'}</span>
@@ -8548,7 +8548,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         </p>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+                      <div className="p-3.5 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-1">
                         <div className="flex items-center gap-1.5">
                           <span className="text-base">📝</span>
                           <span className="text-xs font-black text-slate-200">{isEn ? 'Anti-Ban Copy' : 'Copy 745 Caracteres'}</span>
@@ -8558,7 +8558,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         </p>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+                      <div className="p-3.5 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-1">
                         <div className="flex items-center gap-1.5">
                           <span className="text-base">📑</span>
                           <span className="text-xs font-black text-slate-200">{isEn ? 'Client PDF Dossier' : 'Dossier PDF Cliente'}</span>
@@ -8783,7 +8783,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
                       {/* 2 Rutas Operativas Claras */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-                        <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-blue-500/30 space-y-2">
+                        <div className="p-3.5 rounded-2xl bg-[#06080E]/90 border border-blue-500/30 space-y-2">
                           <div className="flex items-center gap-2">
                             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
                             <strong className="text-white text-xs font-black">
@@ -8810,7 +8810,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                           )}
                         </div>
 
-                        <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-indigo-500/30 space-y-2">
+                        <div className="p-3.5 rounded-2xl bg-[#06080E]/90 border border-indigo-500/30 space-y-2">
                           <div className="flex items-center gap-2">
                             <ShieldCheck className="w-4 h-4 text-indigo-400 shrink-0" />
                             <strong className="text-white text-xs font-black">
@@ -9101,15 +9101,15 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         {createGeneratedData.verificationGuide.overview}
                       </p>
                       <div className="space-y-2 text-xs">
-                        <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                        <div className="p-2.5 rounded-xl bg-[#06080E]/80 border border-slate-800">
                           <strong className="text-amber-400 block mb-0.5">{isEn ? 'Take 1 (Exterior):' : 'Toma 1 (Exterior):'}</strong>
                           <span className="text-slate-300 text-[11px]">{createGeneratedData.verificationGuide.cameraTake1}</span>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                        <div className="p-2.5 rounded-xl bg-[#06080E]/80 border border-slate-800">
                           <strong className="text-indigo-300 block mb-0.5">{isEn ? 'Take 2 (Access / Street):' : 'Toma 2 (Acceso):'}</strong>
                           <span className="text-slate-300 text-[11px]">{createGeneratedData.verificationGuide.cameraTake2}</span>
                         </div>
-                        <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800">
+                        <div className="p-2.5 rounded-xl bg-[#06080E]/80 border border-slate-800">
                           <strong className="text-emerald-400 block mb-0.5">{isEn ? 'Take 3 (Interior & Billing Tools):' : 'Toma 3 (Interior y Facturación):'}</strong>
                           <span className="text-slate-300 text-[11px]">{createGeneratedData.verificationGuide.cameraTake3}</span>
                         </div>
@@ -10037,7 +10037,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
                 {/* Scanned Listing Profile Card (If recognized) */}
                 {auditScannedListing && (
-                  <div className={`p-3.5 rounded-2xl bg-slate-950/80 border space-y-2.5 animate-in fade-in duration-300 ${auditScannedListing.extractedFrom === 'google_live' ? 'border-emerald-500/40' : 'border-amber-500/40'}`}>
+                  <div className={`p-3.5 rounded-2xl bg-[#06080E]/80 border space-y-2.5 animate-in fade-in duration-300 ${auditScannedListing.extractedFrom === 'google_live' ? 'border-emerald-500/40' : 'border-amber-500/40'}`}>
                     <div className="flex items-center justify-between gap-2">
                       {auditScannedListing.extractedFrom === 'google_live' ? (
                         <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
@@ -10268,7 +10268,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
                     {/* Preview 3-Pilares Entregables de la Auditoría */}
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-left max-w-xl mx-auto">
-                      <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+                      <div className="p-3.5 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-1">
                         <div className="flex items-center gap-1.5">
                           <span className="text-base">🔬</span>
                           <span className="text-xs font-black text-slate-200">{isEn ? 'Algorithm Health' : 'Salud Algorítmica'}</span>
@@ -10278,7 +10278,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         </p>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+                      <div className="p-3.5 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-1">
                         <div className="flex items-center gap-1.5">
                           <span className="text-base">📊</span>
                           <span className="text-xs font-black text-slate-200">{isEn ? 'Reputation Rescue' : 'Rescate de Reseñas'}</span>
@@ -10288,7 +10288,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         </p>
                       </div>
 
-                      <div className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-1">
+                      <div className="p-3.5 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-1">
                         <div className="flex items-center gap-1.5">
                           <span className="text-base">💼</span>
                           <span className="text-xs font-black text-slate-200">{isEn ? 'Closing Playbook' : 'Guión & Cierre'}</span>
@@ -10644,7 +10644,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                           {/* Grid: Left = Histogram, Right = Rescue Calculator */}
                           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
                             {/* LEFT: Histogram */}
-                            <div className="lg:col-span-5 p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+                            <div className="lg:col-span-5 p-4 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-3">
                               <div className="flex items-center justify-between">
                                 <span className="text-xs font-black text-white uppercase tracking-wider flex items-center gap-1.5">
                                   <BarChart3 className="w-3.5 h-3.5 text-indigo-400" />
@@ -11771,7 +11771,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                 {rescueScannedListing ? (
                   <div className="space-y-3 animate-in fade-in">
                     {/* Tarjeta de Ficha Reconocida en Google Maps */}
-                    <div className="p-3.5 rounded-2xl bg-slate-950/90 border border-emerald-500/40 space-y-2">
+                    <div className="p-3.5 rounded-2xl bg-[#06080E]/90 border border-emerald-500/40 space-y-2">
                       <div className="flex items-center justify-between">
                         <span className="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3 text-emerald-400" />
@@ -14044,7 +14044,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                       </p>
 
                       {/* Google Official SLA & Estimated Resolution Window */}
-                      <div className="p-3 rounded-2xl bg-slate-950/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                      <div className="p-3 rounded-2xl bg-[#06080E]/90 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
                         <div className="flex items-center gap-2 text-slate-300">
                           <Clock className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                           <span>
@@ -14070,7 +14070,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                     </div>
 
                     {/* Appeal CRM Lifecycle Resolution Panel */}
-                    <div className="p-4 rounded-3xl bg-slate-950/90 border border-slate-800 space-y-3 shadow-xl print:hidden">
+                    <div className="p-4 rounded-3xl bg-[#06080E]/90 border border-slate-800 space-y-3 shadow-xl print:hidden">
                       {appealCaseStatus === 'won' ? (
                         <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/80 via-slate-900 to-emerald-950/40 border border-emerald-500/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                           <div className="flex items-center gap-3">
@@ -14554,7 +14554,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                           {isEn ? 'Client Presentation Pitch:' : 'Pitch de Presentación al Cliente:'}
                         </span>
-                        <div className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 italic leading-relaxed">
+                        <div className="p-3 rounded-2xl bg-[#06080E]/80 border border-slate-800 text-xs text-slate-300 italic leading-relaxed">
                           {activeAppealDossier.commercialScript.closingPitch}
                         </div>
                       </div>
@@ -14563,7 +14563,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider block">
                           {isEn ? 'Objection Handling: "Do you guarantee Google will remove it 100%?"' : 'Manejo de la Objeción: "¿Y me garantizan que Google la borre sí o sí?"'}
                         </span>
-                        <div className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs text-slate-300 leading-relaxed font-sans whitespace-pre-wrap">
+                        <div className="p-3 rounded-2xl bg-[#06080E]/80 border border-slate-800 text-xs text-slate-300 leading-relaxed font-sans whitespace-pre-wrap">
                           {activeAppealDossier.commercialScript.clientObjectionHandling}
                         </div>
                       </div>
@@ -14611,7 +14611,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
                       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         {/* Paso 1 */}
-                        <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2 relative overflow-hidden">
+                        <div className="p-4 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-2 relative overflow-hidden">
                           <div className="w-7 h-7 rounded-xl bg-rose-500/20 text-rose-400 font-mono font-black text-xs flex items-center justify-center border border-rose-500/40">
                             1
                           </div>
@@ -14630,7 +14630,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         </div>
 
                         {/* Paso 2 */}
-                        <div className="p-4 rounded-2xl bg-slate-950/80 border border-indigo-500/40 space-y-2 relative overflow-hidden">
+                        <div className="p-4 rounded-2xl bg-[#06080E]/80 border border-indigo-500/40 space-y-2 relative overflow-hidden">
                           <div className="w-7 h-7 rounded-xl bg-indigo-500/20 text-indigo-400 font-mono font-black text-xs flex items-center justify-center border border-indigo-500/40">
                             2
                           </div>
@@ -14651,7 +14651,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         </div>
 
                         {/* Paso 3 */}
-                        <div className="p-4 rounded-2xl bg-slate-950/80 border border-emerald-500/40 space-y-2 relative overflow-hidden">
+                        <div className="p-4 rounded-2xl bg-[#06080E]/80 border border-emerald-500/40 space-y-2 relative overflow-hidden">
                           <div className="w-7 h-7 rounded-xl bg-emerald-500/20 text-emerald-400 font-mono font-black text-xs flex items-center justify-center border border-emerald-500/40">
                             3
                           </div>
@@ -15390,7 +15390,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                   {/* Grilla: Radiografía de Búsquedas vs Costo de la Invisibilidad */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     {/* Tarjeta 1: Demanda Local Oculta */}
-                    <div className="p-6 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-4">
+                    <div className="p-6 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-4">
                       <div className="flex items-center gap-2 text-emerald-400 font-black text-sm uppercase tracking-wide">
                         <TrendingUp className="w-5 h-5 text-emerald-400" />
                         <span>{isEn ? 'Local Monthly Demand in Zone' : '1. Demanda Mensual en tu Zona'}</span>
@@ -15423,7 +15423,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                     </div>
 
                     {/* Tarjeta 2: Costo de la Invisibilidad */}
-                    <div className="p-6 rounded-2xl bg-slate-950/80 border border-rose-950/60 space-y-4">
+                    <div className="p-6 rounded-2xl bg-[#06080E]/80 border border-rose-950/60 space-y-4">
                       <div className="flex items-center gap-2 text-rose-400 font-black text-sm uppercase tracking-wide">
                         <AlertTriangle className="w-5 h-5 text-rose-400" />
                         <span>{isEn ? 'Cost of Invisibility (Lost Revenue)' : '2. El Costo Oculto de la Invisibilidad'}</span>
@@ -15475,7 +15475,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                   {/* Entregables Oficiales & Propuesta Económica */}
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                     {/* Entregables */}
-                    <div className="p-6 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-3">
+                    <div className="p-6 rounded-2xl bg-[#06080E]/80 border border-slate-800 space-y-3">
                       <div className="flex items-center gap-2 text-amber-400 font-black text-sm uppercase">
                         <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                         <span>{isEn ? 'Official Deliverables Package' : '4. Lo que entregamos llave en mano:'}</span>
@@ -16079,7 +16079,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
                       {/* Datos del Cliente / Contratante (Quién Solicita y Paga) */}
                       {(d.contactName || d.contactCompany || d.contactPhone || d.contactEmail) && (
-                        <div className="p-2.5 rounded-2xl bg-slate-950/90 border border-indigo-500/30 text-[11px] space-y-1">
+                        <div className="p-2.5 rounded-2xl bg-[#06080E]/90 border border-indigo-500/30 text-[11px] space-y-1">
                           <div className="flex items-center justify-between">
                             <span className="font-black text-indigo-300 flex items-center gap-1.5">
                               <User className="w-3.5 h-3.5 text-indigo-400" />
@@ -16212,7 +16212,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
                       {/* Critical gap note if present */}
                       {d.data?.criticalGaps && d.data.criticalGaps.length > 0 && (
-                        <p className="text-[11px] text-slate-400 bg-slate-950/80 p-2.5 rounded-xl border border-slate-800/80 line-clamp-2">
+                        <p className="text-[11px] text-slate-400 bg-[#06080E]/80 p-2.5 rounded-xl border border-slate-800/80 line-clamp-2">
                           ⚠️ {d.data.criticalGaps[0]}
                         </p>
                       )}
@@ -17225,7 +17225,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                       className={`p-5 rounded-3xl border flex flex-col justify-between space-y-4 shadow-xl transition group ${
                         adv.active
                           ? 'bg-slate-900 border-slate-800 hover:border-amber-400/50'
-                          : 'bg-slate-950/80 border-rose-950/60 opacity-80'
+                          : 'bg-[#06080E]/80 border-rose-950/60 opacity-80'
                       }`}
                     >
                       <div className="space-y-3.5">
@@ -17440,7 +17440,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         </div>
 
                         {/* Resumen de Producción Parejo */}
-                        <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] space-y-1.5">
+                        <div className="p-2.5 rounded-xl bg-[#06080E]/80 border border-slate-800 text-[11px] space-y-1.5">
                           <div className="flex items-center justify-between font-bold">
                             <span className="text-slate-400">{isEn ? 'Production Record:' : 'Fichas Realizadas:'}</span>
                             <span className="font-black text-amber-300 font-mono">
@@ -17473,7 +17473,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
                         {/* Monitor de Topes & Consumo de IA este Mes */}
                         {!isFounder && (
-                          <div className="p-2.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5 text-[11px]">
+                          <div className="p-2.5 rounded-xl bg-[#06080E]/90 border border-slate-800 space-y-1.5 text-[11px]">
                             <div className="flex items-center justify-between font-bold">
                               <span className="text-amber-400 flex items-center gap-1 text-[10.5px]">
                                 <Zap className="w-3 h-3 text-amber-400" />
@@ -18445,7 +18445,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                         </div>
                       )}
 
-                      <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-[10.5px] flex items-center justify-between">
+                      <div className="p-2.5 rounded-xl bg-[#06080E]/80 border border-slate-800 text-[10.5px] flex items-center justify-between">
                         <span className="text-slate-400">Modalidad:</span>
                         <span className="font-bold text-amber-300 uppercase">
                           {d.mode === 'create'
@@ -18613,7 +18613,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
               const effTools = (viewingAdvisorWorks.maxToolsMonthly ?? 10) + (viewingAdvisorWorks.extraCredits?.tools || 0);
 
               return (
-                <div className="p-3 sm:p-4 border-b border-slate-800 bg-slate-950/80 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-center text-xs shrink-0">
+                <div className="p-3 sm:p-4 border-b border-slate-800 bg-[#06080E]/80 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2 text-center text-xs shrink-0">
                   <div className="p-2 rounded-xl bg-slate-900 border border-amber-500/30">
                     <span className="text-[9.5px] text-amber-400 font-bold block uppercase truncate">{isEn ? 'Total Profiles' : 'Histórico Total'}</span>
                     <strong className="text-base font-black text-white">{allAdvisorDossiers.length}</strong>
@@ -18987,7 +18987,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
             </div>
 
             {/* Selector de Plan Oficial: Nivel 1 ($49), Nivel 2 ($90), Nivel 3 ($140) */}
-            <div className="p-3 bg-slate-950/80 border-b border-slate-800 shrink-0">
+            <div className="p-3 bg-[#06080E]/80 border-b border-slate-800 shrink-0">
               <label className="block text-[10px] font-black uppercase text-amber-400 tracking-wider mb-2">
                 {isEn ? 'Select Official Plan (Monthly Credits):' : 'Selecciona el Plan Oficial Prestigia (Cupos Mensuales):'}
               </label>
@@ -19522,7 +19522,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                 <div>
                   <label className="block font-bold text-slate-300 mb-1">{isEn ? 'Account Type' : 'Tipo de Cuenta'}</label>
                   {editingAdvisor?.accountType === 'founder' ? (
-                    <div className="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-amber-500/40 text-amber-300 font-bold flex items-center justify-between text-xs">
+                    <div className="w-full px-3.5 py-2 rounded-xl bg-[#06080E]/80 border border-amber-500/40 text-amber-300 font-bold flex items-center justify-between text-xs">
                       <span className="flex items-center gap-1.5">
                         <Crown className="w-3.5 h-3.5 text-amber-400" />
                         <span>👑 Fundador & Director General</span>
@@ -19546,7 +19546,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                 <div>
                   <label className="block font-bold text-slate-300 mb-1">{isEn ? 'License Status' : 'Estatus de Cuenta'}</label>
                   {editingAdvisor?.accountType === 'founder' ? (
-                    <div className="w-full px-3.5 py-2 rounded-xl bg-slate-950/80 border border-emerald-500/40 text-emerald-300 font-bold flex items-center justify-between text-xs">
+                    <div className="w-full px-3.5 py-2 rounded-xl bg-[#06080E]/80 border border-emerald-500/40 text-emerald-300 font-bold flex items-center justify-between text-xs">
                       <span className="flex items-center gap-1.5">
                         <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                         <span>✅ Activa (Permanente)</span>
@@ -19571,7 +19571,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
               {/* Selector de Plan Oficial para Edición */}
               {editingAdvisor?.accountType !== 'founder' && (
-                <div className="p-3 bg-slate-950/80 rounded-2xl border border-slate-800 space-y-1.5">
+                <div className="p-3 bg-[#06080E]/80 rounded-2xl border border-slate-800 space-y-1.5">
                   <label className="block text-[10px] font-black uppercase text-amber-400 tracking-wider">
                     {isEn ? 'Calibrate to Official Plan Quota:' : 'Recalibrar a Plan Oficial (Cupos Mensuales):'}
                   </label>
@@ -20058,7 +20058,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
 
     {/* MODAL: REPORTE EJECUTIVO MASTER DE USUARIOS (ASESORES & AGENCIAS PARTNERS) */}
     {showUsersReportModal && (
-      <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md overflow-y-auto p-2 sm:p-4 md:p-6 flex items-start justify-center animate-in fade-in duration-200">
+      <div className="fixed inset-0 z-50 bg-[#06080E]/90 backdrop-blur-md overflow-y-auto p-2 sm:p-4 md:p-6 flex items-start justify-center animate-in fade-in duration-200">
         <div className="w-full max-w-7xl bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl my-auto overflow-hidden flex flex-col max-h-[94vh]">
           {/* 1. Header con Botones de Acción */}
           <div className="p-5 sm:p-6 pb-4 border-b border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shrink-0 bg-slate-900/95">
@@ -21001,7 +21001,7 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                       ? 'bg-gradient-to-r from-purple-950/70 via-slate-900 to-purple-950/40 border-purple-500/50 shadow-lg shadow-purple-500/10'
                       : detectedLoginUser.accountType === 'internal_advisor'
                       ? 'bg-gradient-to-r from-indigo-950/70 via-slate-900 to-indigo-950/40 border-indigo-500/50 shadow-lg shadow-indigo-500/10'
-                      : 'bg-slate-950/80 border-slate-800'
+                      : 'bg-[#06080E]/80 border-slate-800'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">

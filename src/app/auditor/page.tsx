@@ -1135,7 +1135,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
   };
 
   return (
-    <div className="auditor-root-container min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500 selection:text-white print:min-h-0 print:h-auto print:bg-white print:text-slate-900 print:m-0 print:p-0">
+    <div className="auditor-root-container min-h-screen bg-[#06080E] text-slate-100 flex flex-col font-sans selection:bg-amber-500/25 selection:text-amber-200 print:min-h-0 print:h-auto print:bg-white print:text-slate-900 print:m-0 print:p-0">
       {/* Global Print Styles - 100% White Paper Corporate Dossier (Zero Backgrounds, Tight Compact Spacing) */}
       <style dangerouslySetInnerHTML={{ __html: `
         @media print {
@@ -1346,7 +1346,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
       ` }} />
 
       {/* Top Navigation */}
-      <header className="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 px-4 sm:px-8 py-3.5 flex items-center justify-between print:hidden">
+      <header className="sticky top-0 z-50 bg-[#06080E]/90 backdrop-blur-md border-b border-slate-800/80 px-4 sm:px-8 py-3.5 flex items-center justify-between print:hidden">
         <div className="flex items-center gap-3">
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group cursor-pointer select-none">
             <PrestigiaIcon className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-md shrink-0 group-hover:scale-105 transition-transform duration-300" />
@@ -2014,7 +2014,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
                     </div>
 
                     {/* Global Score Gauge */}
-                    <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 shrink-0 shadow-inner">
+                    <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#06080E]/80 border border-slate-800 shrink-0 shadow-inner">
                       <div className="relative w-16 h-16 flex items-center justify-center">
                         <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 36 36">
                           <path
@@ -3236,7 +3236,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
 
               <div className="grid grid-cols-1 md:grid-cols-3 print:grid-cols-3 gap-3.5 print:gap-2 mb-4 print:mb-2">
                 {/* Box 1: Caída de Calificación */}
-                <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-slate-950/80 border border-red-500/30 space-y-1.5 print:space-y-0.5">
+                <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-[#06080E]/80 border border-red-500/30 space-y-1.5 print:space-y-0.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{t.alertDropLabel}</span>
                   <div className="text-lg sm:text-xl print:text-base font-black text-white flex items-center gap-2">
                     <span className="text-amber-400">{calculations.effectiveRating}★</span>
@@ -3264,7 +3264,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
                 </div>
 
                 {/* Box 2: Esfuerzo de Recuperación */}
-                <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-slate-950/80 border border-amber-500/30 space-y-1.5 print:space-y-0.5">
+                <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-[#06080E]/80 border border-amber-500/30 space-y-1.5 print:space-y-0.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{t.alertRecoveryLabel}</span>
                   <div className="text-lg sm:text-xl print:text-base font-black text-amber-400">
                     +{calculations.fiveStarReviewsToRecover} {lang === 'en' ? 'consecutive 5★ reviews' : 'reseñas de 5★'}
@@ -3279,7 +3279,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
                 </div>
 
                 {/* Box 3: El Sesgo de Indignación */}
-                <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5 print:space-y-0.5">
+                <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-[#06080E]/80 border border-slate-800 space-y-1.5 print:space-y-0.5">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">{lang === 'en' ? 'Outrage Bias' : 'El Sesgo de Indignación'}</span>
                   <div className="text-lg sm:text-xl print:text-base font-black text-rose-300">
                     {lang === 'en' ? '10x More Likely' : '10x Más Probable'}
@@ -3846,7 +3846,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 print:grid-cols-2 gap-4 print:gap-2.5 mt-4 print:mt-2 pt-4 print:pt-2 border-t border-slate-800">
-                  <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-slate-950/80 border border-emerald-500/30">
+                  <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-[#06080E]/80 border border-emerald-500/30">
                     <div className="text-xs print:text-[10px] text-slate-400">{t.savedMoneyCardTitle}</div>
                     <div className="text-lg sm:text-xl print:text-base font-black text-emerald-400 mt-1 print:mt-0.5">
                       {fmtMoney(calculations.moneySavedYearly)}{lang === 'en' ? '/yr' : '/año'}
@@ -3858,7 +3858,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
                     </p>
                   </div>
 
-                  <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-slate-950/80 border border-indigo-500/30">
+                  <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-[#06080E]/80 border border-indigo-500/30">
                     <div className="text-xs print:text-[10px] text-slate-400">{t.newRevenueCardTitle}</div>
                     <div className="text-lg sm:text-xl print:text-base font-black text-indigo-300 mt-1 print:mt-0.5">
                       {fmtMoney(calculations.newRevenueFromGoogleYearly)}{lang === 'en' ? '/yr' : '/año'}
@@ -3915,7 +3915,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
 
             <div className="grid grid-cols-1 md:grid-cols-3 print:grid-cols-3 gap-4 print:gap-2 pt-5 print:pt-2">
               {/* Pilar 1 */}
-              <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-slate-950/80 border border-slate-800 hover:border-amber-500/40 transition space-y-2 print:space-y-1 print-card-avoid print:overflow-visible">
+              <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-[#06080E]/80 border border-slate-800 hover:border-amber-500/40 transition space-y-2 print:space-y-1 print-card-avoid print:overflow-visible">
                 <div className="w-8 h-8 print:w-6 print:h-6 rounded-xl print:rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center font-black text-xs print:text-[10px]">
                   1
                 </div>
@@ -3928,7 +3928,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
               </div>
 
               {/* Pilar 2 */}
-              <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-slate-950/80 border border-slate-800 hover:border-rose-500/40 transition space-y-2 print:space-y-1 print-card-avoid print:overflow-visible">
+              <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-[#06080E]/80 border border-slate-800 hover:border-rose-500/40 transition space-y-2 print:space-y-1 print-card-avoid print:overflow-visible">
                 <div className="w-8 h-8 print:w-6 print:h-6 rounded-xl print:rounded-lg bg-rose-500/20 text-rose-400 flex items-center justify-center font-black text-xs print:text-[10px]">
                   2
                 </div>
@@ -3941,7 +3941,7 @@ _Asesor Comercial: Luisma • Director de Crecimiento & Blindaje Reputacional �
               </div>
 
               {/* Pilar 3 */}
-              <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-slate-950/80 border border-slate-800 hover:border-purple-500/40 transition space-y-2 print:space-y-1 print-card-avoid print:overflow-visible">
+              <div className="p-4 print:p-2.5 rounded-2xl print:rounded-xl bg-[#06080E]/80 border border-slate-800 hover:border-purple-500/40 transition space-y-2 print:space-y-1 print-card-avoid print:overflow-visible">
                 <div className="w-8 h-8 print:w-6 print:h-6 rounded-xl print:rounded-lg bg-purple-500/20 text-purple-400 flex items-center justify-center font-black text-xs print:text-[10px]">
                   3
                 </div>

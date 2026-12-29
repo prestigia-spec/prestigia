@@ -402,7 +402,7 @@ function MasterclassContent() {
   return (
     <div className="min-h-screen bg-[#06080E] text-slate-100 font-sans antialiased selection:bg-amber-500/20 selection:text-amber-300">
       {/* 1. TOP ANNOUNCEMENT & BILINGUAL NAVBAR */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+      <header className="sticky top-0 z-40 bg-[#06080E]/90 backdrop-blur-md border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2.5">
@@ -800,7 +800,7 @@ function MasterclassContent() {
                   </div>
 
                   {/* Código de Invitado / Referido (Aliado) */}
-                  <div className="p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
+                  <div className="p-2.5 rounded-xl bg-[#06080E]/80 border border-slate-800 space-y-1">
                     <div className="flex items-center justify-between text-[11px] font-bold">
                       <label className="text-slate-300 flex items-center gap-1">
                         <span>🎟️ {isEn ? 'Invited by a partner? (Optional code):' : '¿Te invitó un aliado o promotor? (Código opcional):'}</span>

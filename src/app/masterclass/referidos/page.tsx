@@ -297,7 +297,7 @@ export default function MasterclassReferidosPage() {
   return (
     <div className="min-h-screen bg-[#06080E] text-slate-100 font-sans antialiased selection:bg-amber-500/20 selection:text-amber-300">
       {/* HEADER */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+      <header className="sticky top-0 z-40 bg-[#06080E]/90 backdrop-blur-md border-b border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link href="/local-studio" className="flex items-center gap-2 group">
@@ -499,7 +499,7 @@ export default function MasterclassReferidosPage() {
               </div>
 
               {createdFriendLink && (
-                <div className="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-[#06080E]/80 border border-emerald-500/40 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
                   <div className="truncate w-full sm:w-auto font-mono text-emerald-400">
                     <span className="text-slate-400 text-[10px] block">¡Enlace creado y copiado al portapapeles!</span>
                     {createdFriendLink}
@@ -546,7 +546,7 @@ export default function MasterclassReferidosPage() {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-950/80 text-[10px] uppercase font-bold text-slate-400 tracking-wider border-b border-slate-800">
+                    <thead className="bg-[#06080E]/80 text-[10px] uppercase font-bold text-slate-400 tracking-wider border-b border-slate-800">
                       <tr>
                         <th className="py-3 px-4 w-12 text-center">Rank</th>
                         <th className="py-3 px-4">Aliado / Promotor</th>
@@ -734,7 +734,7 @@ export default function MasterclassReferidosPage() {
               ) : (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-950/80 text-[10px] uppercase font-bold text-slate-400 tracking-wider border-b border-slate-800">
+                    <thead className="bg-[#06080E]/80 text-[10px] uppercase font-bold text-slate-400 tracking-wider border-b border-slate-800">
                       <tr>
                         <th className="py-3 px-4">Invitado / Contacto</th>
                         <th className="py-3 px-4">WhatsApp Directo</th>

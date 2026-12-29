@@ -280,7 +280,7 @@ export default function LandingStudioPage() {
   const publicUrl = typeof window !== 'undefined' ? `${window.location.origin}/p/${customSlug}` : `/p/${customSlug}`;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
+    <div className="min-h-screen bg-[#06080E] text-slate-100 flex flex-col font-sans selection:bg-amber-500 selection:text-slate-950">
       {/* Toast Notification */}
       {toastMessage && (
         <aside aria-label="Notificaciones del sistema" className="fixed top-5 right-5 z-50 animate-in fade-in slide-in-from-top-4 duration-300">
@@ -950,7 +950,7 @@ export default function LandingStudioPage() {
                   <div className="text-left text-xs pb-12 select-none relative">
                     {/* Urgency bar */}
                     {showUrgencyBanner && (
-                      <div className="py-2 px-3 text-center text-[10px] font-bold text-white flex items-center justify-center gap-1.5 backdrop-blur-md bg-slate-950/90 border-b border-white/10">
+                      <div className="py-2 px-3 text-center text-[10px] font-bold text-white flex items-center justify-center gap-1.5 backdrop-blur-md bg-[#06080E]/90 border-b border-white/10">
                         <Flame className="w-3 h-3 text-amber-400" />
                         <span className="truncate">{offerBadge}</span>
                       </div>
@@ -1027,7 +1027,7 @@ export default function LandingStudioPage() {
                           className="w-full h-full object-cover"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent flex items-end p-2">
-                          <span className="text-[9px] font-bold text-emerald-300 bg-slate-950/80 px-2 py-0.5 rounded">
+                          <span className="text-[9px] font-bold text-emerald-300 bg-[#06080E]/80 px-2 py-0.5 rounded">
                             {isEn ? '✨ Verified Clinical Case' : '✨ Caso Clínico Verificado'}
                           </span>
                         </div>

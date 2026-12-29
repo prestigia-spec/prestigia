@@ -100,7 +100,7 @@ function PagoExitosoContent() {
       : `$${Number(order?.amountUsd || 0)} USD`;
 
   return (
-    <div className="min-h-screen bg-[#060911] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
+    <div className="min-h-screen bg-[#06080E] text-slate-100 flex flex-col items-center justify-center p-4 sm:p-6">
       <div className="max-w-xl w-full space-y-6">
         {/* Header Logo */}
         <div className="flex items-center justify-center gap-3">
@@ -358,7 +358,7 @@ export default function PagoExitosoPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#060911] text-slate-300 flex items-center justify-center text-sm font-mono">
+        <div className="min-h-screen bg-[#06080E] text-slate-300 flex items-center justify-center text-sm font-mono">
           Cargando confirmación de pago...
         </div>
       }

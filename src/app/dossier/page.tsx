@@ -311,7 +311,7 @@ export default function DossierOficialPage() {
         </section>
 
         {/* SECTION 1: THE BUSINESS PROBLEM */}
-        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#090D17] border border-slate-800">
+        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#06080E] border border-slate-800">
           <div className="flex items-center gap-2 text-rose-400 font-bold text-xs uppercase tracking-wider">
             <ShieldAlert className="w-4 h-4" />
             <span>{isEn ? '1. The Real Cost of Bad Reviews' : '1. El Costo Oculto de las Malas Reseñas'}</span>
@@ -343,7 +343,7 @@ export default function DossierOficialPage() {
         </section>
 
         {/* SECTION 2: THE 3-STEP SOLUTION ARCHITECTURE */}
-        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#090D17] border border-slate-800">
+        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#06080E] border border-slate-800">
           <div className="flex items-center gap-2 text-amber-400 font-bold text-xs uppercase tracking-wider">
             <Sparkles className="w-4 h-4" />
             <span>{isEn ? '2. The 3-Layer Shielding Architecture' : '2. La Arquitectura de Blindaje en 3 Capas'}</span>
@@ -397,7 +397,7 @@ export default function DossierOficialPage() {
         </section>
 
         {/* SECTION 3: THE 9 OFFICIAL PORTAL TABS */}
-        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#090D17] border border-slate-800 page-break-before">
+        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#06080E] border border-slate-800 page-break-before">
           <div className="flex items-center gap-2 text-indigo-400 font-bold text-xs uppercase tracking-wider">
             <Building2 className="w-4 h-4" />
             <span>{isEn ? '3. The 9 Operational Modules' : '3. Las 9 Pestañas Operativas del Portal'}</span>
@@ -437,7 +437,7 @@ export default function DossierOficialPage() {
         </section>
 
         {/* SECTION 4: FOUNDERS LAUNCH COMMERCIAL MODEL */}
-        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#090D17] border border-slate-800">
+        <section className="space-y-4 print-card p-6 rounded-2xl bg-[#06080E] border border-slate-800">
           <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase tracking-wider">
             <Award className="w-4 h-4" />
             <span>{isEn ? '4. Founders Launch Plans (60 Days)' : '4. Planes de Lanzamiento — Fundadores (60 Días)'}</span>
