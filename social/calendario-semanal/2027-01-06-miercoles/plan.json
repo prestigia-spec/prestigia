@@ -1,0 +1,15 @@
+{
+  "fecha": "2027-01-06",
+  "hora": "11:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Reel 11 Barberías, Salones de Belleza y Spa + Ruleta VIP (CTA Web)",
+  "facebook": {
+    "tipo": "video",
+    "archivoLocal": "public/videos/reel-11-barberias-vip.mp4"
+  },
+  "instagram": {
+    "tipo": "reel",
+    "videoUrl": "https://prestigia.tssapps.com/videos/reel-11-barberias-vip.mp4"
+  },
+  "estado": "programado"
+}

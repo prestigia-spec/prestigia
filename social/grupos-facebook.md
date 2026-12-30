@@ -85,6 +85,20 @@
 
 ---
 
+## 6. Barberías, Estilistas, Salones de Belleza y Spas *(para Reel 11 · unirse 3–4 por día)*
+| Grupo | Miembros | Actividad | Enlace |
+| :--- | :--- | :--- | :--- |
+| **Barbería Mundial PRO** | ~177 mil | 90+ posts/día (Público) | https://www.facebook.com/groups/191526855972179/ |
+| **BARBEROS DE MEXICO UNIDOS MEJORADO** | ~166 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/4189534904474100/ |
+| **barberos de colombia** | ~146 mil | 50+ posts/día (Público) | https://www.facebook.com/groups/1686087568298750/ |
+| **Estilistas Bogotá Colombia** | ~113 mil | 30+ posts/día (Público) | https://www.facebook.com/groups/1036369333546078/ |
+| **COSMETOLOGAS Y ESTETICISTAS DE COLOMBIA** *(Miembro ✓)* | ~96,5 mil | 21+ posts/día (Público) | https://www.facebook.com/groups/311623552293842/ |
+| **Estilistas de México en acción** | ~79 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/149139375795877/ |
+| **Estilistas, Lashistas, SPA, Bolsa de Trabajo y Mas!** | ~77 mil | 40+ posts/día (Público) | https://www.facebook.com/groups/174016444393805/ |
+| **Peluqueros, Estilistas, Salones de Belleza, Manicuristas** | ~22 mil | 20+ posts/día (Público) | https://www.facebook.com/groups/estilistasypeluqueros/ |
+
+---
+
 ## Registro de Tandas Publicadas
 - **Tanda #1 (2026-12-27):**
   1. `Bares y restaurantes Bogota` (`04_Post_Contencion_Privada_4x5.jpg`) — Publicado al instante.
