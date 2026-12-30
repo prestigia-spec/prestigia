@@ -1,0 +1,15 @@
+{
+  "fecha": "2027-01-05",
+  "hora": "11:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Reel 10 Hoteles, Hostales y Glampings: IA Multilingüe ES/EN + 1 Mes Gratis (CTA WhatsApp)",
+  "facebook": {
+    "tipo": "video",
+    "archivoLocal": "public/videos/reel-10-hoteles-glampings.mp4"
+  },
+  "instagram": {
+    "tipo": "reel",
+    "videoUrl": "https://prestigia.tssapps.com/videos/reel-10-hoteles-glampings.mp4"
+  },
+  "estado": "programado"
+}

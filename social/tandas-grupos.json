@@ -4,7 +4,7 @@
     {
       "id": "tanda-2",
       "fechaSugerida": "2026-12-28",
-      "estado": "pendiente",
+      "estado": "publicado",
       "grupos": [
         {
           "nombre": "Emprendedores y PYMES",
@@ -32,7 +32,7 @@
     {
       "id": "tanda-3",
       "fechaSugerida": "2026-12-29",
-      "estado": "pendiente",
+      "estado": "publicado",
       "grupos": [
         {
           "nombre": "Emprendimiento y Negocios",
@@ -60,7 +60,7 @@
     {
       "id": "tanda-4",
       "fechaSugerida": "2026-12-30",
-      "estado": "pendiente",
+      "estado": "publicado",
       "grupos": [
         {
           "nombre": "Club de Emprendedores",
@@ -110,6 +110,90 @@
           "miembros": "~29,2 mil",
           "imagen": "02_Post_Antes_vs_Despues_4x5.jpg",
           "copy": "Emprendedores y negocios en Colombia: protege tu Google Maps en automático este 2027. 🇨🇴⭐\n\n1–3★ en privado para resolver a tiempo · 4–5★ directo a Google Maps.\n\nMira cómo funciona en vivo 👉 https://prestigia.tssapps.com"
+        }
+      ]
+    },
+    {
+      "id": "tanda-6",
+      "fechaSugerida": "2027-01-02",
+      "estado": "publicado",
+      "grupos": [
+        {
+          "nombre": "Dueños de Restaurantes",
+          "url": "https://www.facebook.com/groups/restauranteslatinos/",
+          "miembros": "~23,9 mil",
+          "video": "Video_Demo_Landing_16x9_Final.mp4",
+          "copy": "Para dueños y gerentes de restaurantes: ¿cuántos clientes pierdes en Google Maps por una sola mala reseña que nadie te dijo en la mesa? 🍽️📉\n\nMira en 59 segundos cómo funciona Prestigia Suite:\n🛡️ Smart QR de 2 vías: calificaciones 1–3★ llegan en privado a tu equipo para resolver al instante.\n⭐ Calificaciones 4–5★ pasan directo a Google Maps para subir tu calificación hasta 4.9★.\n🤖 Respuestas automáticas con IA + Sorteos VIP.\n\n🎁 Pruébalo 1 MES GRATIS en tu restaurante:\n👉 Mira la demo: https://prestigia.tssapps.com\n💬 O pide tu mes gratis por WhatsApp: https://wa.me/573058314049?text=Hola%2C%20quiero%20probar%201%20mes%20gratis%20Prestigia%20en%20mi%20restaurante"
+        },
+        {
+          "nombre": "Restauranteros de México",
+          "url": "https://www.facebook.com/groups/2839442289482913/",
+          "miembros": "~24,9 mil",
+          "video": "Video_Demo_Landing_16x9_Final.mp4",
+          "copy": "Restauranteros en México: un comensal inconforme rara vez se queja de frente… se va en silencio y días después te deja 1★ en Google Maps. 🌮📉\n\nCon el Smart QR de Prestigia Suite proteges tu reputación en automático:\n🔒 1–3★ → alerta privada al instante para rescatar al cliente.\n⭐ 4–5★ → directo a Google Maps para posicionar tu restaurante en el Top 3.\n\n🎁 Activa 1 MES GRATIS para tu restaurante:\n👉 Prueba el simulador: https://prestigia.tssapps.com\n💬 O escríbenos por WhatsApp: https://wa.me/573058314049?text=Hola%2C%20quiero%20probar%201%20mes%20gratis%20Prestigia"
+        },
+        {
+          "nombre": "Bares y restaurantes Bogota",
+          "url": "https://www.facebook.com/groups/1567432987397989/",
+          "miembros": "~32,4 mil",
+          "video": "Video_Demo_Landing_16x9_Final.mp4",
+          "copy": "Bares y restaurantes en Bogotá: ¿quieres arrancar este 2027 en el Top 3 de Google Maps sin rogar por reseñas? 🍻🍽️\n\nMira este video de 59 segundos y conoce cómo Prestigia Suite separa cada visita con Smart QR:\n🛡️ 1–3★ se quedan en privado para resolverlas a tiempo.\n⭐ 4–5★ suben directo a tu Google Maps + IA respondiendo 24/7.\n\n🎁 Llévate 1 MES GRATIS para probarlo en tu local:\n👉 Mira la demo: https://prestigia.tssapps.com\n💬 Escríbenos al WhatsApp: https://wa.me/573058314049?text=Hola%2C%20quiero%20probar%201%20mes%20gratis%20Prestigia"
+        }
+      ]
+    },
+    {
+      "id": "tanda-7",
+      "fechaSugerida": "2026-12-30",
+      "estado": "pendiente",
+      "grupos": [
+        {
+          "nombre": "COSMETOLOGAS Y ESTETICISTAS DE COLOMBIA",
+          "url": "https://www.facebook.com/groups/311623552293842/",
+          "miembros": "~96 mil",
+          "video": "Reel_06_Clinicas_Animado_Final.mp4",
+          "copy": "Cada día salen pacientes felices de tu estética o consultorio… pero casi ninguno deja reseña en Google. 💆‍♀️⭐\n\nCon el Smart QR de Prestigia Suite: 1–3★ llegan en privado para resolverlas a tiempo, y 4–5★ suben directo a tu Google Maps.\n\nPrueba la demo en vivo 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "CONSULTORIOS Y CLINICAS ODONTOLOGICAS DE LIMA Y DEL PERU",
+          "url": "https://www.facebook.com/groups/clinicas.consultorios.unidos/",
+          "miembros": "~23 mil",
+          "video": "Reel_06_Clinicas_Animado_Final.mp4",
+          "copy": "Para clínicas y consultorios odontológicos: basta una sola queja pública en Google Maps para frenar a decenas de pacientes nuevos. 🦷📉\n\nCon Prestigia Suite filtras 1–3★ en privado, subes reseñas 5★ a Google y respondes con IA 24/7.\n\nMira la demo 👉 https://prestigia.tssapps.com"
+        },
+        {
+          "nombre": "Dentistas y Odontologia Mexico",
+          "url": "https://www.facebook.com/groups/586482718166010/",
+          "miembros": "~21 mil",
+          "video": "Reel_06_Clinicas_Animado_Final.mp4",
+          "copy": "Odontólogos y clínicas en México: convierte pacientes felices en reseñas 5★ en Google Maps en automático. 🦷⭐\n\n1–3★ se atienden en privado · 4–5★ van directo a Google Maps + Asistente IA 24/7.\n\nPrueba el simulador en vivo 👉 https://prestigia.tssapps.com"
+        }
+      ]
+    },
+    {
+      "id": "tanda-8",
+      "fechaSugerida": "2027-01-03",
+      "estado": "pendiente_unirse",
+      "grupos": [
+        {
+          "nombre": "ANFITRIONES AIRBNB LATINOAMERICA",
+          "url": "https://www.facebook.com/groups/1973293456127079/",
+          "miembros": "~29 mil",
+          "video": "Reel_10_Hoteles_Glampings_Final.mp4",
+          "copy": "Para anfitriones de alojamientos, glampings y hoteles en Latinoamérica: una sola mala calificación por un detalle en el check-in frena reservas todo el mes. 🏡📉\n\nCon el Smart QR de Prestigia Suite resuelves quejas (1–3★) en privado antes del check-out y llevas huéspedes felices (4–5★) directo a Google Maps + IA multilingüe (ES/EN).\n\n🎁 Activa 1 MES GRATIS por WhatsApp 👉 https://wa.me/573058314049?text=Hola%2C%20quiero%20probar%201%20mes%20gratis%20Prestigia"
+        },
+        {
+          "nombre": "Compra y Venta de Hoteles y Moteles",
+          "url": "https://www.facebook.com/groups/ventadehotelesymoteles/",
+          "miembros": "~13 mil",
+          "video": "Reel_10_Hoteles_Glampings_Final.mp4",
+          "copy": "Dueños y administradores de hoteles: protege la calificación de tu hotel en Google Maps y responde reseñas de turistas en cualquier idioma con IA en segundos. 🏨⭐\n\n1–3★ en privado · 4–5★ directo a Google Maps.\n\n🎁 Prueba 1 MES GRATIS escribiéndonos al WhatsApp 👉 https://wa.me/573058314049?text=Hola%2C%20quiero%20probar%201%20mes%20gratis%20Prestigia"
+        },
+        {
+          "nombre": "Glamping y Cabañas en Colombia",
+          "url": "https://www.facebook.com/groups/1457810974557721/",
+          "miembros": "~8 mil",
+          "video": "Reel_10_Hoteles_Glampings_Final.mp4",
+          "copy": "Para glampings y cabañas en Colombia: convierte cada huésped feliz en una reseña 5★ en Google Maps y atiende cualquier inconveniente en privado antes de que salga del glamping. ⛺⭐\n\n🎁 Activa 1 MES GRATIS por WhatsApp 👉 https://wa.me/573058314049?text=Hola%2C%20quiero%20probar%201%20mes%20gratis%20Prestigia"
         }
       ]
     }

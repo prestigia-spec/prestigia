@@ -40,10 +40,10 @@
 ## 3. Clínicas Estéticas, Odontología y Médicos *(unirse 3–4 por día)*
 | Grupo | Miembros | Actividad | Enlace |
 | :--- | :--- | :--- | :--- |
-| **COSMETOLOGAS Y ESTETICISTAS DE COLOMBIA** | ~96 mil | 30+ posts/día (Público) | https://www.facebook.com/groups/311623552293842/ |
-| **Compra y venta de equipo para Spa** | ~72 mil | 40+ posts/día (Público) | https://www.facebook.com/groups/743756160766984/ |
-| **CONSULTORIOS Y CLINICAS ODONTOLOGICAS DE LIMA Y DEL PERU** | ~23 mil | 70+ posts/día (Público) | https://www.facebook.com/groups/clinicas.consultorios.unidos/ |
-| **Dentistas y Odontologia Mexico** | ~21 mil | 50+ posts/día (Público) | https://www.facebook.com/groups/586482718166010/ |
+| **COSMETOLOGAS Y ESTETICISTAS DE COLOMBIA** *(Miembro ✓)* | ~96 mil | 30+ posts/día (Público) | https://www.facebook.com/groups/311623552293842/ |
+| **Compra y venta de equipo para Spa** *(Miembro ✓)* | ~72 mil | 40+ posts/día (Público) | https://www.facebook.com/groups/743756160766984/ |
+| **CONSULTORIOS Y CLINICAS ODONTOLOGICAS DE LIMA Y DEL PERU** *(Miembro ✓)* | ~23 mil | 70+ posts/día (Público) | https://www.facebook.com/groups/clinicas.consultorios.unidos/ |
+| **Dentistas y Odontologia Mexico** *(Miembro ✓)* | ~21 mil | 50+ posts/día (Público) | https://www.facebook.com/groups/586482718166010/ |
 | **PROFESIONALES DE LA SALUD Y ESTETICA - MEDICOS - COSMIATRAS** | ~18 mil | 30 posts/día (Público) | https://www.facebook.com/groups/193821841422851/ |
 | **ODONTOLOGOS BOGOTA** | ~17 mil | 10+ posts/día (Privado) | https://www.facebook.com/groups/415960532464756/ |
 | **CLASIFICADOS MEDICOS COLOMBIA** | ~11 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/1728296437469517/ |
@@ -52,6 +52,36 @@
 | **ODONTOLOGIA COLOMBIA** | ~10 mil | 10+ posts/día (Privado) | https://www.facebook.com/groups/1420909014861163/ |
 | **Grupo de Profesionales de Medicina Estética y Dermato-cosmiatría** | ~7,8 mil | 6 posts/día (Público) | https://www.facebook.com/groups/291012321317352/ |
 | **MARKETING EN ESTÉTICA Y BELLEZA** | ~5,5 mil | 3 posts/día (Público) | https://www.facebook.com/groups/1029096050557642/ |
+
+---
+
+## 4. Trabajo Remoto, Freelancers y Emprendedores Digitales *(para Reel 08 Aliados Local Studio · unirse 3–4 por día)*
+| Grupo | Miembros | Actividad | Enlace |
+| :--- | :--- | :--- | :--- |
+| **proyectos freelance para desarrolladores web** | ~194 mil | 30+ posts/día (Público) | https://www.facebook.com/groups/proyectosfreelance/ |
+| **Desarrolladores Web Freelance LATAM** | ~120 mil | 50 posts/día (Público) | https://www.facebook.com/groups/desarrolladorweb/ |
+| **Emprendedores Digitales** | ~106 mil | 20 posts/día (Público) | https://www.facebook.com/groups/1967879010102526/ |
+| **Soy Freelancer \| Comunidad Freelancer \| Contrataciones** | ~80 mil | 20+ posts/día (Público) | https://www.facebook.com/groups/bundynamo/ |
+| **Trabajo remoto en call center** | ~63 mil | 3 posts/día (Público) | https://www.facebook.com/groups/teletrabajoencallcenter/ |
+| **Negocios y Emprendimientos Digitales** | ~41 mil | 80+ posts/día (Público) | https://www.facebook.com/groups/283816043491880/ |
+| **Empleos marketing digital** | ~32 mil | 40+ posts/día (Público) | https://www.facebook.com/groups/444002294776753/ |
+| **Desarrolladores Web Freelance - España** | ~31 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/558886480952117/ |
+| **Trabajos Desde Casa en Latinoamérica** | ~25 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/trabajadesdecasalatinoamerica/ |
+| **Trabajos Remotos Latam** | ~15 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/1435207044899436/ |
+
+---
+
+## 5. Hoteles, Hostales, Glampings y Anfitriones *(para Reel 10 Hoteles · unirse 3–4 por día)*
+| Grupo | Miembros | Actividad | Enlace |
+| :--- | :--- | :--- | :--- |
+| **Anfitriones Airbnb Comunidad y Ayuda** | ~87 mil | 4 posts/día (Público) | https://www.facebook.com/groups/anfitrionesbnboficial/ |
+| **Hoteleros!!** | ~49 mil | 20 posts/día (Privado) | https://www.facebook.com/groups/978922252187608/ |
+| **Airbnb anfitriones en México (no anuncios)** | ~35 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/2828236207475083/ |
+| **ANFITRIONES AIRBNB LATINOAMERICA** | ~29 mil | 40+ posts/día (Público) | https://www.facebook.com/groups/1973293456127079/ |
+| **Guia de Hoteles, Turismo y viajes en Colombia** | ~14 mil | 20+ posts/día (Público) | https://www.facebook.com/groups/hotelesencolombia/ |
+| **Compra y Venta de Hoteles y Moteles** | ~13 mil | 30 posts/día (Público) | https://www.facebook.com/groups/ventadehotelesymoteles/ |
+| **Proveedores de hoteles y restaurantes en México.** | ~13 mil | 10+ posts/día (Público) | https://www.facebook.com/groups/tusproveedoresrestaurantes/ |
+| **Glamping y Cabañas en Colombia** | ~8 mil | 3 posts/día (Público) | https://www.facebook.com/groups/1457810974557721/ |
 
 ---
 
