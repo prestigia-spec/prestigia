@@ -7244,9 +7244,10 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
           </div>
         </header>
 
-        {/* Centered Login Card */}
+        {/* Centered Login Card + Global Partners Reel */}
         <div className="flex-1 flex items-center justify-center p-4 sm:p-6 relative z-10">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-center space-y-4">
+          <div className="max-w-4xl w-full flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10">
+            <div className="bg-[#0D1424] border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative text-center space-y-4">
             <div className="pb-1 border-b border-slate-800 text-center">
               <span className="text-[10px] font-black uppercase text-amber-400 tracking-wider">
                 {isEn ? '🔒 Access Control • Identification Required' : '🔒 Control de Acceso • Identificación Requerida'}
@@ -7402,6 +7403,43 @@ Si antes de terminar tu ciclo mensual requieres más cupo para prospectar o cerr
                 {isLoggingIn ? tAuth.verifying : tAuth.btnLogin}
               </button>
             </form>
+            </div>
+
+            {/* Vertical 9:16 Reel Card: Aliados Comerciales Globales */}
+            <div className="bg-[#0D1424] border border-slate-800/90 rounded-3xl p-4 sm:p-5 shadow-2xl w-full max-w-[340px] space-y-3.5 text-center shrink-0">
+              <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-amber-400">
+                  <Globe className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <span>{isEn ? 'Global Commercial Partners' : 'Aliados Comerciales Globales'}</span>
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[9px] font-black uppercase tracking-wider shrink-0">
+                  {isEn ? '10 Free Credits' : '10 Créditos Gratis'}
+                </span>
+              </div>
+
+              <div className="relative w-full max-w-[300px] mx-auto aspect-[9/16] rounded-2xl overflow-hidden bg-[#06080E] border border-slate-800 shadow-xl">
+                <video
+                  src="/videos/reel-08-aliados-globales.mp4"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              <div className="space-y-1 pt-0.5">
+                <p className="text-xs font-bold text-white leading-snug">
+                  {isEn
+                    ? 'Work 100% remotely scaling local businesses on Google Maps'
+                    : 'Trabaja 100% remoto posicionando negocios en Google Maps'}
+                </p>
+                <p className="text-[11px] text-slate-400 leading-relaxed">
+                  {isEn
+                    ? 'Start with 10 free credits in Local Studio and build recurring agency income.'
+                    : 'Inicia con 10 créditos gratis en Local Studio y genera ingresos recurrentes.'}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 

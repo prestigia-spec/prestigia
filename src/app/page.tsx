@@ -1349,73 +1349,109 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* 2 Vertical 9:16 Animated Reels (30s Mobile-First Capsules) */}
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <div className="p-5 rounded-3xl bg-[#0D1424] border border-slate-800 hover:border-amber-500/40 transition flex flex-col sm:flex-row items-center gap-5 shadow-xl">
-            <div className="w-full max-w-[200px] sm:w-[170px] shrink-0 aspect-[9/16] rounded-2xl bg-[#06080E] border border-amber-500/30 overflow-hidden shadow-lg">
-              <video
-                src="/videos/reel-05-prestigia-animado.mp4"
-                controls
-                playsInline
-                preload="metadata"
-                onPlay={() => trackAction('play_reel_05_smart_qr')}
-                aria-label={
-                  isEn
-                    ? 'Smart QR 2-Way Flow in 30s: 1-3 Stars Private vs 4-5 Stars Google Maps'
-                    : 'Flujo Smart QR 2-Vías en 30s: 1-3 Estrellas Privado vs 4-5 Estrellas Google Maps'
-                }
-                className="w-full h-full object-cover bg-[#06080E]"
-              />
-            </div>
-            <div className="space-y-2.5 text-center sm:text-left">
-              <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded-full border border-amber-500/30 inline-block">
-                {isEn ? '30s • SMART QR 2-WAY FLOW' : '30s • FLUJO SMART QR 2-VÍAS'}
-              </span>
-              <h3 className="text-base sm:text-lg font-black text-white leading-snug">
-                {isEn
-                  ? '1–3★ Private Shield vs. 4–5★ Google Maps'
-                  : 'Escudo 1–3★ en Privado vs. 4–5★ en Google Maps'}
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {isEn
-                  ? 'Quick 30-second animated walkthrough showing how each scan protects your rating and boosts 5★ reviews.'
-                  : 'Resumen animado de 30 segundos que muestra cómo cada escaneo protege tu reputación y multiplica tus 5★.'}
-              </p>
-            </div>
-          </div>
-
-          <div className="p-5 rounded-3xl bg-[#0D1424] border border-slate-800 hover:border-emerald-500/40 transition flex flex-col sm:flex-row items-center gap-5 shadow-xl">
-            <div className="w-full max-w-[200px] sm:w-[170px] shrink-0 aspect-[9/16] rounded-2xl bg-[#06080E] border border-emerald-500/30 overflow-hidden shadow-lg">
-              <video
-                src="/videos/reel-06-clinicas-animado.mp4"
-                controls
-                playsInline
-                preload="metadata"
-                onPlay={() => trackAction('play_reel_06_clinicas_ia')}
-                aria-label={
-                  isEn
-                    ? 'Clinics Case Study: Smart QR + 24/7 AI Assistant'
-                    : 'Caso Clínicas: Smart QR + Asistente IA 24/7'
-                }
-                className="w-full h-full object-cover bg-[#06080E]"
-              />
-            </div>
-            <div className="space-y-2.5 text-center sm:text-left">
-              <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/30 inline-block">
-                {isEn ? '30s • CLINICS & AI 24/7' : '30s • CASO CLÍNICAS + IA 24/7'}
-              </span>
-              <h3 className="text-base sm:text-lg font-black text-white leading-snug">
-                {isEn
-                  ? 'Clinics + Smart QR + 24/7 AI Assistant'
-                  : 'Clínicas + Smart QR + Asistente IA 24/7'}
-              </h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
-                {isEn
-                  ? 'See how medical & dental clinics capture private feedback, publish 5★ trust, and reply automatically 24/7.'
-                  : 'Mira cómo clínicas y consultorios contienen quejas a tiempo, suman 5★ reales y responden con IA 24/7.'}
-              </p>
-            </div>
-          </div>
+        {/* 4 Vertical 9:16 Animated Reels (Mobile-First Capsules) */}
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            {
+              src: '/videos/reel-05-prestigia-animado.mp4',
+              event: 'play_reel_05_smart_qr',
+              accent: 'amber',
+              tag: isEn ? 'SMART QR 2-WAY FLOW' : 'FLUJO SMART QR 2-VÍAS',
+              title: isEn
+                ? '1–3★ Private Shield vs. 4–5★ Google Maps'
+                : 'Escudo 1–3★ en Privado vs. 4–5★ en Google Maps',
+              desc: isEn
+                ? '30s animated walkthrough showing how each scan protects your rating and boosts 5★.'
+                : 'Resumen animado de 30s que muestra cómo cada escaneo protege tu reputación y suma 5★.',
+              aria: isEn
+                ? 'Smart QR 2-Way Flow in 30s: 1-3 Stars Private vs 4-5 Stars Google Maps'
+                : 'Flujo Smart QR 2-Vías en 30s: 1-3 Estrellas Privado vs 4-5 Estrellas Google Maps',
+            },
+            {
+              src: '/videos/reel-06-clinicas-animado.mp4',
+              event: 'play_reel_06_clinicas_ia',
+              accent: 'emerald',
+              tag: isEn ? 'CLINICS & AI 24/7' : 'CLÍNICAS + IA 24/7',
+              title: isEn
+                ? 'Clinics + Smart QR + 24/7 AI Assistant'
+                : 'Clínicas + Smart QR + Asistente IA 24/7',
+              desc: isEn
+                ? 'See how clinics capture private feedback, publish 5★ trust, and reply 24/7.'
+                : 'Cómo clínicas y consultorios contienen quejas a tiempo y responden reseñas con IA 24/7.',
+              aria: isEn
+                ? 'Clinics Case Study: Smart QR + 24/7 AI Assistant'
+                : 'Caso Clínicas: Smart QR + Asistente IA 24/7',
+            },
+            {
+              src: '/videos/reel-07-mes-gratis.mp4',
+              event: 'play_reel_07_mes_gratis',
+              accent: 'amber',
+              tag: isEn ? '2.6★ VS 4.9★ + 1 MONTH FREE' : '2.6★ VS 4.9★ + 1 MES GRATIS',
+              title: isEn
+                ? 'From 2.6★ to 4.9★ + 1 Month Free'
+                : 'Comparativa 2.6★ vs 4.9★ + 1 Mes Gratis',
+              desc: isEn
+                ? 'See the real revenue impact of jumping to 4.9★ and claim your 1st month free.'
+                : 'Mira el impacto real de pasar de 2.6★ a 4.9★ en Maps y aprovecha 1 Mes Gratis.',
+              aria: isEn
+                ? '2.6 Stars vs 4.9 Stars Comparison and 1 Month Free Offer'
+                : 'Comparativa 2.6 Estrellas vs 4.9 Estrellas y Oferta 1 Mes Gratis',
+            },
+            {
+              src: '/videos/reel-09-control-equipo.mp4',
+              event: 'play_reel_09_control_equipo',
+              accent: 'emerald',
+              tag: isEn ? 'TEAM CONTROL & PODIUM' : 'CONTROL DE EQUIPO',
+              title: isEn
+                ? 'Staff Control + Podium + Live TV + Reports'
+                : 'Control de Equipo + Podio + TV en Vivo',
+              desc: isEn
+                ? 'Audit staff performance from Smart QR with live podium rankings and executive reports.'
+                : 'Mide a tu equipo desde el Smart QR con Podio, Pantalla en Vivo y reportes ejecutivos.',
+              aria: isEn
+                ? 'Team Control from Smart QR, Podium, Live Screen and Reports'
+                : 'Control de Empleados desde Smart QR, Podio, Pantalla en Vivo y Reportes',
+            },
+          ].map((reel) => {
+            const isAmber = reel.accent === 'amber';
+            return (
+              <div
+                key={reel.src}
+                className={`p-4 rounded-3xl bg-[#0D1424] border border-slate-800 ${
+                  isAmber ? 'hover:border-amber-500/40' : 'hover:border-emerald-500/40'
+                } transition flex flex-col items-center text-center gap-3.5 shadow-xl`}
+              >
+                <div
+                  className={`w-full max-w-[210px] aspect-[9/16] rounded-2xl bg-[#06080E] border ${
+                    isAmber ? 'border-amber-500/30' : 'border-emerald-500/30'
+                  } overflow-hidden shadow-lg`}
+                >
+                  <video
+                    src={reel.src}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    onPlay={() => trackAction(reel.event)}
+                    aria-label={reel.aria}
+                    className="w-full h-full object-cover bg-[#06080E]"
+                  />
+                </div>
+                <div className="space-y-1.5">
+                  <span
+                    className={`text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full border inline-block ${
+                      isAmber
+                        ? 'text-amber-400 bg-amber-500/10 border-amber-500/30'
+                        : 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30'
+                    }`}
+                  >
+                    {reel.tag}
+                  </span>
+                  <h3 className="text-sm font-black text-white leading-snug">{reel.title}</h3>
+                  <p className="text-[11px] text-slate-300 leading-relaxed">{reel.desc}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
       </section>
