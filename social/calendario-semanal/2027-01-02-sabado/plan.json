@@ -7,9 +7,5 @@
     "tipo": "imagen",
     "archivoLocal": "public/social/02-post-antes-vs-despues.jpg"
   },
-  "instagram": {
-    "tipo": "imagen",
-    "imageUrl": "https://prestigia.tssapps.com/social/02-post-antes-vs-despues.jpg"
-  },
   "estado": "programado"
 }

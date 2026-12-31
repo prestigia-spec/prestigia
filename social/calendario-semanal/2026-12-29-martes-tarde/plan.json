@@ -11,5 +11,16 @@
     "tipo": "imagen",
     "imageUrl": "https://prestigia.tssapps.com/social/06-post-comparativa-whatsapp.jpg"
   },
-  "estado": "programado"
+  "estado": "publicado",
+  "resultados": {
+    "facebook": {
+      "platform": "facebook_photo",
+      "id": "1496475910222156_122110260171583918"
+    },
+    "instagram": {
+      "platform": "instagram",
+      "id": "18006036195035087"
+    }
+  },
+  "ultimaEjecucion": "2026-12-29T23:43:23.152Z"
 }

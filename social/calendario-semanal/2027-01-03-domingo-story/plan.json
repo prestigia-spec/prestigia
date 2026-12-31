@@ -1,0 +1,12 @@
+{
+  "fecha": "2027-01-03",
+  "hora": "14:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Historia diaria Facebook: Aliados Comerciales Globales",
+  "facebook": {
+    "tipo": "imagen",
+    "story": true,
+    "archivoLocal": "public/social/07-post-aliados-localstudio.jpg"
+  },
+  "estado": "programado"
+}

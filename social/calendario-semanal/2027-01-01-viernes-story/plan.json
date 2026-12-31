@@ -1,0 +1,12 @@
+{
+  "fecha": "2027-01-01",
+  "hora": "14:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Historia diaria Facebook: Meta 2027 Top 3 Google Maps",
+  "facebook": {
+    "tipo": "imagen",
+    "story": true,
+    "archivoLocal": "public/social/05-post-anonuevo-2027.jpg"
+  },
+  "estado": "programado"
+}

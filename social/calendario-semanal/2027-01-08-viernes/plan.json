@@ -1,0 +1,15 @@
+{
+  "fecha": "2027-01-08",
+  "hora": "11:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Reel 13 Independientes y Servicios a Domicilio (FB + IG, CTA Web)",
+  "facebook": {
+    "tipo": "video",
+    "archivoLocal": "public/videos/reel-13-independientes-domicilio.mp4"
+  },
+  "instagram": {
+    "tipo": "reel",
+    "videoUrl": "https://prestigia.tssapps.com/videos/reel-13-independientes-domicilio.mp4"
+  },
+  "estado": "programado"
+}

@@ -99,6 +99,29 @@
 
 ---
 
+## 7. Talleres Mecánicos y Servitecas *(para Reel 12 · unirse 3/día)*
+| Grupo | Miembros | Actividad | Enlace |
+| :--- | :--- | :--- | :--- |
+| **mecánicos automotrices** | ~802,7 mil | 90+ posts/día (Público) | https://www.facebook.com/groups/373343345083523/ |
+| **Talleres Mecánicos Automotrices** | ~95,6 mil | 70+ posts/día (Público) | https://www.facebook.com/groups/669634049785047/ |
+| **Talleres Mecánicos CDMX y Estado de México** | ~36,5 mil | 50 posts/día (Público) | https://www.facebook.com/groups/318850631852704/ |
+
+## 8. Independientes y Servicios a Domicilio *(para Reel 13 · unirse 3/día)*
+| Grupo | Miembros | Actividad | Enlace |
+| :--- | :--- | :--- | :--- |
+| **Electricistas de la Cdmx** | ~113,3 mil | 20+ posts/día (Público) | https://www.facebook.com/groups/290648861735926/ |
+| **PLOMEROS CDMX** | ~104 mil | 30+ posts/día (Público) | https://www.facebook.com/groups/1183941898344328/ |
+| **Tecnicos Electricistas De Colombia** | ~33,7 mil | 20+ posts/día (Público) | https://www.facebook.com/groups/1445240579100768/ |
+
+## 9. Veterinarias, Pet Shops y Grooming *(para Reel 14 · unirse 3/día)*
+| Grupo | Miembros | Actividad | Enlace |
+| :--- | :--- | :--- | :--- |
+| **Medicos Veterinarios** | ~42,8 mil | 70+ posts/día (Público) | https://www.facebook.com/groups/1635207126734116/ |
+| **Peluqueros Caninos ( Grooming)** | ~22,9 mil | 30+ posts/día (Público) | https://www.facebook.com/groups/peluqueriacaninacolombia/ |
+| **Veterinarios de México** | ~20,9 mil | 40+ posts/día (Público) | https://www.facebook.com/groups/170589456352302/ |
+
+---
+
 ## Registro de Tandas Publicadas
 - **Tanda #1 (2026-12-27):**
   1. `Bares y restaurantes Bogota` (`04_Post_Contencion_Privada_4x5.jpg`) — Publicado al instante.

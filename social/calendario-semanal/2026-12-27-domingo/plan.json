@@ -11,5 +11,16 @@
     "tipo": "reel",
     "videoUrl": "https://prestigia.tssapps.com/videos/prestigia-hombre-subtitulos.mp4"
   },
-  "estado": "programado"
+  "estado": "publicado",
+  "resultados": {
+    "facebook": {
+      "platform": "facebook_video",
+      "id": "1176264538340750"
+    },
+    "instagram": {
+      "platform": "instagram",
+      "id": "18154200646492866"
+    }
+  },
+  "ultimaEjecucion": "2026-12-27T23:30:42.441Z"
 }

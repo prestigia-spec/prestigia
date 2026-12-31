@@ -1,0 +1,11 @@
+{
+  "fecha": "2027-01-08",
+  "hora": "18:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Reel 08 Aliados Comerciales Globales / Local Studio (solo FB tarde, CTA WhatsApp)",
+  "facebook": {
+    "tipo": "video",
+    "archivoLocal": "public/videos/reel-08-aliados-globales.mp4"
+  },
+  "estado": "programado"
+}

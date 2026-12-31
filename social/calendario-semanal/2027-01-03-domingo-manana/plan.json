@@ -7,9 +7,5 @@
     "tipo": "imagen",
     "archivoLocal": "public/social/03-post-ia-automatica.jpg"
   },
-  "instagram": {
-    "tipo": "imagen",
-    "imageUrl": "https://prestigia.tssapps.com/social/03-post-ia-automatica.jpg"
-  },
   "estado": "programado"
 }

@@ -1,0 +1,12 @@
+{
+  "fecha": "2026-12-31",
+  "hora": "14:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Historia diaria Facebook: Placa Local Studio 9x16",
+  "facebook": {
+    "tipo": "imagen",
+    "story": true,
+    "archivoLocal": "C:/Users/brayan/OneDrive/Desktop/Prestigia Publicidad/02_Imagenes/Marca_y_Placas/Placa_Cierre_Local_Studio_9x16.jpg"
+  },
+  "estado": "programado"
+}

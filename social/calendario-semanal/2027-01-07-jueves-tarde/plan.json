@@ -1,0 +1,11 @@
+{
+  "fecha": "2027-01-07",
+  "hora": "18:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Post 4:5 Smart QR Recepción (solo FB tarde, CTA Web)",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "public/social/01-post-smartqr-recepcion.jpg"
+  },
+  "estado": "programado"
+}

@@ -11,5 +11,16 @@
     "tipo": "imagen",
     "imageUrl": "https://prestigia.tssapps.com/social/07-post-aliados-localstudio.jpg"
   },
-  "estado": "programado"
+  "estado": "publicado",
+  "resultados": {
+    "facebook": {
+      "platform": "facebook_photo",
+      "id": "1496475910222156_122110591425583918"
+    },
+    "instagram": {
+      "platform": "instagram",
+      "id": "18125458535091765"
+    }
+  },
+  "ultimaEjecucion": "2026-12-30T23:43:29.782Z"
 }

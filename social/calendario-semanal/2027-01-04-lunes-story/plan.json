@@ -1,0 +1,12 @@
+{
+  "fecha": "2027-01-04",
+  "hora": "14:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Historia diaria Facebook: Placa Cierre Prestigia 9x16",
+  "facebook": {
+    "tipo": "imagen",
+    "story": true,
+    "archivoLocal": "public/social/placa-cierre-prestigia-9x16.jpg"
+  },
+  "estado": "programado"
+}

@@ -11,5 +11,16 @@
     "tipo": "imagen",
     "imageUrl": "https://prestigia.tssapps.com/social/01-post-smartqr-recepcion.jpg"
   },
-  "estado": "programado"
+  "estado": "publicado",
+  "resultados": {
+    "facebook": {
+      "platform": "facebook_photo",
+      "id": "1496475910222156_122110117935583918"
+    },
+    "instagram": {
+      "platform": "instagram",
+      "id": "18124852340070216"
+    }
+  },
+  "ultimaEjecucion": "2026-12-29T16:00:18.895Z"
 }

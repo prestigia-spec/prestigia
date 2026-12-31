@@ -1,0 +1,15 @@
+{
+  "fecha": "2027-01-04",
+  "hora": "18:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Refuerzo tarde: Comparativa 2.6 vs 4.9 + 1 Mes Gratis (CTA WhatsApp)",
+  "facebook": {
+    "tipo": "imagen",
+    "archivoLocal": "public/social/06-post-comparativa-whatsapp.jpg"
+  },
+  "instagram": {
+    "tipo": "imagen",
+    "imageUrl": "https://prestigia.tssapps.com/social/06-post-comparativa-whatsapp.jpg"
+  },
+  "estado": "programado"
+}

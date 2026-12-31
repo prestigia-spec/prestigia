@@ -1,0 +1,19 @@
+{
+  "fecha": "2026-12-30",
+  "hora": "14:30",
+  "zonaHoraria": "America/Bogota",
+  "objetivo": "Historia diaria Facebook: Placa 1 Mes Gratis 9x16",
+  "facebook": {
+    "tipo": "imagen",
+    "story": true,
+    "archivoLocal": "C:/Users/brayan/OneDrive/Desktop/Prestigia Publicidad/02_Imagenes/Marca_y_Placas/Placa_Cierre_Mes_Gratis_9x16.jpg"
+  },
+  "estado": "publicado",
+  "resultados": {
+    "facebook": {
+      "platform": "facebook_story_photo",
+      "id": "4143105009328836"
+    }
+  },
+  "ultimaEjecucion": "2026-12-30T19:30:07.517Z"
+}
