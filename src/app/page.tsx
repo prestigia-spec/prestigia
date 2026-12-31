@@ -1358,39 +1358,9 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* 4 Vertical 9:16 Animated Reels (Mobile-First Capsules) */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* General System 9:16 Animated Reels (Non-Niche) */}
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
           {[
-            {
-              src: '/videos/reel-05-prestigia-animado.mp4',
-              event: 'play_reel_05_smart_qr',
-              accent: 'amber',
-              tag: isEn ? 'SMART QR 2-WAY FLOW' : 'FLUJO SMART QR 2-VÍAS',
-              title: isEn
-                ? '1–3★ Private Shield vs. 4–5★ Google Maps'
-                : 'Escudo 1–3★ en Privado vs. 4–5★ en Google Maps',
-              desc: isEn
-                ? '30s animated walkthrough showing how each scan protects your rating and boosts 5★.'
-                : 'Resumen animado de 30s que muestra cómo cada escaneo protege tu reputación y suma 5★.',
-              aria: isEn
-                ? 'Smart QR 2-Way Flow in 30s: 1-3 Stars Private vs 4-5 Stars Google Maps'
-                : 'Flujo Smart QR 2-Vías en 30s: 1-3 Estrellas Privado vs 4-5 Estrellas Google Maps',
-            },
-            {
-              src: '/videos/reel-06-clinicas-animado.mp4',
-              event: 'play_reel_06_clinicas_ia',
-              accent: 'emerald',
-              tag: isEn ? 'CLINICS & AI 24/7' : 'CLÍNICAS + IA 24/7',
-              title: isEn
-                ? 'Clinics + Smart QR + 24/7 AI Assistant'
-                : 'Clínicas + Smart QR + Asistente IA 24/7',
-              desc: isEn
-                ? 'See how clinics capture private feedback, publish 5★ trust, and reply 24/7.'
-                : 'Cómo clínicas y consultorios contienen quejas a tiempo y responden reseñas con IA 24/7.',
-              aria: isEn
-                ? 'Clinics Case Study: Smart QR + 24/7 AI Assistant'
-                : 'Caso Clínicas: Smart QR + Asistente IA 24/7',
-            },
             {
               src: '/videos/reel-07-mes-gratis.mp4',
               event: 'play_reel_07_mes_gratis',
