@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { PrestigiaIcon } from '@/components/PrestigiaIcon';
 import confetti from 'canvas-confetti';
@@ -37,6 +37,8 @@ import {
   Sliders,
   DollarSign,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   X,
   Smartphone,
   Flame,
@@ -538,6 +540,13 @@ const PORTAL_MODULES = [
 ];
 
 export default function HomePage() {
+  const nicheCarouselRef = useRef<HTMLDivElement | null>(null);
+  const scrollNicheCarousel = (dir: 'prev' | 'next') => {
+    const el = nicheCarouselRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir === 'next' ? 320 : -320, behavior: 'smooth' });
+  };
+
   // Strategic Call Booking Form State
   const [leadForm, setLeadForm] = useState({
     fullName: '',
@@ -2033,6 +2042,141 @@ export default function HomePage() {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Horizontal 9:16 Niche Reels Carousel (7 Industries) */}
+        <div className="mt-12 max-w-[1550px] mx-auto">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-5">
+            <div>
+              <span className="text-[10px] font-black uppercase tracking-widest text-amber-400 bg-amber-500/10 px-3 py-1 rounded-full border border-amber-500/30 inline-block">
+                {isEn ? 'REELS BY INDUSTRY (9:16)' : 'REELS POR INDUSTRIA (9:16)'}
+              </span>
+              <h3 className="text-lg sm:text-2xl font-black text-white mt-2">
+                {isEn
+                  ? 'Watch Prestigia in Action Across 7 Local Niches'
+                  : 'Mira Prestigia en Acción en 7 Industrias Locales'}
+              </h3>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  scrollNicheCarousel('prev');
+                  trackAction('niche_reels_carousel_prev');
+                }}
+                aria-label={isEn ? 'Previous reels' : 'Reels anteriores'}
+                className="p-2.5 rounded-xl bg-[#0D1424] border border-slate-700/80 hover:border-amber-500/50 text-slate-200 hover:text-amber-400 transition cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  scrollNicheCarousel('next');
+                  trackAction('niche_reels_carousel_next');
+                }}
+                aria-label={isEn ? 'Next reels' : 'Siguientes reels'}
+                className="p-2.5 rounded-xl bg-[#0D1424] border border-slate-700/80 hover:border-amber-500/50 text-slate-200 hover:text-amber-400 transition cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={nicheCarouselRef}
+            className="flex gap-5 overflow-x-auto pb-4 snap-x snap-mandatory scroll-smooth"
+          >
+            {[
+              {
+                src: '/videos/reel-05-prestigia-animado.mp4',
+                event: 'play_niche_reel_05_restaurantes',
+                badge: isEn ? 'Restaurants • Smart QR' : 'Restaurantes • Smart QR',
+                title: isEn ? 'Restaurants & Smart QR 2-Way' : 'Restaurantes & Smart QR 2-Vías',
+                desc: isEn
+                  ? 'Stop table complaints in private and multiply 5★ Google reviews.'
+                  : 'Contén quejas en mesa en privado y multiplica reseñas 5★ en Google.',
+              },
+              {
+                src: '/videos/reel-06-clinicas-animado.mp4',
+                event: 'play_niche_reel_06_clinicas',
+                badge: isEn ? 'Clinics & Dental' : 'Clínicas y Odontología',
+                title: isEn ? 'Medical & Dental Clinics + AI' : 'Clínicas y Odontología + IA',
+                desc: isEn
+                  ? 'Protect patient trust and automate 24/7 bilingual review replies.'
+                  : 'Protege la confianza de tus pacientes y responde con IA 24/7.',
+              },
+              {
+                src: '/videos/reel-10-hoteles-glampings.mp4',
+                event: 'play_niche_reel_10_hoteles',
+                badge: isEn ? 'Hotels & Glamping' : 'Hoteles y Glampings',
+                title: isEn ? 'Hotels, Resorts & Glampings' : 'Hoteles, Posadas y Glampings',
+                desc: isEn
+                  ? 'Fix room issues before checkout and boost 5★ bookings on Maps.'
+                  : 'Resuelve novedades antes del check-out y sube reservas 5★ en Maps.',
+              },
+              {
+                src: '/videos/reel-11-barberias-vip.mp4',
+                event: 'play_niche_reel_11_barberias',
+                badge: isEn ? 'Barbers, Salons & Spa' : 'Barberías, Salones y Spa',
+                title: isEn ? 'Barbershops, Salons & Spas' : 'Barberías, Salones y Spa VIP',
+                desc: isEn
+                  ? 'Audit chair service with VIP giveaways and fill your weekly agenda.'
+                  : 'Audita cada silla con Ruleta VIP y llena tu agenda semanal.',
+              },
+              {
+                src: '/videos/reel-12-talleres-servitecas.mp4',
+                event: 'play_niche_reel_12_talleres',
+                badge: isEn ? 'Auto Shops & Detailing' : 'Talleres y Servitecas',
+                title: isEn ? 'Workshops & Auto Service' : 'Talleres, Detailing y Servitecas',
+                desc: isEn
+                  ? 'Turn every vehicle delivery into verified 5★ local authority.'
+                  : 'Convierte cada entrega de vehículo en autoridad local de 5★.',
+              },
+              {
+                src: '/videos/reel-13-independientes-domicilio.mp4',
+                event: 'play_niche_reel_13_independientes',
+                badge: isEn ? 'Home & Mobile Pros' : 'Independientes a Domicilio',
+                title: isEn ? 'Mobile & Home-Service Pros' : 'Servicios a Domicilio & Técnicos',
+                desc: isEn
+                  ? 'Carry your Smart QR on your phone and capture 5★ on every visit.'
+                  : 'Lleva tu Smart QR en el celular y suma 5★ en cada servicio.',
+              },
+              {
+                src: '/videos/reel-14-veterinarias-petshops.mp4',
+                event: 'play_niche_reel_14_veterinarias',
+                badge: isEn ? 'Vets & Pet Shops' : 'Veterinarias y Pet Shops',
+                title: isEn ? 'Vet Clinics & Pet Shops' : 'Veterinarias y Pet Shops',
+                desc: isEn
+                  ? 'Win pet-parent trust on Google Maps and grow recurring clients.'
+                  : 'Gana la confianza de dueños de mascotas y fideliza visitas.',
+              },
+            ].map((item) => (
+              <div
+                key={item.src}
+                className="snap-start shrink-0 w-[240px] sm:w-[255px] p-4 rounded-3xl bg-[#0D1424] border border-slate-800 hover:border-amber-500/40 transition flex flex-col items-center text-center gap-3 shadow-xl"
+              >
+                <div className="w-full aspect-[9/16] rounded-2xl bg-[#06080E] border border-slate-800 overflow-hidden shadow-lg">
+                  <video
+                    src={item.src}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    onPlay={() => trackAction(item.event)}
+                    aria-label={item.title}
+                    className="w-full h-full object-cover bg-[#06080E]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-black uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/30 inline-block">
+                    {item.badge}
+                  </span>
+                  <h4 className="text-sm font-black text-white leading-snug">{item.title}</h4>
+                  <p className="text-[11px] text-slate-300 leading-relaxed">{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
